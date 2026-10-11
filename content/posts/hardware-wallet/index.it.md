@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-06-16
 lastmod: 2026-06-17
 url: /hardware-wallet
-images: ["/posts/hardware-wallet/cover.webp"]
+images: ["/hardware-wallet/cover.webp"]
 series: ["Privacy Bitcoin"]
 topics: ["bitcoin"]
 cover:

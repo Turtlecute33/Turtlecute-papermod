@@ -1,13 +1,13 @@
 ---
 title: "Sicurezza Email: Crittografia, SPF, DKIM e DMARC"
-description: "Scopri come funziona la sicurezza delle email: da STARTTLS a PGP, da SPF e DKIM a DMARC. Guida italiana completa con consigli pratici per proteggere la posta elettronica."
-summary: "Scopri come funziona la sicurezza delle email: da STARTTLS a PGP, da SPF e DKIM a DMARC. Guida italiana completa con consigli pratici per proteggere la posta elettronica."
+description: "Come funziona la sicurezza delle email: da STARTTLS a PGP, da SPF e DKIM a DMARC. Guida completa in italiano per proteggere la posta elettronica."
+summary: "Come funziona la sicurezza delle email: da STARTTLS a PGP, da SPF e DKIM a DMARC. Guida completa in italiano per proteggere la posta elettronica."
 keywords: ["sicurezza email", "email security", "crittografia email", "PGP email", "DKIM SPF DMARC", "email privacy", "posta elettronica sicura", "email crittografata", "email sicura italiano", "proteggere email", "email end to end", "proton mail"]
 author: "Turtlecute"
 date: 2026-03-08
 lastmod: 2026-05-05
 url: /email-security
-images: ["/posts/email-security/cover.webp"]
+images: ["/email-security/cover.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
 topics: ["privacy-security"]
 cover:

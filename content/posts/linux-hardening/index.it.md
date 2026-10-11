@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-03-10
 lastmod: 2026-06-28
 url: /linux-hardening
-images: ["/posts/linux-hardening/cover.webp"]
+images: ["/linux-hardening/cover.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
 topics: ["privacy-security"]
 cover:
@@ -536,7 +536,7 @@ Un paio di avvisi onesti, così non vi spaventate se qualcosa cambia comportamen
 - `kernel.kptr_restrict = 2` e `kernel.dmesg_restrict = 1` nascondono informazioni interne del kernel. In rarissimi casi qualche tool di debug si lamenta, ma per un uso desktop normale non ve ne accorgerete.
 - `kernel.unprivileged_bpf_disabled = 1` può dare fastidio a chi sviluppa software che usa eBPF. Se non sapete cosa sia, non vi riguarda e potete lasciarlo così.
 
-Diciamo che questi parametri coprono le basi. Per una configurazione più completa, potete fare riferimento al [repository di TommyTran732](https://github.com/TommyTran732/Linux-Setup-Scripts/blob/main/etc/sysctl.d/99-workstation.conf) che mantiene una configurazione sysctl aggiornata per workstation.
+Diciamo che questi parametri coprono le basi. Per una configurazione più completa, potete fare riferimento alla [configurazione sysctl di Kicksecure](https://github.com/Kicksecure/security-misc/tree/master/usr/lib/sysctl.d), mantenuta e aggiornata dal progetto.
 
 {{< cta type="inline" title="Sei già a metà del percorso" text="Hai scelto la distro, cifrato il disco e stai configurando il kernel. Il tuo sistema è già più sicuro del 90% dei desktop là fuori. Ma il PC è solo un pezzo del puzzle. La Guida Privacy Digitale copre tutto il resto: comunicazioni, identità online, dispositivi mobili e abitudini digitali." url="https://shop.priorato.org" button="Completa il Percorso Privacy" icon="🛡️" >}}
 
@@ -598,7 +598,7 @@ rpm-ostree kargs --append="slab_nomerge" --append="init_on_alloc=1" --append="in
 
 Molti moduli kernel vengono caricati automaticamente ma non sono necessari per il vostro hardware. Ogni modulo caricato è codice in più che gira con i massimi privilegi, una potenziale superficie d'attacco.
 
-Create un file `/etc/modprobe.d/blacklist.conf`. Un buon punto di partenza è la [blacklist di SecureBlue](https://github.com/secureblue/secureblue/blob/live/files/system/etc/modprobe.d/blacklist.conf).
+Create un file `/etc/modprobe.d/blacklist.conf`. Un buon punto di partenza è la [blacklist di SecureBlue](https://github.com/secureblue/secureblue/blob/live/files/system/usr/lib/modprobe.d/secureblue.conf).
 
 I moduli più importanti da disabilitare se non li usate:
 

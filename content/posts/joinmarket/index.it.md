@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-02-08
 lastmod: 2026-05-05
 url: /joinmarket
-images: ["/posts/joinmarket/jm.webp"]
+images: ["/joinmarket/jm.webp"]
 series: ["Privacy Bitcoin"]
 topics: ["bitcoin"]
 cover:

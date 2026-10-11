@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-01-15
 lastmod: 2026-05-05
 url: /vpn
-images: ["/posts/vpn/vpn.webp"]
+images: ["/vpn/vpn.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
 topics: ["self-hosting"]
 cover:

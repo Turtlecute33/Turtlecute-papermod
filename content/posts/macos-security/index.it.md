@@ -1,13 +1,13 @@
 ---
 title: "Guida Completa alla Sicurezza e Privacy su macOS"
-description: "Guida pratica per blindare il vostro Mac dalle impostazioni di sistema: account, FileVault, permessi privacy (TCC), firewall, DNS crittografato, anti-malware e monitoraggio."
-summary: "Guida pratica per blindare il vostro Mac dalle impostazioni di sistema: account, FileVault, permessi privacy (TCC), firewall, DNS crittografato, anti-malware e monitoraggio."
+description: "Guida pratica per blindare il vostro Mac: account, FileVault, permessi privacy (TCC), firewall, DNS crittografato, anti-malware e monitoraggio."
+summary: "Guida pratica per blindare il vostro Mac: account, FileVault, permessi privacy (TCC), firewall, DNS crittografato, anti-malware e monitoraggio."
 keywords: ["macos sicurezza", "macos privacy", "sicurezza mac", "privacy mac", "macos security", "macos privacy guide", "sicurezza apple", "hardening macos", "firewall mac", "filevault", "impostazioni privacy mac", "macos sicurezza ita", "privacy mac italiano"]
 author: "Turtlecute"
 date: 2026-03-08
 lastmod: 2026-06-19
 url: /macos-security
-images: ["/posts/macos-security/cover.webp"]
+images: ["/macos-security/cover.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
 topics: ["privacy-security"]
 cover:
@@ -88,7 +88,7 @@ Le basi vengono prima di tutto. Un hardware giusto, un'installazione pulita e un
 
 ### Scegliere il Mac giusto
 
-macOS è più sicuro quando gira su **hardware Apple con Apple Silicon** (M1, M2, M3, M4 e successivi). I Mac con processori Intel hanno [vulnerabilità hardware](https://checkm8.info/blog/apple-t2-chip-vulnerability) che Apple non può correggere via software. Più recente è il chip, meglio è.
+macOS è più sicuro quando gira su **hardware Apple con Apple Silicon** (M1, M2, M3, M4 e successivi). I Mac con processori Intel hanno [vulnerabilità hardware](https://ironpeak.be/blog/crouching-t2-hidden-danger/) che Apple non può correggere via software. Più recente è il chip, meglio è.
 
 Evitate gli hackintosh e i Mac che non supportano l'ultima versione di macOS: Apple non corregge tutte le vulnerabilità nelle versioni più vecchie.
 
@@ -525,9 +525,3 @@ Grazie mille per la lettura! Se questa guida vi è stata utile, condividetela co
 - **[Hardening di Linux](/linux-hardening)** - Applicate gli stessi principi a una base ancora più controllabile
 - **[VPN Self-Hosted con WireGuard e Pi-hole](/vpn)** - Hostate la vostra VPN personale per il massimo controllo sulla rete
 - **[Guida alla Privacy di Android e De-Google](/android)** - Estendete la privacy anche al vostro telefono
-
-<div style="text-align: center; margin-top: 2em;">
-<a href="bitcoin:bc1qfundaddresshere" style="text-decoration: none;">
-<img src="/img/btc-donate.svg" alt="Dona in Bitcoin" width="200">
-</a>
-</div>

@@ -10,11 +10,11 @@ lastmod: 2026-05-05
 weight: 1
 url: /android
 aliases: ["/android.html"]
-images: ["/posts/android/1.webp"]
+images: ["/android/cover.webp"]
 series: ["Privacy Digitale"]
 topics: ["android"]
 cover:
-  image: "1.webp"
+  image: "cover.webp"
   relative: true
 faq:
   - question: "Cos'è un telefono de-googled e perché dovrei usarlo?"
@@ -77,7 +77,7 @@ Il tuo smartphone sa tutto di te: dove vai, con chi parli, cosa cerchi. Ogni gio
 
 La guida è aperta a miglioramenti e consigli, descriverò la configurazione che trovo con il miglior rapporto usabilità/privacy, nel tempo ampierò le varie sezioni introducendo anche varie alternative per chi magari non si trova bene con una determinata applicazione o servizio, Se volete darmi consigli o contribuire alla guida, potete effettuare una pull request su [GitHub](https://github.com/Turtlecute33/Turtlecute-papermod).
 
-Questa guida parla di android in generale, ne ho scritta anche una specifica per GrapheneOS, potete trovarla [qui](https://turtlecute.org/graphene), se siete interessati ad acquistare dispositivi con set-up di privacy su misura contattatemi su [Telegram](https://t.me/turtlecute33)
+Questa guida parla di android in generale, ne ho scritta anche una specifica per GrapheneOS, potete trovarla [qui](/graphene/), se siete interessati ad acquistare dispositivi con set-up di privacy su misura contattatemi su [Telegram](https://t.me/turtlecute33)
   
 
 ## Sistema operativo
@@ -120,7 +120,7 @@ Gestiremo in seguito i permessi delle applicazioni.
 Essendo ora separati dal mondo Google dovremo trovare altri store da cui scaricare le applicazioni, le alternative principali sono:
 
 *   [Obtainium](https://obtainium.imranr.dev/): É un app updater più che uno store, ha un comportamento simile ai packet manager di linux. Ottima sicurezza e privacy, permette di scaricare e aggiornare le app direttamente dalle varie release su github o repository F-droid.
-*   [Droid-ify](https://www.f-droid.org/packages/com.looker.droidify/): fork di F-Droid con una grafica più curata e alcune funzioni aggiuntive. Uno store di applicazioni open-source e molto ben fatto anche se con qualche trade-off di sicurezza.
+*   [Droid-ify](https://f-droid.org/packages/com.looker.droidify/): fork di F-Droid con una grafica più curata e alcune funzioni aggiuntive. Uno store di applicazioni open-source e molto ben fatto anche se con qualche trade-off di sicurezza.
 *   Su **GrapheneOS**, quando vi servono app proprietarie o dipendenti da Google, il metodo più robusto resta il **Play Store sandboxed** installato dal GrapheneOS App Store.
 *   [Aurora Store](https://files.auroraoss.com/AuroraStore/Stable/): puó ancora essere utile come soluzione di emergenza, ma oggi è meno affidabile rispetto al passato e gli account condivisi anonimi falliscono spesso o vengono limitati.
 
@@ -156,7 +156,7 @@ I due sistemi saranno isolati, cosa abbastanza scomoda per la gestione dei conta
 
 Ora che abbiamo due sistemi completamente diversi e isolati, applicheremo un threat model differente in entrambi. Nel primo (pulito ed open source) punteremo alla massima privacy facendo passare tutto il traffico dati attraverso Tor e DNScrypt, nel secondo (sporco e con elementi traccianti) invece punteremo a ridurre il più possibile il leak dei nostri dati, coscienti di utilizzare comunque applicazioni che probabilmente hanno già i nostri dati personali (andremo quindi a limitare il più possibile pubblicità e trackers).  
   
-Come prima cosa ci concentriamo sul main profile ed scarichiamo [Invizible Pro](https://www.f-droid.org/packages/pan.alexander.tordnscrypt.stable/), applicazione che reindirizza tutto il traffico sotto Tor e cripta i DNS.  
+Come prima cosa ci concentriamo sul main profile ed scarichiamo [Invizible Pro](https://f-droid.org/packages/pan.alexander.tordnscrypt.stable/), applicazione che reindirizza tutto il traffico sotto Tor e cripta i DNS.  
 
 Una volta aperta l'applicazione dal menù in alto a destra con i 3 puntini attiviamo la modalità VPN. Rechiamoci quindi nelle impostazioni del telefono nella sezione **Rete → Avanzate/VPN → Invizible Pro**, qui attiviamo la modalità 'VPN sempre attiva' e 'blocca connessioni senza VPN', in questo modo tutto il traffico passerà attraverso Invizible ed eviteremo qualsiasi leak di dati.  
   
@@ -189,23 +189,22 @@ Ora che abbiamo gli store e le reti ben configurate passiamo a scaricare alcune 
 A questo punto possiamo procedere al download delle applicazioni facendo attenzione al profilo nel quale le installiamo:
 
   
-*   [Aegis](https://www.f-droid.org/packages/com.beemdevelopment.aegis/): alternativa open source ed offline a Authy/Google Authenticator
+*   [Aegis](https://f-droid.org/packages/com.beemdevelopment.aegis/): alternativa open source ed offline a Authy/Google Authenticator
 *   [AntennaPod](https://f-droid.org/packages/de.danoeh.antennapod/): lettore di podcast totalmente open source, usa come fonte i principali lettori podcast esistenti
 *   [Bitwarden](https://github.com/bitwarden/mobile/releases): miglior password manager, estremamente sicuro, consente anche il self-hosting
 *   [Crypto Prices](https://f-droid.org/packages/de.cloneapps.crypto_prices): alternativa a CoinMarketCap
 *   [Guerrilla Mail](https://f-droid.org/it/packages/cf.theonewiththebraid.guerrilla_mail/): client per Guerrilla Mail, una temp mail per gli spam
-*   [LibreTorrent](https://www.f-droid.org/packages/org.proninyaroslav.libretorrent/): semplice, comodo e veloce client Torrent per Android
+*   [LibreTorrent](https://f-droid.org/packages/org.proninyaroslav.libretorrent/): semplice, comodo e veloce client Torrent per Android
 *   [LessPass](https://f-droid.org/packages/com.lesspass.android/): permette di generare password derivate dalla combinazione di sito + nome utente + una password fissa. Nota: il progetto non è più attivamente mantenuto e non permette di ruotare singole password; per la maggior parte degli utenti Bitwarden (sopra) è la scelta migliore
 *   [Molly](https://molly.im/): una versione hardened e ripulita dal codice Google di Signal, portebbe essere una buona idea registrarsi con una SIM comprata senza documenti se legale nel vostro stato
 *   [Nekogram](https://nekogram.app/): client Telegram comodo e senza dipendenza dai Play Services, ma ricorda che **Telegram non offre E2EE di default** nelle chat normali. Per conversazioni sensibili meglio Signal/Molly o SimpleX
 *   [PipePipe](https://github.com/InfinityLoop1308/PipePipe): client di PeerTube, tutti i video di YouTube ma senza Google!
 *   [Nextcloud](https://f-droid.org/en/packages/com.nextcloud.client/): client per usare e syncare nextcloud, a mio parere il miglior software per farsi un server multimediale in casa
-*   [OpenKeychain](https://www.f-droid.org/packages/org.sufficientlysecure.keychain/): app per gestire le nostre chiavi PGP o per integrarle nelle applicazioni di messaggistica/e-mail
-*   [Simple Bitcoin Wallet](https://www.f-droid.org/packages/com.btcontract.wallet/): wallet open source leggero, veloce e dalla ottima UI per gestire i vostri Bitcoin onchain
-*   [SimpleLogin](https://www.f-droid.org/packages/io.simplelogin.android.fdroid/): una sorta di proxy e-mail anti-spam, crea delle e-mail esca con cui registrarvi ai siti che automaticamente girano le e-mail ad altri indirizzi da voi scelti, in questo modo non dovrete dare la vostra e-mail a siti esterni. Inoltre potete eliminare o sospendere le e-mail esca quando volete in modo da interrompere la ricezione delle e-mail sul vostro account principale
+*   [OpenKeychain](https://f-droid.org/packages/org.sufficientlysecure.keychain/): app per gestire le nostre chiavi PGP o per integrarle nelle applicazioni di messaggistica/e-mail
+*   [SimpleLogin](https://f-droid.org/packages/io.simplelogin.android.fdroid/): una sorta di proxy e-mail anti-spam, crea delle e-mail esca con cui registrarvi ai siti che automaticamente girano le e-mail ad altri indirizzi da voi scelti, in questo modo non dovrete dare la vostra e-mail a siti esterni. Inoltre potete eliminare o sospendere le e-mail esca quando volete in modo da interrompere la ricezione delle e-mail sul vostro account principale
 *   [Simple Crypto Widget](https://f-droid.org/packages/com.brentpanther.bitcoinwidget/): per avere i prezzi aggiornati della vosta criptoval...COFF COFF di Bitcoin sulla vostra home page
 *   [Tor Browser](https://www.torproject.org/download/): browser Tor ufficiale con libreria Tor integrata, utile per navigare online senza rivelare l’indirizzo IP. Non garantisce anonimato perfetto, ma è uno degli strumenti più utili per navigare e usare i siti .onion
-*   [Voice](https://www.f-droid.org/packages/de.ph1b.audiobook/): lettore offline e opensource di audiolibri
+*   [Voice](https://f-droid.org/packages/de.ph1b.audiobook/): lettore offline e opensource di audiolibri
 
 Per ulteriori applicazioni, browser e servizi privacy friendly consiglio di dare un occhio a [privacytools](https://www.privacytools.io/) (progetto storico, oggi sostanzialmente sostituito da Privacy Guides), [privacyguides](https://privacyguides.org/providers/) o cercare nelle varie categorie su Droid-ify.
 
@@ -213,7 +212,7 @@ Per ulteriori applicazioni, browser e servizi privacy friendly consiglio di dare
 
 Il discorso su quale sia il miglior client e provider email è lungo e complesso, in caso volessimo un servizio rapido e comodo ma in cui dobbiamo riporre fiducia consiglio [Proton Mail](https://github.com/ProtonMail/proton-mail-android/releases), tra le varie soluzioni pronte all'uso é sicuramente tra quelle con miglior rapporto usabilitá / privacy.
   
-Un'opzione molto valida è quella di usare come client (quindi come app su cui riceviamo le mail) [Thunderbird](https://www.thunderbird.net/en-US/) e come provider (quindi come servizio email da collegare all'app) qualche gruppo/collettivo privacy friendly o anarchico come [Riseup](https://riseup.net/), [Esiliati](https://esiliati.org/) o [Autistici](https://www.autistici.org/).
+Un'opzione molto valida è quella di usare come client (quindi come app su cui riceviamo le mail) [Thunderbird](https://www.thunderbird.net/en-US/) e come provider (quindi come servizio email da collegare all'app) qualche gruppo/collettivo privacy friendly o anarchico come [Riseup](https://riseup.net/), [Esiliati](https://esiliati.org/) o Autistici (nota: il servizio di Autistici/Inventati ha chiuso, quindi non è più un'opzione).
   
 Molto interessante, all'interno delle impostazioni di Thunderbird, è l'opzione di auto-criptazione delle email: importando una chiave PGP da OpenKeychain (app sopra trattata), è possibile criptare automaticamente le email verso le persone che a loro volta hanno importato una chiave PGP.
 
@@ -245,7 +244,7 @@ Tutte le aziende in questo settore promettono privacy e politiche di no-logging,
 * Mullvad
 * Proton
 * IVPN
-* [Self-host](https://turtlecute.org/vpn) 
+* [Self-host](/vpn/) 
 * Offro il servizio di set-up di VPN custom e su misura, se interessati [contattatemi](https://t.me/turtlecute33)
   
 ## Conclusioni Finali

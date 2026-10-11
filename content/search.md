@@ -1,8 +1,8 @@
 ---
-title: "Search" # in any language you want
+title: "Cerca"
+description: "Cerca tra le guide di Turtlecute su privacy, Bitcoin e sicurezza."
 layout: "search" # necessary for search
-summary: "search"
-placeholder: "placeholder text in search input box"
+placeholder: "Cerca tra le guide..."
 robotsNoIndex: true
 build:
   list: always

@@ -1,0 +1,20 @@
+/* 404 page: big code plus links back into the site (theme shows only "404") */
+.not-found-page {
+  text-align: center;
+  padding: 10vh 0;
+}
+
+.not-found-page h1 {
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.not-found-page p {
+  margin-bottom: 0.5rem;
+}
+
+.not-found-page a {
+  box-shadow: 0 1px 0 var(--primary);
+}

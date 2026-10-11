@@ -1,5 +1,5 @@
 ---
-title: "Claude Code: Guida Completa da Zero ad Avanzato (Setup, Sicurezza, CLAUDE.md)"
+title: "Claude Code: Guida Completa da Zero ad Avanzato"
 description: "Guida completa a Claude Code in italiano: installazione, configurazione, permessi, sicurezza e file CLAUDE.md, dal primo comando ai workflow avanzati."
 summary: "Guida completa a Claude Code in italiano: installazione, configurazione, permessi, sicurezza e file CLAUDE.md, dal primo comando ai workflow avanzati."
 keywords: ["claude code", "claude code ita", "claude code italiano", "claude code guida", "claude code tutorial", "claude.md", "claude code setup", "claude code sicurezza", "claude code permessi", "claude code mcp", "claude code subagent", "claude code hooks", "anthropic claude code", "claude code settings json", "claude code privacy", "claude code prompt injection", "claude code dati"]
@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-06-04
 lastmod: 2026-06-04
 url: /claude-code
-images: ["/posts/claude-code/cover.webp"]
+images: ["/claude-code/cover.webp"]
 series: ["Sicurezza", "Strumenti"]
 topics: ["ai", "developer-tools"]
 cover:

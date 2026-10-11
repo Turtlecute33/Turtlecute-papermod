@@ -8,7 +8,7 @@ date: 2026-03-01
 lastmod: 2026-05-05
 weight: 2
 url: /graphene
-images: ["/posts/graphene/graffy.webp"]
+images: ["/graphene/graffy.webp"]
 series: ["Privacy Digitale"]
 topics: ["android"]
 cover:
@@ -309,7 +309,7 @@ sul Play Store di Google](https://play.google.com/store/apps/details?id=app.atte
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="auditorapp.jpg" alt="Auditor App" style="width: 100%; height: auto;">
+    <img src="auditorapp.jpg" alt="Menu dell'app Auditor di GrapheneOS con le opzioni Auditor e Auditee" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Screenshot: Menu dell'app Auditor. Seleziona "Auditee" sul dispositivo GrapheneOS che desideri verificare e
       "Auditor" sul dispositivo secondario con cui stai eseguendo la verifica. Segui semplicemente le istruzioni
@@ -318,7 +318,7 @@ sul Play Store di Google](https://play.google.com/store/apps/details?id=app.atte
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="auditorapp-results.jpg" alt="Auditor App Results" style="width: 100%; height: auto;">
+    <img src="auditorapp-results.jpg" alt="Risultati dell'audit di GrapheneOS sul dispositivo secondario" width="720" height="1560" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Risultati dell'audit visualizzati sul dispositivo secondario. Lo sfondo è rosso a causa della verifica
       dell'auditee per la prima volta. Nel prossimo audit sarà verde, dimostrando che il nostro dispositivo non è stato
@@ -333,7 +333,7 @@ di avviso se il dispositivo non riesce a fornire attestazioni valide in tempo.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="attestationapp.jpg" alt="Auditor App" style="width: 100%; height: auto;">
+    <img src="attestationapp.jpg" alt="App Auditor con l'opzione Abilita verifica remota per attestation.app" width="720" height="1560" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Dopo aver impostato la configurazione desiderata, seleziona "Abilita verifica remota" sul dispositivo GrapheneOS
       che desideri verificare e scansiona il codice QR mostrato dal sito web di attestazione.
@@ -341,7 +341,7 @@ di avviso se il dispositivo non riesce a fornire attestazioni valide in tempo.
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="attestationapp-results.jpg" alt="Auditor App Results" style="width: 100%; height: auto;">
+    <img src="attestationapp-results.jpg" alt="Risultati della verifica remota sul sito attestation.app" width="720" height="1560" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Se il dispositivo in fase di audit ha una connessione Internet, i risultati dell'audit saranno visualizzati sul
       sito web di attestazione dopo un ricaricamento.
@@ -384,14 +384,14 @@ diverso da quello usato per lo sblocco.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="settings-deviceunlock.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="settings-deviceunlock.jpg" alt="Impostazioni di sblocco del dispositivo in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Pagina delle impostazioni per configurare lo sblocco del dispositivo. Si trova in Impostazioni &raquo; Sicurezza e Privacy &raquo; Sblocco dispositivo.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="a.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="a.jpg" alt="Impostazioni della schermata di blocco in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Impostazioni della schermata di blocco. Potreste considerare di disabilitare l'accesso alla fotocamera mentre il dispositivo è bloccato per ridurre ulteriormente la superficie d'attacco.
     </figcaption>
@@ -441,14 +441,14 @@ che è un aspetto fondamentale per il progetto GrapheneOS.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="exploitprotection.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="exploitprotection.jpg" alt="Impostazioni Protezione contro exploit in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Molte di queste opzioni per ridurre la superficie d'attacco si trovano in Impostazioni &raquo; Sicurezza e Privacy &raquo; Protezione contro exploit.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="exploitprotection-usbc.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="exploitprotection-usbc.jpg" alt="Opzioni di controllo della porta USB-C in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Le varie opzioni disponibili per controllare la porta USB-C saranno applicate sia a livello software che hardware.
     </figcaption>
@@ -553,7 +553,7 @@ in equivalenti solo dati.
 **Che dire dell'uso di una VPN?**
 
 L'uso di una VPN non ha alcuna influenza su chiamate o messaggi basati sull'operatore. Queste funzioni non passeranno
-attraverso la VPN, nemmeno se utilizzate una connessione Wi-Fi invece della rete cellulare. Sono invece strumenti utili per difendersi da altri tipi di attacchi e per aggiungere layer di protezione di privacy tra voi ed eventuali attaccanti esterni. Scegliete sempre fornitori VPN di cui vi fidate o valutate di usare una VPN self-hosted (ho scritto [una guida](https://turtlecute.org/vpn) su come crearsela da soli ma volendo offro anche [un servizio](https://t.me/privacyphoneitalia/12) in cui le creo io per voi).
+attraverso la VPN, nemmeno se utilizzate una connessione Wi-Fi invece della rete cellulare. Sono invece strumenti utili per difendersi da altri tipi di attacchi e per aggiungere layer di protezione di privacy tra voi ed eventuali attaccanti esterni. Scegliete sempre fornitori VPN di cui vi fidate o valutate di usare una VPN self-hosted (ho scritto [una guida](/vpn/) su come crearsela da soli ma volendo offro anche [un servizio](https://t.me/privacyphoneitalia/12) in cui le creo io per voi).
 
 **Che dire della modalità risparmio dati?**
 
@@ -597,14 +597,14 @@ richiedono molto più tempo rispetto ad Android stock.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="appexploitprotection.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="appexploitprotection.jpg" alt="Sezione Protezione contro exploit delle app in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Screenshot della sezione 'Protezione contro exploit delle app' in Impostazioni &raquo; Sicurezza e Privacy &raquo; Protezione contro exploit. Tutte le impostazioni predefinite sono state impostate al livello più restrittivo.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="moresecurityandprivacy.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="moresecurityandprivacy.jpg" alt="Impostazioni Maggiore sicurezza e privacy in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
       Screenshot di Impostazioni &raquo; Sicurezza e Privacy &raquo; Maggiore sicurezza e privacy. Con 'Mostra media sulla schermata di blocco' e 'Consenti l'autorizzazione ai sensori per le app per impostazione predefinita' disabilitati.
     </figcaption>
@@ -682,14 +682,14 @@ evitare tali situazioni.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="system-updates-settings.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="system-updates-settings.jpg" alt="Impostazioni degli aggiornamenti di sistema in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Screenshot: Impostazioni &raquo; Sistema &raquo; Aggiornamenti di sistema.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="systemupdater-app.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="systemupdater-app.jpg" alt="App di sistema System Updater di GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Se lo desiderate, potete disabilitare completamente gli aggiornamenti automatici del sistema andando su Impostazioni &raquo; App &raquo; Tutte le app, selezionando i 3 puntini per mostrare le app di sistema, e cercando l'app 'System Updater'. Disabilitatela per impedire al dispositivo di controllare nuovi aggiornamenti di sistema.
     </figcaption>
@@ -750,14 +750,14 @@ profili.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="system-users.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="system-users.jpg" alt="Impostazioni dei profili utente in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Screenshot: Impostazioni &raquo; Sistema &raquo; Utenti.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="userswitch.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="userswitch.jpg" alt="Menu rapido per cambiare profilo utente in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Screenshot: Interfaccia rapida per cambiare utente, accessibile scorrendo verso il basso dalla barra di stato e toccando l'icona utente in basso a destra.
     </figcaption>
@@ -828,14 +828,14 @@ passando a un altro profilo, quello precedente sarà messo a riposo, riasparmian
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="user-edit.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="user-edit.jpg" alt="Modifica di un profilo utente in GrapheneOS" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Toccare un utente in Impostazioni &raquo; Sistema &raquo; Utenti per modificarlo.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="user-installappviaowner.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="user-installappviaowner.jpg" alt="Installazione di app del profilo Proprietario in un altro profilo" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 Il profilo Proprietario può installare le sue app in altri profili utente.
     </figcaption>
@@ -1088,14 +1088,14 @@ aggiornano autonomamente.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
-    <img src="obtainium.jpg" alt="Device unlock settings" style="width: 100%; height: auto;">
+    <img src="obtainium.jpg" alt="Ricerca di un pacchetto app in Obtainium" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 In Obtainium è possibile cercare pacchetti di app da varie fonti come GitHub e GitLab. Dopo averli scaricati, Obtainium ci chiederà di condividere il pacchetto con AppVerifier prima di procedere con l'installazione effettiva. Da notare che, prima di installare Obtainium stesso, è possibile scaricare il suo pacchetto e verificarlo con AppVerifier, che può essere ottenuto da Accrescent.
     </figcaption>
   </figure>
 
   <figure style="width: 48%; margin: 0;">
-    <img src="appverifier.jpg" alt="Screenlock settings" style="width: 100%; height: auto;">
+    <img src="appverifier.jpg" alt="Verifica della firma di un'app con AppVerifier" width="480" height="1071" loading="lazy" decoding="async" style="width: 100%; height: auto;">
     <figcaption style="font-size: 0.9em; color: #666; margin-top: 8px;">
 È possibile che la chiave di firma non sia ancora stata aggiunta al database interno di AppVerifier. In tal caso, cercatela sulla pagina del progetto e copiatela negli appunti. Una volta ottenuta, tornate su AppVerifier per verificare se il firmatario/certificato della pagina corrisponde a quello con cui il progetto è stato firmato.
     </figcaption>

@@ -47,13 +47,17 @@
 
 {{- $term := .Data.Term }}
 
-{{- if not .IsHome }}
+{{- /* Topic filters only on the guides section; on series pages most buttons would show nothing */}}
+{{- $showFilters := eq .Kind "section" }}
+
+{{- if $showFilters }}
 <div class="topic-filters">
   <button class="topic-btn active" data-topic="all">Tutti</button>
   <button class="topic-btn" data-topic="privacy-security">Privacy & Security</button>
   <button class="topic-btn" data-topic="android">Android</button>
   <button class="topic-btn" data-topic="bitcoin">Bitcoin</button>
   <button class="topic-btn" data-topic="self-hosting">Self Hosting</button>
+  <button class="topic-btn" data-topic="ai">AI</button>
 </div>
 {{- end }}
 
@@ -61,11 +65,7 @@
 {{- range $index, $page := $pages }}
 
 {{- $class := "post-entry" }}
-
-{{- $user_preferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
-{{- if (and $.IsHome (eq $index 0) (not $user_preferred)) }}
-{{- $class = "first-entry" }}
-{{- else if $term }}
+{{- if $term }}
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
@@ -101,7 +101,7 @@
 {{- end }}
 </div>
 
-{{- if not .IsHome }}
+{{- if $showFilters }}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const buttons = document.querySelectorAll('.topic-btn');

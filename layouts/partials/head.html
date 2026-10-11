@@ -8,7 +8,7 @@
 {{- end }}
 
 {{- /* Title — homepage uses keyword-rich site.Params.homepageTitle when set */}}
-<title>{{ if .IsHome }}{{ with site.Params.homepageTitle }}{{ . }}{{ else }}{{ site.Title }}{{ end }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ with site.Params.homepageTitle }}{{ . }}{{ else }}{{ site.Title }}{{ end }}{{ else if eq .Kind "404" }}Pagina non trovata | {{ site.Title }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}

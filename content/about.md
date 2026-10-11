@@ -6,6 +6,7 @@ author: "Turtlecute"
 url: /about
 images: ["/turtlecute.png"]
 robotsNoIndex: false
+schemaType: ProfilePage
 ShowToc: false
 ShowReadingTime: false
 ShowShareButtons: false

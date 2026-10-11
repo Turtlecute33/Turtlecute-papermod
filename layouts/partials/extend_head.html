@@ -5,7 +5,10 @@
      already rendered by the theme's head.html — not duplicated here.
      ============================================================ */}}
 
-{{/* JSON-LD: WebSite + Person — homepage only */}}
+{{- $person := partial "schema_person.html" . -}}
+
+{{/* JSON-LD: WebSite + Person — homepage only.
+     No SearchAction: the search page does not read a query parameter. */}}
 {{ if .IsHome -}}
 <script type="application/ld+json">
 {
@@ -13,31 +16,29 @@
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": {{ (printf "%s#website" site.BaseURL) | jsonify | safeJS }},
       "name": {{ site.Title | jsonify | safeJS }},
       "url": {{ site.BaseURL | jsonify | safeJS }},
       "description": {{ site.Params.description | jsonify | safeJS }},
       "inLanguage": {{ site.LanguageCode | jsonify | safeJS }},
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": {{ (printf "%ssearch?q={search_term_string}" site.BaseURL) | jsonify | safeJS }}
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "publisher": {"@id": {{ index $person "@id" | jsonify | safeJS }}}
     },
-    {
-      "@type": "Person",
-      "name": "Turtlecute",
-      "url": {{ (printf "%sabout/" site.BaseURL) | jsonify | safeJS }},
-      "jobTitle": "Educatore Bitcoin e ricercatore di sicurezza informatica",
-      "description": "Educatore Bitcoin, sostenitore della privacy digitale e ricercatore di sicurezza informatica.",
-      "knowsAbout": ["Bitcoin", "Privacy digitale", "Sicurezza informatica", "GrapheneOS", "Self-hosting", "Tor"]
-      {{- with site.Params.schema.sameAs }},
-      "sameAs": {{ . | jsonify | safeJS }}
-      {{- end }}
-    }
+    {{ $person | jsonify | safeJS }}
   ]
+}
+</script>
+{{- end }}
+
+{{/* JSON-LD: ProfilePage — About page (frontmatter schemaType: ProfilePage) */}}
+{{ if eq .Params.schemaType "ProfilePage" -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ .Permalink | jsonify | safeJS }},
+  "name": {{ .Title | jsonify | safeJS }},
+  "inLanguage": {{ site.LanguageCode | jsonify | safeJS }},
+  "mainEntity": {{ $person | jsonify | safeJS }}
 }
 </script>
 {{- end }}
@@ -111,9 +112,12 @@
       "dateModified": {{ $modified.Format $iso8601 | jsonify | safeJS }},
       "author": {
         "@type": "Person",
+        "@id": {{ index $person "@id" | jsonify | safeJS }},
         "name": {{ with .Params.author }}{{ . | jsonify | safeJS }}{{ else }}"Turtlecute"{{ end }},
         "url": {{ (printf "%sabout/" site.BaseURL) | jsonify | safeJS }}
       },
+      "publisher": {"@id": {{ index $person "@id" | jsonify | safeJS }}},
+      "mainEntityOfPage": {{ .Permalink | jsonify | safeJS }},
       {{- if $image }}
       "image": {{ $image | jsonify | safeJS }},
       {{- end }}
@@ -212,7 +216,7 @@
       "name": {{ $step.name | jsonify | safeJS }},
       "text": {{ $step.text | jsonify | safeJS }}
       {{- with $step.url }},
-      "url": {{ . | absURL | jsonify | safeJS }}
+      "url": {{ replaceRE `^(/[^?#.]*[^/?#.])([?#].*)?$` "$1/$2" . | absURL | jsonify | safeJS }}
       {{- end }}
       {{- with $step.image }},
       "image": {{ . | absURL | jsonify | safeJS }}

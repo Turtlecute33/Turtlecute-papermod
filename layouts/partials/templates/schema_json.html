@@ -1,22 +1,6 @@
-{{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-  "name": {{ site.Title | jsonify | safeJS }},
-  "url": {{ site.BaseURL | jsonify | safeJS }},
-  "description": {{ site.Params.description | plainify | truncate 180 | jsonify | safeJS }},
-  "thumbnailUrl": {{ site.Params.assets.favicon | default "favicon.ico" | absURL | jsonify | safeJS }},
-  "sameAs": [
-    {{- if site.Params.schema.sameAs }}
-      {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " | jsonify | safeJS }}{{ end }}
-    {{- else}}
-      {{ range $i, $e := site.Params.SocialIcons }}{{ if $i }}, {{ end }}{{ trim $e.url " " | jsonify | safeJS }}{{ end }}
-    {{- end}}
-  ]
-}
-</script>
-{{- else if (or .IsPage .IsSection) }}
+{{- /* Homepage: no block here. extend_head.html emits WebSite + Person,
+       so the site has one publisher entity, not a Person and an Organization. */ -}}
+{{ if and (not .IsHome) (or .IsPage .IsSection) }}
 {{/* BreadcrumbList — skip for post pages, extend_head.html handles those */}}
 {{- if not (and .IsPage (eq .Section "posts")) }}
 {{- $url := replace .Parent.Permalink ( printf "%s" site.BaseURL) "" }}
@@ -58,8 +42,9 @@
 </script>
 {{- end }}
 {{- if .IsPage }}
-{{/* BlogPosting — skip for post pages, extend_head.html handles those */}}
-{{- if not (eq .Section "posts") }}
+{{/* BlogPosting — skip for post pages and pages with their own schemaType;
+     extend_head.html handles those */}}
+{{- if and (ne .Section "posts") (not .Params.schemaType) }}
 {{- $modified := .Lastmod -}}
 {{- with .Params.lastmod -}}
   {{- $modified = time.AsTime . -}}

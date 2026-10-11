@@ -8,7 +8,7 @@ author: "Turtlecute"
 date: 2026-01-29
 lastmod: 2026-05-05
 url: /bitcoin
-images: ["/posts/bitcoin/cover.webp"]
+images: ["/bitcoin/cover.webp"]
 series: ["Privacy Bitcoin"]
 topics: ["bitcoin"]
 cover:
@@ -26,7 +26,7 @@ faq:
   - question: "Come funziona il CoinJoin per proteggere la privacy delle transazioni?"
     answer: "Il CoinJoin combina gli input di più utenti in un'unica transazione, rendendo impossibile determinare quale output appartiene a quale partecipante. Funziona come una scatola nera che spezza il collegamento tra le vecchie e le nuove UTXO."
   - question: "Come si può usare Lightning Network per migliorare la privacy?"
-    answer: "Puoi depositare i resti delle transazioni onchain sul tuo wallet Lightning uno alla volta tramite submarine swap, così da sembrare identità diverse sulla blockchain. Poi puoi rimandarli onchain tramite servizi come Boltz, preferibilmente via Tor."
+    answer: "Puoi depositare i resti delle transazioni onchain sul tuo wallet Lightning uno alla volta tramite submarine swap, così da sembrare identità diverse sulla blockchain. Poi puoi rimandarli onchain tramite servizi come SwapMarket, preferibilmente via Tor."
   - question: "Perché non bisogna mai riutilizzare lo stesso indirizzo Bitcoin?"
     answer: "Ogni wallet Bitcoin deriva migliaia di indirizzi da un'unica chiave. Usare un indirizzo diverso per ogni transazione fa apparire le operazioni come provenienti da identità separate, impedendo l'analisi on-chain di collegare le transazioni alla stessa persona."
 howto:
@@ -57,7 +57,7 @@ howto:
       url: "/bitcoin#le-transazioni"
     - name: "Valutare CoinJoin e Lightning"
       text: "Usa CoinJoin e Lightning solo comprendendo fee, limiti, threat model e rischi operativi."
-      url: "/bitcoin#coinjoin"
+      url: "/bitcoin#il-coinjoin"
 ---
 
 
@@ -303,7 +303,7 @@ Per guadagnare un minimo di privacy sui nostri resti accumulati nei nostri indir
   
 **!ATTENZIONE!** È fondamentale che prima di tutto usiate tor o vpn quando utilizzate il wallet LN, inoltre inviate i resti uno alla volta, in modo da non collegare tutti i vari resti alla vostra identità (quando depositate fondi sul wallet LN con una transazione onchain il wallet utilizzerà i submarine swap e vi genererà un indirizzo diverso per ogni transazione di deposito, inviando un resto alla volta sembrerete identità diverse sull blockchain).  
   
-una volta ricevuti i vari fondi sul wallet possiamo ri-mandarli on chain tramite siti come [Boltz](https://boltz.exchange/) ([ONION LINK USATELO](http://boltzzzbnus4m7mta3cxmflnps4fp7dueu2tgurstbvrbt6xswzcocyd.onion/)) sempre in piccole transazioni diverse e sempre con importi che non sembrino umani (come spiegato prima).
+una volta ricevuti i vari fondi sul wallet possiamo ri-mandarli on chain tramite siti come [SwapMarket](https://swapmarket.github.io/) (un mercato di provider di swap compatibili con Boltz, sempre non custodial) sempre in piccole transazioni diverse e sempre con importi che non sembrino umani (come spiegato prima).
 
 ## Conclusione
 

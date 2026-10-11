@@ -1,0 +1,11 @@
+{{- /*
+  render-link.html — adds the trailing slash to internal page links.
+  Posts live at /slug/; a link to /slug costs a 301 redirect on GitHub Pages.
+  Links to files (any path with a dot) and external links stay as written.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- if hasPrefix $dest "/" -}}
+  {{- $dest = replaceRE `^(/[^?#.]*[^/?#.])([?#].*)?$` "$1/$2" $dest -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* chomp trailing newline */ -}}

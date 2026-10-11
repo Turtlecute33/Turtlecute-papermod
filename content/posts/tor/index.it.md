@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-01-07
 lastmod: 2026-05-05
 url: /tor
-images: ["/posts/tor/torino.webp"]
+images: ["/tor/torino.webp"]
 series: ["Sicurezza"]
 topics: ["self-hosting"]
 cover:

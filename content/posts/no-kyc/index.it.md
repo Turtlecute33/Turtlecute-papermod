@@ -5,8 +5,9 @@ summary: "Tutti i metodi per acquistare Bitcoin senza documenti nel 2026: RoboSa
 keywords: ["Bitcoin senza KYC", "no KYC Bitcoin", "comprare Bitcoin anonimo", "buy Bitcoin no KYC", "P2P Bitcoin", "RoboSats", "Peach Bitcoin", "Vexl"]
 author: "Turtlecute"
 date: 2026-06-12
+lastmod: 2026-06-13
 url: /no-kyc
-images: ["/posts/no-kyc/cover.webp"]
+images: ["/no-kyc/cover.webp"]
 series: ["Privacy Bitcoin"]
 topics: ["bitcoin"]
 cover:

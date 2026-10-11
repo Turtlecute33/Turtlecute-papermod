@@ -7,7 +7,7 @@ author: "Turtlecute"
 date: 2026-01-22
 lastmod: 2026-05-05
 url: /seed
-images: ["/posts/seed/seed.png"]
+images: ["/seed/seed.png"]
 series: ["Privacy Bitcoin"]
 topics: ["bitcoin"]
 cover:

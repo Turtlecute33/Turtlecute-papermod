@@ -17,6 +17,11 @@ enableEmoji: true
 pygmentsUseClasses: true
 mainsections: ["posts", "papermod"]
 
+# Frontmatter lastmod wins over the git date, so sitemap, schema and the
+# "Aggiornato il" line agree, and metadata-only commits do not bump it.
+frontmatter:
+  lastmod: ["lastmod", ":git", "date", "publishDate"]
+
 sitemap:
   changefreq: weekly
   priority: 0.5
@@ -30,15 +35,14 @@ languages:
     languageName: "Italiano"
     weight: 1
     taxonomies:
-      category: categories
-      tag: tags
       series: series
     menu:
       main:
       #  - name: Tags
       #    url: tags/
       #   weight: 10
-        - name: Search
+        - name: Cerca
+          identifier: search # header.html resolves the page by this key
           url: search/
           weight: 10
         - name: Chi Sono
@@ -52,13 +56,13 @@ languages:
         enabled: true
         title: Turtlecute
         imageUrl: "/coin.gif"
-        imageTitle: ProfileMode image
+        imageTitle: Turtlecute
         # imageWidth: 120
         # imageHeight: 120
         subtitle: "🔒 Privacy | ⚡ Bitcoin | 🛡️ Sicurezza"
         buttons:
           - name: Guide
-            url: posts
+            url: /posts/
           - name: Servizi
             url: https://shop.priorato.org
 outputs:
@@ -69,7 +73,7 @@ outputs:
 
 params:
   env: production
-  description: "Guide su bitcoin, sicurezza e privacy in lingua italiana"
+  description: "Guide pratiche in italiano su privacy, Bitcoin e sicurezza: GrapheneOS, Linux hardening, hardware wallet, Bitcoin senza KYC, Tor e VPN self-hosted."
   homepageTitle: "Turtlecute | Guide su Bitcoin, Privacy e Sicurezza"
   author: Turtlecute
   # author: ["Me", "You"] # multiple authors
@@ -111,19 +115,19 @@ params:
 
   socialIcons:
     - name: github
-      title: View Source on Github
+      title: GitHub
       url: "https://github.com/Turtlecute33"
     - name: telegram
-      title: Contact me
+      title: Telegram
       url: "https://t.me/turtlecute33"
     - name: X
-      title: Share PaperMod on X/Twitter
+      title: X (Twitter)
       url: "https://x.com/turtlecute33"
     - name: email
       title: Email
       url: "mailto:turtlecute@proton.me"
     - name: instagram
-      title: Instagram account
+      title: Instagram
       url: "https://instagram.com/turtlecute33"
  
   fuseOpts:
