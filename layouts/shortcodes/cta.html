@@ -5,6 +5,21 @@
 {{- $button := .Get "button" | default "Scopri di più" -}}
 {{- $icon := .Get "icon" | default "" -}}
 
+{{- /*
+  Link allo shop: il pulsante usa rel="noreferrer", quindi lo shop non vede da quale
+  articolo arriva il clic. I parametri UTM lo dicono a Umami:
+  utm_campaign = cartella dell'articolo, utm_content = tipo di CTA.
+*/ -}}
+{{- $u := urls.Parse $url -}}
+{{- if and (eq $u.Host "shop.priorato.org") (not (in $u.RawQuery "utm_")) -}}
+  {{- $articolo := "" -}}
+  {{- with .Page.File }}{{ $articolo = .ContentBaseName }}{{ end -}}
+  {{- $utm := querify "utm_source" "turtlecute" "utm_medium" "articolo" "utm_campaign" $articolo "utm_content" (printf "cta-%s" $type) -}}
+  {{- with $u.RawQuery }}{{ $utm = printf "%s&%s" . $utm }}{{ end -}}
+  {{- $url = printf "https://shop.priorato.org%s?%s" ($u.Path | default "/") $utm -}}
+  {{- with $u.Fragment }}{{ $url = printf "%s#%s" $url . }}{{ end -}}
+{{- end -}}
+
 <div class="cta cta-{{ $type }}" role="complementary">
   <div class="cta-content">
     {{- if $title }}

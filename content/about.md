@@ -48,7 +48,7 @@ Nel corso degli anni ho approfondito e scritto guide dettagliate su:
 Tutte le guide sono **completamente gratuite**, scritte in italiano e pensate per essere accessibili sia ai principianti che agli utenti avanzati. Il codice sorgente del sito e disponibile su [GitHub](https://github.com/Turtlecute33) per chiunque voglia contribuire, correggere o tradurre i contenuti.
 
 ### Servizi
-Per chi desidera un supporto piu diretto, offro servizi attraverso il mio [shop](https://shop.priorato.org):
+Per chi desidera un supporto piu diretto, offro servizi attraverso il mio [shop](https://shop.priorato.org/?utm_source=turtlecute&utm_medium=about):
 
 - **Dispositivi con GrapheneOS** preconfigurati e pronti all'uso
 - **SIM senza KYC** per comunicazioni piu riservate
@@ -65,7 +65,7 @@ Questo sito rispecchia i valori che promuove:
 - **Nessuna registrazione richiesta** -- Non chiedo email, account o dati personali.
 - **Codice aperto** -- Il sito e open source, chiunque puo verificare, contribuire o forkare il progetto.
 
-Il progetto si sostiene grazie ai servizi offerti nello [shop](https://shop.priorato.org). Questo modello mi permette di mantenere i contenuti indipendenti e senza conflitti di interesse.
+Il progetto si sostiene grazie ai servizi offerti nello [shop](https://shop.priorato.org/?utm_source=turtlecute&utm_medium=about). Questo modello mi permette di mantenere i contenuti indipendenti e senza conflitti di interesse.
 
 ---
 
@@ -87,6 +87,6 @@ Puoi trovarmi e contattarmi qui:
 
 Se le guide ti sono state utili e vuoi aiutarmi a continuare questo lavoro, il modo migliore e:
 
-- **[Shop](https://shop.priorato.org)** -- acquistando un servizio supporti direttamente il progetto e ottieni un setup di privacy professionale.
+- **[Shop](https://shop.priorato.org/?utm_source=turtlecute&utm_medium=about)** -- acquistando un servizio supporti direttamente il progetto e ottieni un setup di privacy professionale.
 
 Grazie a chiunque scelga di contribuire. Questo sito esiste grazie a voi.
