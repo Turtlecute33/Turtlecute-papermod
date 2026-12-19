@@ -5,7 +5,7 @@ summary: "Come funziona la sicurezza delle email: da STARTTLS a PGP, da SPF e DK
 keywords: ["sicurezza email", "email security", "crittografia email", "PGP email", "DKIM SPF DMARC", "email privacy", "posta elettronica sicura", "email crittografata", "email sicura italiano", "proteggere email", "email end to end", "proton mail"]
 author: "Turtlecute"
 date: 2026-03-08
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 url: /email-security
 images: ["/email-security/cover.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
@@ -19,7 +19,7 @@ faq:
   - question: "Cosa sono SPF, DKIM e DMARC?"
     answer: "Sono tre protocolli di autenticazione email. SPF verifica che il server mittente sia autorizzato, DKIM firma digitalmente le email per rilevare manomissioni, e DMARC definisce cosa fare quando i controlli falliscono (rifiutare, mettere in spam o ignorare)."
   - question: "Qual è la differenza tra STARTTLS e SMTPS?"
-    answer: "STARTTLS negozia la crittografia dopo la connessione in chiaro, ed è vulnerabile ad attacchi di downgrade. SMTPS parte direttamente con una connessione cifrata, come HTTPS, eliminando questa vulnerabilità."
+    answer: "STARTTLS negozia la crittografia dopo la connessione in chiaro, ed è vulnerabile ad attacchi di downgrade. SMTPS parte direttamente con una connessione cifrata, come HTTPS, eliminando questa vulnerabilità. SMTPS però protegge solo il tratto tra il vostro client e il server del provider: tra un server di posta e l'altro si usa ancora STARTTLS, rafforzato da DANE o MTA-STS."
   - question: "PGP è ancora utile per le email?"
     answer: "PGP offre crittografia end-to-end, ma ha problemi seri: gestione chiavi complessa, nessun forward secrecy e metadati non cifrati. Per la maggior parte degli utenti, un provider con E2EE integrata come Proton Mail è più pratico e sicuro."
   - question: "Come posso proteggere la mia email oggi?"
@@ -57,7 +57,7 @@ howto:
       url: "/email-security#passkey-e-il-futuro-dellautenticazione"
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Come funziona la crittografia delle email e perché STARTTLS non basta
 > - Cosa sono SPF, DKIM e DMARC e come proteggono dalla contraffazione
 > - Perché l'email è il punto debole della sicurezza di tutti i vostri account
@@ -94,6 +94,8 @@ Inoltre, anche quando STARTTLS funziona correttamente, la crittografia è solo *
 SMTPS (Implicit TLS) risolve il problema del downgrade. Invece di negoziare la crittografia dopo la connessione, parte direttamente con una connessione cifrata, esattamente come fa HTTPS per i siti web.
 
 La porta standard per SMTPS è la **465**, mentre la **587** resta per STARTTLS. In teoria è un miglioramento netto; in pratica, anni di confusione tra porte (25, 465, 587, 2525) hanno creato un bel pasticcio di standardizzazione tra i vari provider.
+
+SMTPS però protegge solo il tratto tra il vostro client e il server del vostro provider. Quando il messaggio passa da un server di posta all'altro (sulla porta 25) si usa ancora STARTTLS, ed è lì che servono DANE e MTA-STS, di cui parliamo più avanti.
 
 ### POP3S e IMAPS
 
@@ -161,7 +163,7 @@ Il server ricevente verifica la firma: se il messaggio è stato alterato durante
 
 ### DMARC: il buttafuori
 
-DMARC (Domain-based Message Authentication, Reporting and Conformance) è il pezzo che tiene insieme SPF e DKIM. Dice ai server riceventi: "Se un'email non supera i controlli SPF e DKIM, ecco cosa fare."
+DMARC (Domain-based Message Authentication, Reporting and Conformance) è il pezzo che tiene insieme SPF e DKIM. Dice ai server riceventi: "Se un'email non supera né il controllo SPF né quello DKIM (allineati al dominio del mittente), ecco cosa fare."
 
 Le politiche possibili sono:
 - **none**: non fare nulla (solo monitoraggio)
@@ -170,7 +172,7 @@ Le politiche possibili sono:
 
 Un record DMARC ben configurato assomiglia a questo:
 
-```
+```text
 v=DMARC1; p=reject; adkim=s; aspf=s;
 ```
 
@@ -182,7 +184,7 @@ Dove `p=reject` dice di rifiutare le email non autenticate, e `adkim=s` / `aspf=
 
 SPF, DKIM e DMARC si basano tutti sul DNS. Ma il DNS è stato creato negli anni '80 senza alcuna sicurezza. Un attaccante che riesce a manipolare le risposte DNS (cache poisoning) può aggirare tutti questi controlli.
 
-Un studio del 2014 della Carnegie Mellon ha dimostrato che email apparentemente provenienti da Gmail, Yahoo! e Outlook.com potevano essere dirottate attraverso server malevoli. Non proprio rassicurante.
+Uno studio del 2014 del CERT/CC della Carnegie Mellon ha trovato risposte DNS falsificate per i server di posta di Gmail, Yahoo! e Hotmail: le email dirette a quei provider venivano dirottate attraverso server non autorizzati. Non proprio rassicurante.
 
 DNSSEC risolve questo problema firmando digitalmente le risposte DNS, creando una catena di fiducia che risale fino alla root zone, gestita dall'IANA. È come un notaio che certifica che ogni risposta DNS è autentica.
 
@@ -214,9 +216,9 @@ Questo significa che **la sicurezza di tutti i vostri account dipende dalla sicu
 
 Usare un client email di terze parti (Thunderbird, Apple Mail, ecc.) offre flessibilità, ma aggiunge un altro anello alla catena di fiducia. Ogni client aggiuntivo è un potenziale punto di ingresso per vulnerabilità.
 
-I client email hanno una superficie d'attacco sorprendentemente ampia: molti supportano JavaScript e HTML complesso, rendendoli quasi dei browser web, ma senza lo stesso livello di hardening e scrutinio. E dato che chiunque può inviarvi un'email in qualsiasi momento, il client deve difendersi costantemente da contenuti potenzialmente malevoli.
+I client email hanno una superficie d'attacco sorprendentemente ampia: devono interpretare HTML e CSS complessi, allegati e anteprime, il che li rende quasi dei browser web, ma senza lo stesso livello di hardening e scrutinio (per fortuna Thunderbird, ad esempio, non esegue JavaScript nei messaggi). E dato che chiunque può inviarvi un'email in qualsiasi momento, il client deve difendersi costantemente da contenuti potenzialmente malevoli.
 
-Consiglio caldamente di disabilitare il caricamento di immagini remote e l'esecuzione di HTML/JavaScript dove possibile. Non è comodo, ma è più sicuro.
+Consiglio caldamente di disabilitare il caricamento di immagini remote e, dove possibile, di leggere i messaggi in testo semplice invece che in HTML. Non è comodo, ma è più sicuro. Se cercate un client o un provider da cui partire, nella [guida alla privacy su Android](/android) trovate quelli che consiglio.
 
 ## Il Futuro della Sicurezza Email
 
@@ -224,8 +226,8 @@ Fin qui il quadro non è dei più rosei. Ma ci sono sviluppi promettenti all'ori
 
 ### Miglioramenti a OpenPGP
 
-Il gruppo di lavoro IETF sta lavorando su aggiornamenti importanti:
-- **Crittografia post-quantistica**: protezione contro i futuri computer quantistici
+Il gruppo di lavoro IETF ha già pubblicato la nuova versione dello standard (RFC 9580, nel 2024) e sta lavorando su altri aggiornamenti importanti:
+- **Crittografia post-quantistica**: protezione contro i futuri computer quantistici, già standardizzata con l'RFC 9980 (giugno 2026)
 - **Forward secrecy**: finalmente! Se una chiave viene compromessa, i messaggi passati restano protetti
 - **Key Transparency**: registri pubblici, verificabili e a prova di manomissione per le chiavi, simili a ciò che WhatsApp ha implementato. Potrebbe rendere la verifica delle chiavi automatica e trasparente
 - **Verifica tramite QR code**: come nei messenger moderni, per verificare l'identità dei contatti di persona
@@ -240,11 +242,11 @@ Il gruppo LAMPS si concentra sulla crittografia post-quantistica, con schemi a "
 
 DKIM nella versione attuale ha un problema serio: un attaccante può prendere un'email legittima firmata e reinviarla migliaia di volte da domini diversi, rovinando la reputazione del dominio originale.
 
-DKIM2 risolve questo richiedendo che **ogni hop firmi il messaggio**, permettendo di attribuire l'abuso al punto esatto della catena. Inoltre semplifica lo standard eliminando le opzioni confuse e fissando un set di header da firmare coerente con le best practice.
+DKIM2 risolve questo richiedendo che **ogni hop firmi il messaggio**, permettendo di attribuire l'abuso al punto esatto della catena. Inoltre semplifica lo standard eliminando le opzioni confuse e fissando un set di header da firmare coerente con le best practice. A fine 2026 DKIM2 è ancora una bozza in lavorazione all'IETF, quindi ci vorrà ancora un po' prima di vederlo in giro.
 
 ### DMARCbis: più rigore, meno scappatoie
 
-La nuova evoluzione di DMARC punta a rendere la gestione delle policy più chiara e rigorosa, riducendo alcune ambiguità storiche dello standard attuale. Tra i temi affrontati ci sono una migliore gestione dei sottodomini inesistenti e meccanismi di testing più espliciti, così da limitare alcune tecniche usate per aggirare i controlli.
+La nuova versione di DMARC è stata pubblicata a maggio 2026 come RFC 9989 e, a differenza della precedente (RFC 7489, che era solo informativa), è entrata nel percorso degli standard IETF. Rende la gestione delle policy più chiara e rigorosa e chiude alcune ambiguità storiche. Introduce il tag `np` per i sottodomini inesistenti, sostituisce il vecchio tag `pct` con una modalità di test esplicita (`t=y`) e trova il dominio da controllare con una ricerca nel DNS (la *DNS Tree Walk*) invece che con liste esterne. Così diventa più difficile usare alcune tecniche per aggirare i controlli.
 
 ### Addio alle email in chiaro
 
@@ -258,13 +260,13 @@ Questo libererebbe l'email dal suo ruolo improprio di "chiave maestra" e la ripo
 
 ### Crittografia end-to-end nativa nell'SMTP
 
-Questo è il traguardo finale. Oggi, provider come Proton Mail cifrano automaticamente le email tra utenti Proton con crittografia end-to-end. Ma è una soluzione proprietaria che funziona solo all'interno del recinto.
+Questo è il traguardo finale. Oggi, provider come Proton Mail cifrano automaticamente le email tra utenti Proton con crittografia end-to-end. Proton usa lo standard OpenPGP, ma la cifratura automatica funziona solo all'interno del recinto (tra utenti Proton, o con chi usa già PGP).
 
-Integrare la crittografia E2EE direttamente nel protocollo SMTP significherebbe che **qualsiasi** email, tra **qualsiasi** provider, potrebbe essere cifrata end-to-end per default. Esistono già proposte RFC in questa direzione. Non sarà una passeggiata, ma è il futuro che ci meritiamo.
+Integrare la crittografia E2EE direttamente nel protocollo SMTP significherebbe che **qualsiasi** email, tra **qualsiasi** provider, potrebbe essere cifrata end-to-end per default. All'IETF è comparsa qualche bozza in questa direzione, ma per ora nessuna è stata adottata da un gruppo di lavoro. Non sarà una passeggiata, ma è il futuro che ci meritiamo.
 
 ## Conclusioni
 
-La sicurezza email è un labirinto di protocolli, sigle e compromessi. Ma la buona notizia è che la situazione sta migliorando. DKIM2, DMARCbis, crittografia post-quantistica e E2EE nativa nell'SMTP sono tutti sviluppi concreti, non fantascienza.
+La sicurezza email è un labirinto di protocolli, sigle e compromessi. Ma la buona notizia è che la situazione sta migliorando. DMARCbis e la crittografia post-quantistica per OpenPGP sono già standard pubblicati, DKIM2 è in lavorazione e anche l'E2EE nativa nell'SMTP ha fatto capolino in qualche bozza all'IETF.
 
 **Cosa potete fare oggi, subito:**
 1. Verificate che il vostro provider email supporti SPF, DKIM e DMARC con policy rigorose
@@ -281,7 +283,7 @@ Grazie mille per la lettura! Se questa guida vi è stata utile, condividetela co
 
 ## Guide Correlate
 
-- **[Come Creare un Threat Model](/threat-model)** - Il primo passo per proteggere davvero la vostra privacy online
-- **[VPN Self-Hosted con Wireguard](/vpn)** - Costruite la vostra VPN personale con ad-blocking integrato
-- **[La Guida Definitiva su GrapheneOS](/graphene)** - Il sistema operativo mobile più sicuro al mondo
-- **[Privacy su Bitcoin](/bitcoin)** - Come usare Bitcoin senza compromettere la vostra privacy
+- **[Come Creare un Threat Model](/threat-model)**: Il primo passo per proteggere davvero la vostra privacy online
+- **[VPN Self-Hosted con WireGuard](/vpn)**: Costruite la vostra VPN personale con ad-blocking integrato
+- **[La Guida Definitiva su GrapheneOS](/graphene)**: Il sistema operativo mobile più sicuro al mondo
+- **[Privacy su Bitcoin](/bitcoin)**: Come usare Bitcoin senza compromettere la vostra privacy

@@ -18,12 +18,15 @@
         {{- end -}}
         {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
         {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
-        <img loading="{{$loading}}" srcset="{{- range $size := $sizes -}}
+        {{- /* Single: the cover is the LCP image, fetch it first.
+               Cards: about 300px wide in the 3-column grid (card-grid.css), so a
+               720px slot made every list page download the large variants. */}}
+        <img loading="{{$loading}}" {{ if $.IsSingle }}fetchpriority="high" {{ end }}srcset="{{- range $size := $sizes -}}
                         {{- if (ge $cover.Width $size) -}}
                         {{ printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw ," $size) -}}
                         {{ end }}
                     {{- end -}}{{$cover.Permalink }} {{printf "%dw" ($cover.Width)}}"
-            sizes="(min-width: 768px) 720px, 100vw" src="{{ $cover.Permalink }}" alt="{{ $alt }}"
+            sizes="{{ if $.IsSingle }}(min-width: 768px) 720px, 100vw{{ else }}(max-width: 600px) 100vw, (max-width: 960px) 50vw, 300px{{ end }}" src="{{ $cover.Permalink }}" alt="{{ $alt }}"
             width="{{ $cover.Width }}" height="{{ $cover.Height }}">
         {{- else }}{{/* Unprocessable image or responsive images disabled */}}
         <img loading="{{$loading}}" src="{{ (path.Join .RelPermalink .Params.cover.image) | absURL }}" alt="{{ $alt }}">

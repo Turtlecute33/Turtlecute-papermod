@@ -1,113 +1,29 @@
 {{- /* Homepage: no block here. extend_head.html emits WebSite + Person,
-       so the site has one publisher entity, not a Person and an Organization. */ -}}
-{{ if and (not .IsHome) (or .IsPage .IsSection) }}
-{{/* BreadcrumbList — skip for post pages, extend_head.html handles those */}}
-{{- if not (and .IsPage (eq .Section "posts")) }}
-{{- $url := replace .Parent.Permalink ( printf "%s" site.BaseURL) "" }}
-{{- $lang_url := strings.TrimPrefix ( printf "%s/" .Lang) $url }}
-{{- $bc_list := (split $lang_url "/")}}
-
-{{- $scratch := newScratch }}
+       so the site has one publisher entity, not a Person and an Organization.
+       Posts: extend_head.html emits Article + BreadcrumbList.
+       Here: BreadcrumbList for the other indexable pages (about, guide list,
+       series), always from Home down, as in the visible breadcrumbs.
+       The theme's BlogPosting block is gone: it fired only on the search page. */ -}}
+{{- if and (not .IsHome) (ne .Kind "404") (ne .Params.robotsNoIndex true) (not (and .IsPage (eq .Section "posts"))) }}
+{{- $crumbs := slice }}
+{{- range .Ancestors.Reverse }}
+  {{- $crumbs = $crumbs | append (dict "name" (cond .IsHome "Home" .Title) "url" .Permalink) }}
+{{- end }}
+{{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-  {{- range $index, $element := $bc_list }}
-
-    {{- $scratch.Add "path" (printf "%s/" $element ) | safeJS }}
-    {{- $bc_pg := site.GetPage ($scratch.Get "path") -}}
-
-    {{- if (and ($bc_pg) (gt (len . ) 0))}}
-    {{- if (and $index)}}, {{end }}
+    {{- range $i, $c := $crumbs }}{{ if $i }},{{ end }}
     {
       "@type": "ListItem",
-      "position": {{ add 1 $index  }},
-      "name": {{ $bc_pg.Name | jsonify | safeJS }},
-      "item": {{ $bc_pg.Permalink | jsonify | safeJS }}
+      "position": {{ add $i 1 }},
+      "name": {{ $c.name | jsonify | safeJS }},
+      "item": {{ $c.url | jsonify | safeJS }}
     }
     {{- end }}
-
-  {{- end }}
-  {{- /*  self-page addition  */ -}}
-  {{- if (ge (len $bc_list) 2) }}, {{end }}
-    {
-      "@type": "ListItem",
-      "position": {{len $bc_list}},
-      "name": {{ .Name | jsonify | safeJS }},
-      "item": {{ .Permalink | jsonify | safeJS }}
-    }
   ]
 }
 </script>
-{{- end }}
-{{- if .IsPage }}
-{{/* BlogPosting — skip for post pages and pages with their own schemaType;
-     extend_head.html handles those */}}
-{{- if and (ne .Section "posts") (not .Params.schemaType) }}
-{{- $modified := .Lastmod -}}
-{{- with .Params.lastmod -}}
-  {{- $modified = time.AsTime . -}}
-{{- end -}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | plainify | jsonify | safeJS }},
-  "name": {{ .Title | plainify | jsonify | safeJS }},
-  "description": {{ with .Description | plainify }}{{ . | jsonify | safeJS }}{{ else }}{{ .Summary | plainify | jsonify | safeJS }}{{ end }},
-  "keywords": [
-    {{- if .Params.keywords }}
-    {{ range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e | jsonify | safeJS }}{{ end }}
-    {{- else }}
-    {{ range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e | jsonify | safeJS }}{{ end }}
-    {{- end }}
-  ],
-  "articleBody": {{ .Content | safeJS | htmlUnescape | plainify | jsonify | safeJS }},
-  "wordCount": {{ .WordCount }},
-  "inLanguage": {{ .Language.Lang | default "en-us" | jsonify | safeJS }},
-  {{ if .Params.cover.image -}}
-  "image":
-    {{- if (ne .Params.cover.relative true) -}}
-    {{ .Params.cover.image | absURL | jsonify | safeJS }},
-    {{- else -}}
-    {{ (path.Join .RelPermalink .Params.cover.image ) | absURL | jsonify | safeJS }},
-    {{- end}}
-  {{- end -}}
-  "datePublished": {{ .PublishDate | jsonify | safeJS }},
-  "dateModified": {{ $modified | jsonify | safeJS }},
-  {{- with (.Params.author | default site.Params.author) }}
-  "author":
-    {{- if (or (eq (printf "%T" .) "[]string") (eq (printf "%T" .) "[]interface {}")) -}}
-  [{{- range $i, $v := . -}}
-  {{- if $i }}, {{end -}}
-  {
-    "@type": "Person",
-    "name": {{ $v | jsonify | safeJS }}
-  }
-  {{- end }}],
-    {{- else -}}
-  {
-    "@type": "Person",
-    "name": {{ . | jsonify | safeJS }}
-  },
-    {{- end -}}
-  {{- end }}
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": {{ .Permalink | jsonify | safeJS }}
-  },
-  "publisher": {
-    "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-    "name": {{ site.Title | jsonify | safeJS }},
-    "logo": {
-      "@type": "ImageObject",
-      "url": {{ site.Params.assets.favicon | default "favicon.ico" | absURL | jsonify | safeJS }}
-    }
-  }
-}
-</script>
-{{- end }}
-{{- end }}{{/* .IsPage end */}}
-
 {{- end -}}

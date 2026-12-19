@@ -7,24 +7,19 @@ languageCode: it-IT
 timeZone: Europe/Rome
 theme: [WonderMod]
 
-enableInlineShortcodes: true
 enableRobotsTXT: true
+# No <meta name="generator"> on the home page: it only told the Hugo version.
+disableHugoGeneratorInject: true
 enableGitInfo: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
-enableEmoji: true
-pygmentsUseClasses: true
-mainsections: ["posts", "papermod"]
+mainsections: ["posts"]
 
 # Frontmatter lastmod wins over the git date, so sitemap, schema and the
 # "Aggiornato il" line agree, and metadata-only commits do not bump it.
 frontmatter:
   lastmod: ["lastmod", ":git", "date", "publishDate"]
-
-sitemap:
-  changefreq: weekly
-  priority: 0.5
 
 minify:
   disableXML: true
@@ -33,14 +28,13 @@ minify:
 languages:
   it:
     languageName: "Italiano"
+    # Without it site.LanguageCode is "it" and og:locale is not a valid ll_CC value.
+    languageCode: it-IT
     weight: 1
     taxonomies:
       series: series
     menu:
       main:
-      #  - name: Tags
-      #    url: tags/
-      #   weight: 10
         - name: Cerca
           identifier: search # header.html resolves the page by this key
           url: search/
@@ -49,16 +43,12 @@ languages:
           url: about/
           weight: 20
 
-    # custom params for each language should be under [langcode].parms - hugo v0.120.0
     params:
-      languageAltTitle: Italiano
       profileMode:
         enabled: true
         title: Turtlecute
         imageUrl: "/coin.gif"
         imageTitle: Turtlecute
-        # imageWidth: 120
-        # imageHeight: 120
         subtitle: "🔒 Privacy | ⚡ Bitcoin | 🛡️ Sicurezza"
         buttons:
           - name: Guide
@@ -70,28 +60,27 @@ outputs:
     - HTML
     - RSS
     - JSON
+  # /series/ has no feed: its entries were the series pages, all dated 0001-01-01.
+  # Each series keeps its own feed (/series/<name>/index.xml).
+  taxonomy:
+    - HTML
 
 params:
   env: production
   description: "Guide pratiche in italiano su privacy, Bitcoin e sicurezza: GrapheneOS, Linux hardening, hardware wallet, Bitcoin senza KYC, Tor e VPN self-hosted."
   homepageTitle: "Turtlecute | Guide su Bitcoin, Privacy e Sicurezza"
   author: Turtlecute
-  # author: ["Me", "You"] # multiple authors
   defaultTheme: dark
   disableThemeToggle: false
   ShowShareButtons: false
   ShowReadingTime: true
-  # disableSpecial1stPost: true
-  displayFullLangName: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
   ShowRssButtonInSectionTermList: true
-  ShowAllPagesInArchive: true
-  ShowPageNums: true
   ShowToc: true
-  # comments: false
-  images: ["/turtlecute.png"]
+  # Default og:image (1200x630) for pages without a cover
+  images: ["/turtlecute-card.png"]
 
   schema:
     sameAs:
@@ -99,19 +88,6 @@ params:
       - "https://x.com/turtlecute33"
       - "https://t.me/turtlecute33"
       - "https://instagram.com/turtlecute33"
-
-  profileMode:
-    enabled: false
-    title: PaperMod
-    imageUrl: "#"
-    imageTitle: my image
-    # imageWidth: 120
-    # imageHeight: 120
-    buttons:
-      - name: Archives
-        url: archives
-      - name: Tags
-        url: tags
 
   socialIcons:
     - name: github
@@ -129,7 +105,7 @@ params:
     - name: instagram
       title: Instagram
       url: "https://instagram.com/turtlecute33"
- 
+
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
@@ -141,46 +117,15 @@ params:
     keys: ["title", "content"]
 
   assets:
-    disableHLJS: true
-    favicon: "/favicon.ico"
     favicon16x16: "/favicon-16x16.png"
     favicon32x32: "/favicon-32x32.png"
     apple_touch_icon: "/apple-touch-icon.png"
-    safari_pinned_tab: "/safari-pinned-tab.svg"
-
-  cover:
-    images: ["/turtlecute.png"]
 
 markup:
     highlight:
-        style: dracula
         lineNos: false
         noClasses: false
         guessSyntax: true
     goldmark:
         renderer:
             unsafe: true
-
-# privacy:
-#   vimeo:
-#     disabled: false
-#     simple: true
-
-#   twitter:
-#     disabled: false
-#     enableDNT: true
-#     simple: true
-
-#   instagram:
-#     disabled: false
-#     simple: true
-
-#   youtube:
-#     disabled: false
-#     privacyEnhanced: true
-
-services:
-  instagram:
-    disableInlineCSS: true
-  x:
-    disableInlineCSS: true

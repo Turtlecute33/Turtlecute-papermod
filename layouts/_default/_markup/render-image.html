@@ -2,15 +2,19 @@
   render-image.html — Core Web Vitals optimized image renderer
   Overrides the theme default to add:
     - loading="lazy" + decoding="async" for below-fold images
-    - loading="eager" + fetchpriority="high" for the FIRST image (likely LCP)
+    - loading="eager" + fetchpriority="high" for the FIRST image (likely LCP),
+      but only on pages without a visible cover: there the cover is the LCP
+      image (cover.html) and the first content image sits below the TOC
     - Proper alt text passthrough
-    - width/height when available from Hugo image processing
+    - width/height when available from Hugo image processing; for SVG,
+      from the viewBox (performance.css keeps SVGs at full content width)
 */ -}}
 
 {{- /* Track whether this is the first image in the page */ -}}
+{{- $coverShown := and .Page.Params.cover.image (not ((.Page.Param "cover.hiddenInSingle") | default (.Page.Param "cover.hidden") | default false)) -}}
 {{- $isFirst := false -}}
 {{- if not (.Page.Scratch.Get "hasRenderedImage") -}}
-  {{- $isFirst = true -}}
+  {{- $isFirst = not $coverShown -}}
   {{- .Page.Scratch.Set "hasRenderedImage" true -}}
 {{- end -}}
 
@@ -29,29 +33,34 @@
   {{- end -}}
 {{- end -}}
 
-{{- if $isFirst -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if $img -}}
+  {{- if eq $img.MediaType.SubType "svg" -}}
+    {{- with findRESubmatch `viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"` $img.Content 1 -}}
+      {{- $w = index (index . 0) 1 | float | math.Round | int -}}
+      {{- $h = index (index . 0) 2 | float | math.Round | int -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $w = $img.Width -}}
+    {{- $h = $img.Height -}}
+  {{- end -}}
+{{- end -}}
+
 <img
   src="{{ $src | safeURL }}"
   alt="{{ $alt }}"
   {{- with $title }} title="{{ . }}"{{ end }}
+  {{- if $isFirst }}
   loading="eager"
   fetchpriority="high"
-  decoding="async"
-  {{- if $img }}{{- if ne $img.MediaType.SubType "svg" }}
-  width="{{ $img.Width }}"
-  height="{{ $img.Height }}"
-  {{- end }}{{- end }}
-/>
-{{- else -}}
-<img
-  src="{{ $src | safeURL }}"
-  alt="{{ $alt }}"
-  {{- with $title }} title="{{ . }}"{{ end }}
+  {{- else }}
   loading="lazy"
+  {{- end }}
   decoding="async"
-  {{- if $img }}{{- if ne $img.MediaType.SubType "svg" }}
-  width="{{ $img.Width }}"
-  height="{{ $img.Height }}"
-  {{- end }}{{- end }}
+  {{- if and $w $h }}
+  width="{{ $w }}"
+  height="{{ $h }}"
+  {{- end }}
 />
-{{- end -}}
+{{- /* chomp trailing newline */ -}}

@@ -1,0 +1,7 @@
+/* The guides give their H2 an inline style="color: white;" (the dark theme look).
+   In the light theme that text is white on a light background, so it cannot be read.
+   An inline style needs !important to be overridden. The selector matches any
+   inline colour, because the minified build rewrites the value (color:#fff). */
+body:not(.dark) .post-content :is(h1, h2, h3, h4, h5, h6)[style*="color"] {
+  color: var(--primary) !important;
+}

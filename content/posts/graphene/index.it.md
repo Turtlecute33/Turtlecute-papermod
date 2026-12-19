@@ -1,11 +1,11 @@
 ---
-title: "GrapheneOS: Guida Completa al Miglior OS Privacy"
-description: "Tutto su GrapheneOS: installazione, configurazione, profili utente, sandboxed Play Services e risoluzione problemi. La guida italiana più completa."
-summary: "Tutto su GrapheneOS: installazione, configurazione, profili utente, sandboxed Play Services e risoluzione problemi. La guida italiana più completa."
-keywords: ["Grapheneos","grapheneos ita","graphene os","graphene os italiano","privacy android","degoogle","telefoni anonimi"]
+title: "GrapheneOS: Guida Completa in Italiano al Miglior OS Privacy"
+description: "Guida completa a GrapheneOS in italiano: quali Pixel scegliere, come installarlo, profili utente, Google Play sandboxed, app consigliate e problemi comuni."
+summary: "Guida completa a GrapheneOS in italiano: quali Pixel scegliere, come installarlo, profili utente, Google Play sandboxed, app consigliate e problemi comuni."
+keywords: ["Grapheneos","grapheneos ita","graphene os","graphene os italiano","grapheneos guida","installare grapheneos","grapheneos pixel","privacy android","degoogle","telefoni anonimi"]
 author: "Turtlecute"
 date: 2026-03-01
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 weight: 2
 url: /graphene
 images: ["/graphene/graffy.webp"]
@@ -16,11 +16,11 @@ cover:
   relative: true
 faq:
   - question: "GrapheneOS funziona solo su Google Pixel?"
-    answer: "Sì, al momento GrapheneOS supporta ufficialmente solo i dispositivi Google Pixel perché sono gli unici a soddisfare i requisiti di sicurezza hardware necessari, come il verified boot e il memory tagging."
+    answer: "Per ora sì: GrapheneOS supporta ufficialmente solo i Google Pixel, dal Pixel 6a in poi (serie 7, 8, 9 e 10, Pixel Fold e Pixel Tablet), perché sono gli unici a soddisfare i requisiti di sicurezza hardware come verified boot e memory tagging. I Pixel 11 hanno un supporto ancora sperimentale. Il primo telefono non Pixel sarà il Motorola Signature 27, con supporto previsto a inizio 2027."
   - question: "È sicuro usare un telefono Google per la privacy?"
-    answer: "Sì. I Pixel sono i dispositivi di riferimento per lo sviluppo di Android, ricevono grande attenzione da ricercatori di sicurezza e non esistono prove di backdoor intenzionali. GrapheneOS rimuove i servizi Google e aggiunge protezioni avanzate."
+    answer: "Sì. I Pixel sono i telefoni su cui Google sviluppa Android, ricevono grande attenzione da ricercatori di sicurezza e non esistono prove di backdoor intenzionali. GrapheneOS rimuove i servizi Google e aggiunge protezioni avanzate."
   - question: "Quale Google Pixel scegliere per GrapheneOS?"
-    answer: "Per la massima sicurezza si consigliano i Pixel più recenti supportati. Nel 2026 punterei prima a Pixel 9/10 e relative varianti Pro; il Pixel 9a è la scelta budget più sensata. I modelli Pro con 16 GB di RAM sono ideali se si vogliono usare molti profili utente."
+    answer: "Per la massima sicurezza si consigliano i Pixel più recenti supportati. Oggi punterei prima alla serie Pixel 10 (o alla 9); il Pixel 10a, supportato fino a marzo 2033, è la scelta budget più sensata. I Pixel 11 hanno per ora un supporto solo sperimentale. I modelli Pro con 16 GB di RAM sono ideali se si vogliono usare molti profili utente."
   - question: "Le app Android e i Google Play Services funzionano su GrapheneOS?"
     answer: "GrapheneOS supporta i sandboxed Google Play Services, che permettono di usare le app che richiedono i servizi Google mantenendoli isolati in una sandbox senza privilegi speciali."
   - question: "Come si installa GrapheneOS?"
@@ -62,7 +62,7 @@ howto:
 ---
 
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Perché GrapheneOS è il gold standard della privacy mobile e quali Pixel scegliere
 > - Come installare e configurare GrapheneOS da zero
 > - Come sfruttare profili utente, sandboxed Play Services e le funzioni di sicurezza avanzate
@@ -74,7 +74,7 @@ GrapheneOS è un sistema operativo Android open source orientato a privacy e sic
 
 | Domanda | Risposta breve |
 |---|---|
-| Su quali telefoni funziona? | Solo su Google Pixel supportati ufficialmente. |
+| Su quali telefoni funziona? | Per ora solo sui Google Pixel supportati ufficialmente; il supporto al Motorola Signature 27 è previsto a inizio 2027. |
 | Serve rinunciare alle app Google? | No: i Google Play Services possono essere installati come app sandboxate. |
 | È adatto a principianti? | Sì, se si accetta di seguire una configurazione guidata e imparare i profili utente. |
 | È anonimo di default? | No. Migliora privacy e sicurezza, ma il risultato dipende dal threat model e dalle app usate. |
@@ -84,21 +84,21 @@ GrapheneOS è un sistema operativo Android open source orientato a privacy e sic
 Il tuo smartphone è il dispositivo più intimo che possiedi: conosce i tuoi spostamenti, le tue conversazioni, le tue abitudini. I sistemi operativi stock di Android e iOS condividono costantemente questi dati con Google e Apple. GrapheneOS è l'unica alternativa che offre sicurezza di livello enterprise senza compromettere la tua privacy. Questa guida ti accompagna dalla scelta del dispositivo fino alla configurazione avanzata.
 
 [GrapheneOS](https://grapheneos.org/) è un sistema operativo FOSS (Free and Open Source Software) basato sul [Android
-Open Source Project (AOSP)](https://www.android.com/), che si concentra sul miglioramento della privacy e
+Open Source Project (AOSP)](https://source.android.com/), che si concentra sul miglioramento della privacy e
 della sicurezza.
 
-Al momento GrapheneOS Rappresenta il Gold Standard dei sistemi operativi android, questa guida andrá ad
+Al momento GrapheneOS rappresenta il Gold Standard dei sistemi operativi Android, questa guida andrà ad
 analizzare tutti i vari punti e features del sistema operativo. Se siete interessati ad acquistare dispositivi con
 GrapheneOS e set-up di privacy fatti su misura sulle vostre esigenze potete mandarmi un messaggio su
-[telegram](https://t.me/turtlecute33) oppure guardare la [lista di servzi](https://t.me/privacyphoneitalia) che offro.
+[telegram](https://t.me/turtlecute33) oppure guardare la [lista di servizi](https://t.me/privacyphoneitalia) che offro.
 
 Questo articolo è un tentativo di raccogliere informazioni e conoscenze sulla sicurezza e la privacy mobile, legate al
 progetto GrapheneOS, un grazie a [PatrickD](https://x.com/patrickd_de) per aver scritto un articolo su graphene os da
-cui questa guida é ispirata.
+cui questa guida è ispirata.
 
-La scrittura di questa guida é stata lunga e ha portato via tantissimo tempo, la più grande donazione che potete fare é condividerla su **gruppi** e **canali telegram**, **twitter** e social network vari in modo che più gente possibile la veda. Un **grazie di cuore** a chiunque lo fará. Questi contenuti non sono a fini di lucro: questo sito non richiede nessun vostro dato, non ha analytics, non vi chiede email o registrazioni. Condividete la parola per mantenere vivo questo progetto.
+La scrittura di questa guida è stata lunga e ha portato via tantissimo tempo, la più grande donazione che potete fare è condividerla su **gruppi** e **canali telegram**, **twitter** e social network vari in modo che più gente possibile la veda. Un **grazie di cuore** a chiunque lo farà. Questi contenuti non sono a fini di lucro: questo sito non richiede nessun vostro dato, non ha analytics, non vi chiede email o registrazioni. Condividete la parola per mantenere vivo questo progetto.
 
-## Scelta del Dispositivo
+## Quali telefoni supporta GrapheneOS {#scelta-del-dispositivo}
 
 Probabilmente la domanda più comune di chi si avvicina al progetto GrapheneOS per la prima volta è: Perché vengono
 supportati ufficialmente così pochi dispositivi, e perché mai tutti sono costosi telefoni Pixel prodotti dalla malvagia
@@ -106,7 +106,7 @@ Google?
 
 ### Perché solo dispositivi Pixel?
 
-![Collage di dispositivi Pixel attuali](pixels.jpg)
+![Google Pixel compatibili con GrapheneOS: Pixel 9 Pro, 9 Pro Fold, 9, 8 Pro, 8, 8a e 7a](pixels.jpg)
 
 Secondo GrapheneOS, al momento semplicemente non ci sono altre scelte ragionevoli. GrapheneOS non ha alcuna esclusiva
 contrattuale per i dispositivi Google, e non perché i Pixel siano incredibilmente sicuri, ma piuttosto perché tutte le
@@ -114,8 +114,9 @@ alternative sono decisamente pessime. Il progetto GrapheneOS mantiene una [lista
 requisiti](https://grapheneos.org/faq#future-devices) per i dispositivi attualmente e futuramente supportati, e
 purtroppo, al momento solo i Pixel sono in grado di soddisfarli.
 
-I dispositivi Pixel offrono un supporto totale per i sistemi operativi alternativi grazie al
-fatto che servono come riferimento per lo sviluppo di Android. Ricevono aggiornamenti regolari e adeguati del firmware e
+I dispositivi Pixel offrono un supporto totale per i sistemi operativi alternativi. Fino ad Android 15 erano anche i
+dispositivi di riferimento dell'AOSP; da Android 16 Google non pubblica più il loro codice di supporto, quindi per
+GrapheneOS mantenerli richiede molto più lavoro, ma restano i migliori disponibili. Ricevono aggiornamenti regolari e adeguati del firmware e
 offrono avanzate funzionalità di sicurezza hardware, come il [memory
 tagging](https://discuss.grapheneos.org/d/10507-what-actually-is-the-memory-tagging-feature-and-is-it-worth-turning-on),
 che rimangono disponibili anche quando
@@ -135,11 +136,16 @@ di risorse al lavoro sul miglioramento della privacy e della sicurezza, dato che
 specifiche per l'hardware. Tuttavia, se ci fossero altri dispositivi conformi ai requisiti, il progetto GrapheneOS
 prevederebbe certamente di supportarli.
 
+Il primo caso concreto è arrivato da Motorola, che ha stretto una partnership con GrapheneOS. Il **Motorola Signature 27**,
+presentato a novembre 2026, rispetta tutti i requisiti del progetto e sarà il primo telefono non Pixel supportato
+ufficialmente. Il supporto però non è ancora disponibile (GrapheneOS lo prevede per inizio 2027), quindi se volete
+installare GrapheneOS oggi la scelta resta un Pixel.
+
 ### Esistono alternative?
 
 Esistono vari sistemi operativi alternativi per dispositivi Android che si concentrano sulla privacy e sulla sicurezza,
 o che offrono almeno un supporto più ampio ai dispositivi. Tuttavia, nessuno di questi
-può essere considerato una vera alternativa in quanto le funzionalitá di sicurezza di quest'ultimi hanno sempre grandi
+può essere considerato una vera alternativa in quanto le funzionalità di sicurezza di quest'ultimi hanno sempre grandi
 lacune.
 
 La critica più basilare che il team di GrapheneOS muove a quasi tutti questi progetti riguarda il grande ritardo o, in
@@ -189,8 +195,7 @@ Abbiamo visto che GrapheneOS supporta attualmente solo i dispositivi Pixel, poic
 di sicurezza hardware sufficienti. Tutto chiaro, ma non
 sarebbe inutile se questi dispositivi avessero delle backdoor?
 
-Come accennato, i Pixel di Google servono come
-dispositivi di riferimento per lo sviluppo di Android, portando molti esperti a lavorare su di essi. Inoltre, Google è
+I Pixel sono i telefoni su cui Google stessa sviluppa Android, il che porta molti esperti a lavorare su di essi. Inoltre, Google è
 stato molto aperto alla ricerca sulla sicurezza esterna, grazie alla quale i Pixel hanno ricevuto grande attenzione in
 questo campo. In queste circostanze, sarebbe piuttosto difficile nascondere backdoor nei dispositivi.
 
@@ -208,10 +213,12 @@ La missione di
 GrapheneOS non è interamente focalizzata sull'idea di evitare una specifica azienda a tutti i costi, ma piuttosto di
 ottenere la migliore privacy e sicurezza possibile con i migliori strumenti disponibili.
 
-### Quale Pixel scegliere?
+### Quale Pixel scegliere per GrapheneOS? {#quale-pixel-scegliere}
 
-Per la massima sicurezza, è fortemente consigliato utilizzare uno dei Pixel supportati più recenti. Nel 2026 questo
-significa guardare prima alla nona o decima generazione, mentre l'ottava resta sensata soprattutto se la possedete già.
+Per la massima sicurezza, è fortemente consigliato utilizzare uno dei Pixel supportati più recenti. Oggi questo
+significa guardare prima alla decima generazione (Pixel 10 e 10a) o alla nona, mentre l'ottava resta sensata soprattutto
+se la possedete già. Per i Pixel 11 a dicembre 2026 esiste solo un supporto sperimentale, da usare se siete disposti a
+reinstallare in caso di problemi.
 Questi dispositivi
 sono
 considerati significativamente più sicuri grazie alle funzionalità hardware che GrapheneOS può sfruttare, come il
@@ -220,7 +227,8 @@ quindi se prevedete di utilizzarlo con una SIM, potrete beneficiare di una maggi
 I modelli Pro con 16 GB di RAM sono particolarmente utili se intendete utilizzare GrapheneOS con più profili utente (i
 vantaggi di questa funzione saranno spiegati più avanti).
 
-Se cercate il miglior rapporto qualità/prezzo oggi, il Pixel 9a è probabilmente il punto d'ingresso più sensato.
+Se cercate il miglior rapporto qualità/prezzo oggi, il Pixel 10a (supportato fino a marzo 2033) è probabilmente il punto
+d'ingresso più sensato; il Pixel 9a resta un'ottima alternativa se lo trovate scontato.
 Se avete già un Pixel 8/8a potete comunque usarlo serenamente: resta un'ottima base. In ogni caso, controllate sempre
 la [tabella ufficiale sulla durata del supporto](https://grapheneos.org/faq#device-lifetime) prima di comprare un
 dispositivo usato.
@@ -228,49 +236,80 @@ dispositivo usato.
 > È possibile consultare una tabella sulla durata del supporto per ciascun dispositivo al seguente link:
 > <https://grapheneos.org/faq#device-lifetime>
 
-I dispositivi Pixel di sesta e settima generazione hanno ancora alcuni anni di supporto, il che li rende una scelta
-buona se già ne possedete uno e desiderate continuare a usarlo. Tuttavia, non è consigliabile acquistare un nuovo
-dispositivo di queste generazioni. Tenete anche presente che ci sono varie funzionalità di sicurezza che GrapheneOS
-può utilizzare solo con l'hardware delle generazioni più recenti.
+Pixel 6a, Pixel 7 e 7 Pro hanno il supporto garantito solo fino a metà/fine 2027, mentre Pixel 7a, Pixel Fold e
+Pixel Tablet arrivano a metà 2028: vanno bene se già ne possedete uno e desiderate continuare a usarlo, ma non è
+consigliabile acquistarne uno nuovo. Tenete anche presente che ci sono varie funzionalità di sicurezza che GrapheneOS
+può utilizzare solo con l'hardware delle generazioni più recenti (dall'ottava in poi).
 
 Tutto ciò che è più vecchio è considerato "End-Of-Life" e il progetto GrapheneOS sconsiglia fortemente di continuare a
 usarli, indipendentemente dal sistema operativo utilizzato. Questo vale anche se GrapheneOS fornisce ancora un
 supporto esteso per alcuni di essi, che è semplicemente pensato per ridurre i rischi e dare agli utenti il tempo di
-migrare a un dispositivo pienamente supportato. Ad esempio, non ci sono più patch firmware o supporto per i driver del
-Pixel 5a, e c'è persino una vulnerabilità nota di esecuzione di codice remoto non risolta che potrebbe essere
-sfruttata per prendere il controllo del dispositivo.
+migrare a un dispositivo pienamente supportato. Ad esempio, Pixel 6 e Pixel 6 Pro hanno finito il supporto di Google
+a ottobre 2026: GrapheneOS li aggiorna ancora in "legacy extended support", ma senza le patch del firmware, che
+nessuno può più fornire.
 
 | Modello            | RAM     | Storage (GB)     | Processore   | Profili utente contemporanei |
 |--------------------|---------|------------------|--------------|------------------------------|
+| Pixel 11 Pro Fold (sperimentale) | 16 GB | 256-1024 | Tensor G6 | 14 |
+| Pixel 11 Pro XL (sperimentale) | 12-16 GB | 256-1024 | Tensor G6 | 10-14 |
+| Pixel 11 Pro (sperimentale) | 12-16 GB | 256-1024 | Tensor G6 | 10-14 |
+| Pixel 11 (sperimentale) | 12 GB | 256-512 | Tensor G6 | 10 |
+| Pixel 10 Pro Fold  | 16 GB   | 256-1024         |  Tensor G5   |    14                           |
+| Pixel 10 Pro XL    | 16 GB   | 256-1024         |  Tensor G5   |    14                           |
+| Pixel 10 Pro       | 16 GB   | 128-1024         |  Tensor G5   |    14                           |
+| Pixel 10           | 12 GB   | 128-256          |  Tensor G5   |    10                           |
+| Pixel 10a          | 8 GB    | 128-256          |  Tensor G4   |    6                            |
 | Pixel 9 Pro Fold   | 16 GB   | 256-512          |  Tensor G4   |    14                           |
 | Pixel 9 Pro XL     | 16 GB   | 128-1024         |  Tensor G4   |    14                           |
 | Pixel 9 Pro        | 16 GB   | 128-1024         |  Tensor G4   |    14                           |
 | Pixel 9            | 12 GB   | 128-256          |  Tensor G4   |    10                           |
+| Pixel 9a           | 8 GB    | 128-256          |  Tensor G4   |    6                            |
 | Pixel 8 Pro        | 12 GB   | 128-1024         |  Tensor G3   |    10                           |
 | Pixel 8            | 8 GB    | 128-256          |  Tensor G3   |    6                            |
 | Pixel 8a           | 8 GB    | 128-256          |  Tensor G3   |    6                            |
 
+Sui Pixel 11 Pro e Pro XL la RAM dipende dallo storage: 12 GB nella versione da 256 GB, 16 GB in quelle da 512 GB e 1 TB.
+
 
 {{< cta type="inline" title="Vuoi un telefono con GrapheneOS già pronto?" text="Vendo Pixel con GrapheneOS pre-installato e configurazione privacy su misura per le tue esigenze. Setup professionale, nessun errore." url="https://shop.priorato.org" button="Scopri i Privacy Phone" icon="📱" >}}
 
-## Installazione
+## Come installare GrapheneOS {#installazione}
 
-Esistono diversi modi di installare GrapheneOS: Acquistando telefoni con il sistema operativo pre-installato,
-manualmente da linea di comando oppure tramite il web installer. Tutte le guide e le documentazioni su come farlo sono
+Esistono diversi modi di installare GrapheneOS: acquistando telefoni con il sistema operativo pre-installato,
+manualmente da linea di comando oppure tramite il [web installer](https://grapheneos.org/install/web), che il progetto
+consiglia alla maggior parte delle persone. Tutte le guide e le documentazioni su come farlo sono
 disponibili sul sito ufficiale di GrapheneOS nella sezione "install".
+
+Per darvi un'idea, con il web installer i passaggi sono questi:
+
+1. Aggiornate il Pixel e attivate lo **sblocco OEM** in _Impostazioni &raquo; Sistema &raquo; Opzioni sviluppatore_
+   (prima dovete abilitare le opzioni sviluppatore toccando più volte _Numero build_ in _Informazioni sul telefono_).
+2. Riavviate il telefono in modalità **Fastboot** tenendo premuto il tasto volume giù e collegatelo con un buon cavo
+   USB-C a un computer (Windows, macOS, Linux, ChromeOS o anche un altro telefono Android) con un browser basato su
+   Chromium come Chrome, Edge o Brave con gli Shields disattivati. Niente navigazione in incognito.
+3. Dalla pagina del web installer sbloccate il bootloader (cancella tutti i dati), scaricate la release e avviate il
+   flash senza toccare il telefono finché non ha finito.
+4. Ribloccate il bootloader dallo stesso installer: è il passaggio che attiva il verified boot completo.
+5. Al primo avvio lasciate attiva l'opzione che disattiva di nuovo lo sblocco OEM e verificate l'installazione come
+   spiegato qui sotto.
 
 ## Protezione Contro Manomissioni
 
 ### Hash della Chiave di Avvio Verificato
 
 Supponendo che ora siate fieri possessori di un dispositivo Pixel con una nuova installazione di GrapheneOS, potreste
-rimanere sorpresi dall'avviso che appare all'avvio del dispositivo. Verrá mostrata una schermata nera che avvisa che il
-sistema operativo non é più quello originale e in basso viene mostrata una stringa di
-caratteri, che é un hash
+rimanere sorpresi dall'avviso che appare all'avvio del dispositivo. Verrà mostrata una schermata nera che avvisa che il
+sistema operativo non è più quello originale e in basso viene mostrata una stringa di
+caratteri, che è un hash
 crittografico che consente di verificare che la versione di GrapheneOS installata sia autentica:
 
 | Dispositivo | Impronta Digitale della Chiave di Avvio Verificato |
 | ---------------- | ------------------------------------------------------------------ |
+| Pixel 11 Pro Fold | `a9c30aad5ed07dbc8b0b0d2acba0285c511bdc86830ab78d49334fcfd15ad43a` |
+| Pixel 11 Pro XL | `304c28314919ed32bf0aaccbe20b1c4ab88f5a46b3585ee09825946c8e74ef24` |
+| Pixel 11 Pro | `56593d128a1b547b22f325ac8c032cfc14defaaf60d27d5fcf002496a8e80d14` |
+| Pixel 11 | `3d107a0d540a4bc50c2f20835138d00b7e9738ad29b09c95d9a26f18e8a8aeb1` |
+| Pixel 10a | `d8f879d10419eddc9fcda6280718be763f6bf12299e1f72df3ea8ad8a8eb7f80` |
 | Pixel 10 Pro Fold | `55a2d44103e56d5ec65496399c417987ba77730e6488fc60ba058d09fc3caee3` |
 | Pixel 10 Pro XL | `141d7fc32af7958a416f2661b37cf6f27bfb376fb5ce616aeaa27a82c7a04f74` |
 | Pixel 10 Pro | `4e8ee8f717754052198ca6d2d3aaa232e2461b4293c0d6f297e519cc778de093` |
@@ -375,9 +414,9 @@ attivare la funzione di scrambling del PIN, che aumenta la difficoltà per un os
 tramite impronte digitali o altri canali.
 
 È possibile configurare lo Sblocco con Impronta Digitale, ma per una sicurezza ottimale dovreste considerare di
-limitarlo all'autenticazione all'interno delle app (disattivando quindi _"Usa per sbloccare lo schermo"_). Il team di
-GrapheneOS ha appena introdotto  di un sistema di sblocco a 2 fattori con impronta digitale, che richiederà
-sia una scansione dell'impronta che il PIN/password.
+limitarlo all'autenticazione all'interno delle app (disattivando quindi _"Usa per sbloccare lo schermo"_). In
+alternativa GrapheneOS offre lo sblocco a 2 fattori con impronta digitale: dopo l'impronta vi chiede anche un PIN, così
+potete usare una password lunga come metodo principale e impronta più PIN corto per gli sblocchi di tutti i giorni.
 
 Se avete una eSIM o, soprattutto, una SIM fisica, ha senso configurare un PIN per la SIM, che però dovrebbe essere
 diverso da quello usato per lo sblocco.
@@ -415,17 +454,17 @@ introdotta per proteggere contro l'estrazione di dati non crittografati.
 Sebbene sia possibile per le applicazioni mettere i dati sensibili "al sicuro" quando il dispositivo si blocca, spetta
 agli sviluppatori implementare effettivamente questa funzionalità, cosa che raramente accade. Anche gli sviluppatori
 del messenger Signal, focalizzato sulla privacy, hanno mostrato scarso interesse nell'implementare questa
-funzionalità, lasciandola a fork come Molly la possibilitá di gestirla meglio. Riavviando automaticamente il dispositivo dopo un
+funzionalità, lasciando a fork come Molly la possibilità di gestirla meglio. Riavviando automaticamente il dispositivo dopo un
 certo periodo di tempo, esso ritorna a uno stato di "prima del primo sblocco" (BFU).
 
-Il timer di riavvio inizia ogni volta che il dispositivo si blocca e si resetta con un sblocco riuscito. Di default,
+Il timer di riavvio inizia ogni volta che il dispositivo si blocca e si resetta con uno sblocco riuscito. Di default,
 il timer è impostato su 18 ore, con il valore minimo disponibile, e più sicuro, di 10 minuti. Notare che il timer
 inizierà solo se il dispositivo è stato sbloccato almeno una volta dall'ultimo riavvio.
 
 Con il valore predefinito di 18 ore, il timer sarà annullato durante un uso costante per evitare impatti
 sull'esperienza utente. Grazie agli aggiornamenti molto frequenti di GrapheneOS che richiedono comunque riavvii
 regolari, questa funzione ha anche un'utilità secondaria, ovvero l'installazione di quest'ultimi se il telefono sta fermo in un cassetto. Se causa ancora riavvii troppo frequenti, il timer può
-essere aumentato fino a 78 ore o persino disabilitato completamente - anche se GrapheneOS sconsiglia fortemente questa
+essere aumentato fino a 72 ore o persino disabilitato completamente, anche se GrapheneOS sconsiglia fortemente questa
 opzione.
 
 Notare che se prevedete di utilizzare profili utente secondari, questa funzione può risultare particolarmente
@@ -459,7 +498,7 @@ In altre parole, è possibile collegarsi e utilizzare dati USB-C mentre il dispo
 bloccato e scollegato, rifiuterà nuove connessioni. Questa misura include la disattivazione delle modalità alternative
 USB-C come DisplayPort.<br><br>
 L'opzione più sicura, ma anche la più scomoda, è disabilitare completamente la porta USB-C mentre il sistema operativo
-è in esecuzione. Questo bloccherá anche eventuali vulnerabilità presenti nella logica di alimentazione del dispositivo (in caso ce ne fossero),
+è in esecuzione. Questo bloccherà anche eventuali vulnerabilità presenti nella logica di alimentazione del dispositivo (in caso ce ne fossero),
 ma richiederà di spegnere l'impostazione per ogni volta che vorrete ricaricare il dispositivo.
 
 ### Superficie di Attacco Wireless
@@ -470,8 +509,8 @@ componenti hardware è diventato la norma nei dispositivi mobili. I Pixel hanno 
 radio, e se lo desiderate, potreste rimuovere i chip singolarmente e il dispositivo continuerebbe a funzionare.
 
 Anche se non abilitato di default, è possibile impostare un timer per disattivare automaticamente Wi-Fi e
-Bluetooth. Il timer inizia non appena non c'è più una connessione attiva. Il progetto GrapheneOS sta pianificando di
-estendere questa funzione anche all'NFC in futuro.
+Bluetooth. Il timer inizia non appena non c'è più una connessione attiva. Dal 2025 la stessa opzione di spegnimento
+automatico esiste anche per l'NFC.
 
 La questione della connettività cellulare è molto più complessa. Innanzitutto, 5G, SMS, MMS e chiamate funzionano
 generalmente bene su GrapheneOS come farebbero con Android stock. GrapheneOS aggiunge vari interruttori che tentano
@@ -560,12 +599,12 @@ attraverso la VPN, nemmeno se utilizzate una connessione Wi-Fi invece della rete
 Abilitare il risparmio dati globale (cioè in tutti i profili utente) impedirà alle app di utilizzare i dati cellulari
 in background. Le app che utilizzano servizi in primo piano, ovvero quelle che rimangono attive in primo piano tramite
 una notifica permanente o usate dall'utente, sono escluse da questa restrizione. È inoltre possibile limitare l'uso dei dati mobili per
-singola app. Non é quindi un modo veramente utile per migliorare la sicurezza del dispositivo.
+singola app. Non è quindi un modo veramente utile per migliorare la sicurezza del dispositivo.
 
 **Che dire dell'uso senza SIM?**
 
 Se non avete una SIM card e non siete in modalità aereo, il vostro dispositivo si collegherà comunque alla rete
-cellulare ma non si autenticherà e non condividerá alcun identificatore hardware. Potrete comunque effettuare
+cellulare ma non si autenticherà e non condividerà alcun identificatore hardware. Potrete comunque effettuare
 chiamate di emergenza e ricevere avvisi di emergenza.
 
 >Notare che effettuare una chiamata di emergenza condividerà gli identificatori radio del vostro dispositivo.
@@ -631,7 +670,7 @@ Proprio come potete disabilitare le protezioni contro gli exploit delle app su b
 permessi dalle app secondo il vostro giudizio. Fate attenzione però a non rimuovere permessi dalle app di sistema
 installate di default, poiché questo potrebbe causare problemi imprevisti.
 
-Particolarmente fondamentali da gestire in maniera accurata sono i permessi di rete (da dare solo alle app che lo necessitano. Se un app non dovrebbe comunicare con internet toglietegli questo permesso), localizzazione (accesso gps), memoria interna (accesso ai file), fotocamera e microfono. Dalle impostazioni é possibile vedere i vari permessi delle app, é importantissimo revisionarli occasionalmente.
+Particolarmente fondamentali da gestire in maniera accurata sono i permessi di rete (da dare solo alle app che lo necessitano. Se un'app non dovrebbe comunicare con internet toglietegli questo permesso), localizzazione (accesso gps), memoria interna (accesso ai file), fotocamera e microfono. Dalle impostazioni è possibile vedere i vari permessi delle app, è importantissimo revisionarli occasionalmente.
 
 ### Accesso limitato (storage scope)
 
@@ -665,7 +704,7 @@ tanto tempo che chi sta chiamando potrebbe decidere di riagganciare. In alternat
 microfono e fotocamera abilitato a livello di sistema e negare questi permessi a livello di singola app: Lasciandoli
 abilitati per le app di telefono e fotocamera, impostando tutte le altre su 'Chiedi ogni volta'.
 
-Se siete certi che non avrete mai bisogno di questi sensori, potreste anche acquistare dispositivi con microfoni e telecamera rimossi anche se mediamente i prezzi sono ESTREMAMENTE più alti in quanto il rischio di danneggiare parti durante la rimozione dei sensori é molto alta.
+Se siete certi che non avrete mai bisogno di questi sensori, potreste anche acquistare dispositivi con microfoni e telecamera rimossi anche se mediamente i prezzi sono ESTREMAMENTE più alti in quanto il rischio di danneggiare parti durante la rimozione dei sensori è molto alto.
 
 ### Aggiornamenti di Sistema
 
@@ -729,7 +768,7 @@ priorità.
 
 ## Profili Utente Secondari
 
-I profili utente simulano l'avere telefoni separati per consentire a più utenti di condividere lo stesso dispositivo o per creare compartimentalizzazione nel telefono del utente.
+I profili utente simulano l'avere telefoni separati per consentire a più utenti di condividere lo stesso dispositivo o per creare compartimentalizzazione nel telefono dell'utente.
 Nel seguito esploreremo come utilizzare questa funzione per isolare le app tra loro e compartimentare i dati
 dell'utente. Prima di ciò, va notato che l'isolamento fornito dalla sandbox delle app e la compartimentazione offerta
 dagli "scope" di accesso prima trattati saranno già sufficienti per molti utenti.
@@ -784,7 +823,7 @@ volte in profili diversi.
 
 Separare le app tra profili diversi impedirà loro di comunicare facilmente tra loro. Ad esempio, c'è l'app principale
 di Facebook ma anche l'app separata di Facebook Messenger. Se entrambe le app sono d'accordo, possono utilizzare
-qualcosa di simile alla comunicazione tra processi per scambiare informazioni - ma solo se entrambe sono in esecuzione
+qualcosa di simile alla comunicazione tra processi per scambiare informazioni, ma solo se entrambe sono in esecuzione
 nello stesso profilo utente.
 
 Se avete app in esecuzione in background nel vostro profilo Proprietario, saranno sempre attive a meno che non le
@@ -805,7 +844,7 @@ secondario invece del Proprietario per il vostro uso regolare, questo problema s
 mettere i dati del Proprietario a riposo richiede un riavvio, mettere a riposo i dati di un utente secondario richiede
 semplicemente di terminare la sua sessione.
 
-La funzione più utile dei profili é comunque quella di creare ambienti compartimentalizzati con trade-offs di privacy e sicurezza differenti e con set-up di rete diversi. É possibile per esempio creare un profilo tutto sotto tor grazie ad applicazioni come [invizible pro](https://invizible.net/en/downloads/), uno sotto VPN con [Wireguard](https://download.wireguard.com/android-client/) e uno totalmente clearnet avendo 3 threat model differenti.
+La funzione più utile dei profili è comunque quella di creare ambienti compartimentalizzati con trade-offs di privacy e sicurezza differenti e con set-up di rete diversi. È possibile per esempio creare un profilo tutto sotto Tor grazie ad applicazioni come [Invizible Pro](https://invizible.net/en/downloads/), uno sotto VPN con [WireGuard](https://download.wireguard.com/android-client/) e uno totalmente clearnet avendo 3 [threat model](/threat-model/) differenti.
 
 ### Numero di Profili Utente
 
@@ -814,17 +853,18 @@ l'utente ospite. Tuttavia, poter creare così tanti profili utente non significa
 contemporaneamente, poiché ciò influirebbe negativamente sulle prestazioni del dispositivo. GrapheneOS scala il numero
 massimo di utenti concorrenti in base alla quantità di RAM integrata nel dispositivo.
 
-| | Pixel 9 Pro Fold | Pixel 9 Pro XL | Pixel 9 Pro | Pixel 9 | Pixel 8 Pro | Pixel 8 & 8a |
-| ------- | ---------------- | -------------- | ----------- | ------- | ----------- | ------------ |
-| RAM | 16 GB | 16 GB | 16 GB | 12 GB | 12 GB | 8 GB |
-| Profili | 14 | 14 | 14 | 10 | 10 | 6 |
+| RAM | Modelli consigliati | Profili contemporanei |
+| ----- | ------------------- | --------------------- |
+| 16 GB | Pixel 11 Pro Fold, 11 Pro e 11 Pro XL (da 512 GB e 1 TB), 10 Pro Fold, 10 Pro XL, 10 Pro, 9 Pro Fold, 9 Pro XL, 9 Pro | 14 |
+| 12 GB | Pixel 11, 11 Pro e 11 Pro XL (da 256 GB), 10, 9, 8 Pro | 10 |
+| 8 GB | Pixel 10a, 9a, 8, 8a | 6 |
 
 ### Profili Utente: Configurazioni Avanzate
 
 Se avete profili utente per casi d'uso in cui non è mai necessario che quel profilo rimanga attivo in background,
 potete disattivare l'opzione _"Consenti esecuzione in background"_ modificando quel profilo tramite il profilo
 Proprietario. In questo modo, non dovrete esplicitamente terminare la sessione dell'utente, poiché semplicemente
-passando a un altro profilo, quello precedente sarà messo a riposo, riasparmiando così RAM, CPU e batteria.
+passando a un altro profilo, quello precedente sarà messo a riposo, risparmiando così RAM, CPU e batteria.
 
 <div style="display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap;">
   <figure style="width: 48%; margin: 0;">
@@ -847,9 +887,9 @@ Il profilo Proprietario può installare le sue app in altri profili utente.
 Potreste rimanere sorpresi di scoprire che i profili utente possono aggiornare le app di altri profili e che il
 profilo Proprietario può installare le sue app in un altro profilo. Non avevamo detto che i file system di ciascun
 profilo sono completamente isolati? Beh, sì, ma non è come se ogni profilo funzionasse su un sistema operativo
-completamente indipendente, il codice delle applicazioni puó essere condiviso tra profili usando dei layer di comunicazione che rendono più comode molte funzionalitá.
+completamente indipendente, il codice delle applicazioni può essere condiviso tra profili usando dei layer di comunicazione che rendono più comode molte funzionalità.
 
-Oltre a la clonazione delle app tra profili é anche possibile installare store di download applicazioni all'interno dei vari profili singolarmente.
+Oltre alla clonazione delle app tra profili è anche possibile installare store di download applicazioni all'interno dei vari profili singolarmente.
 
 ### Svantaggi
 
@@ -862,8 +902,8 @@ non dovrebbe accadere troppo spesso.
 Come menzionato, i file system dei profili sono completamente isolati, il che significa che non c'è un modo nativo
 per, ad esempio, condividere un meme visto sui social media in un profilo tramite un messenger in un altro profilo.
 Soluzioni comuni includono la sincronizzazione di file basata su cloud, come [Cryptomator](https://cryptomator.org/),
-o avere un app di messaggistica con cui scambiarvi i file anche se potrebbe non essere ideale lato privacy. Potreste configurare una sincronizzazione locale dei file utilizzando app come
-[Syncthing](https://github.com/Catfriend1/syncthing-android) o un'app server+client FTP, ma solitamente sono fastidiose
+o avere un'app di messaggistica con cui scambiarvi i file anche se potrebbe non essere ideale lato privacy. Potreste configurare una sincronizzazione locale dei file utilizzando app come
+[Syncthing-Fork](https://github.com/researchxxl/syncthing-android) o un'app server+client FTP, ma solitamente sono fastidiose
 da configurare. 
 
 Se state installando app in profili secondari che richiedono la verifica tramite SMS, potreste dover temporaneamente
@@ -873,8 +913,9 @@ abilitare _"Attiva chiamate telefoniche e SMS"_ per quell'utente.
 
 La funzione di spazio privato è una recente aggiunta ad Android. Tecnicamente, si tratta semplicemente di un profilo
 utente secondario annidato all'interno del profilo Proprietario: Quando lo spazio è bloccato, l'utente del profilo
-privato è fermato, e quando lo spazio è sbloccato, il profilo utente è avviato. Ad eccezione della clipboard condivisa
-con il Proprietario, è separato allo stesso modo di un profilo utente secondario.
+privato è fermato, e quando lo spazio è sbloccato, il profilo utente è avviato. Di default condivide la clipboard con
+il profilo che lo contiene (GrapheneOS aggiunge un'opzione per bloccare questa condivisione), per il resto è separato
+allo stesso modo di un profilo utente secondario.
 
 Il vantaggio di usare uno spazio privato rispetto a un profilo utente secondario è che l'interfaccia utente, in luoghi
 come notifiche e impostazioni, sarà "fusa" mentre lo spazio è sbloccato. Questo significa che se c'è una notifica
@@ -882,11 +923,12 @@ dallo spazio privato, sarà completamente visualizzata nel profilo Proprietario 
 dove viene mostrato solo il nome dell'app e dell'utente). Sebbene ciò lo renda leggermente meno isolato rispetto a un
 utente dedicato, gli spazi privati possono essere molto più convenienti.
 
-Rispetto ai 31 profili secondari disponibili, un dispositivo può avere solo uno spazio privato e deve sempre far parte
-del Proprietario. Il progetto GrapheneOS sta considerando modifiche per migliorare gli spazi privati. Va notato che
-l'utente dello spazio privato non è elencato nell'interfaccia di gestione utenti, il che significa che funzionalità
-come l'installazione di app del Proprietario nello spazio privato non sono disponibili. Inoltre, bloccare lo spazio
-privato non elimina le chiavi di crittografia come farebbe la chiusura della sessione di un profilo secondario.
+Rispetto ai 31 profili secondari disponibili, ogni utente può avere un solo spazio privato. Su Android stock deve far
+parte del Proprietario, mentre GrapheneOS lo permette anche dentro i profili secondari. GrapheneOS ha aggiunto anche il
+supporto alla funzione "Installa app disponibili", quindi potete installare nello spazio privato le app già presenti nel
+profilo principale. Di default bloccare lo spazio privato non elimina subito le chiavi di crittografia (così resta
+possibile sbloccarlo con l'impronta), ma GrapheneOS offre un'opzione per metterlo a riposo appena lo bloccate, come
+succede chiudendo la sessione di un profilo secondario.
 
 Uno svantaggio degli spazi privati, rispetto ai profili utente completi, è che non è possibile concedere loro accesso
 a _"chiamate telefoniche e SMS"_. Questo impedisce la verifica tramite SMS e limita l'uso di alcune app.
@@ -899,15 +941,15 @@ dispositivo separata per crearli. Quest’app, e attraverso essa l'azienda a cui
 proprietà dei dati all'interno del profilo di lavoro. Tuttavia, ci sono app di gestione locali, come
 [Shelter](https://f-droid.org/en/packages/net.typeblog.shelter/), che permettono la creazione e gestione di un profilo
 di lavoro senza un proprietario esterno. In ogni caso, dovrete sempre fidarvi di un'app di terze parti per utilizzare
-i profili di lavoro, a meno che non programmiate la vostra o che verifichiate il codice di Shelter che é comunque open source.
+i profili di lavoro, a meno che non programmiate la vostra o che verifichiate il codice di Shelter che è comunque open source.
 
-Gli spazi privati hanno un'isolamento migliore, una crittografia più robusta e un'integrazione dell'interfaccia utente
+Gli spazi privati hanno un isolamento migliore, una crittografia più robusta e un'integrazione dell'interfaccia utente
 migliore con il profilo Proprietario. Le app di gestione dei profili di lavoro possono consentire molta comunicazione
 tra il profilo Proprietario e il profilo di lavoro annidato. Ad esempio, i profili di lavoro non bloccano la
 comunicazione delle applicazioni tra profili, il che può aumentare la comodità ma influire negativamente sulla privacy
 e sulla sicurezza. 
 
-Generalmente sono strumenti comodi e utili, se potete farne a meno é un toccasana per sicurezza e privacy ma sono un opzione ideale in caso di bisogno di compartimentalizzare due "identitá" che avete bisogno di usarte contemporaneamente.
+Generalmente sono strumenti comodi e utili, se potete farne a meno è un toccasana per sicurezza e privacy ma sono un'opzione ideale in caso di bisogno di compartimentalizzare due "identità" che avete bisogno di usare contemporaneamente.
 
 ### VPN
 
@@ -922,7 +964,7 @@ cioè bypass delle connessioni VPN.
 
 Al momento, il progetto GrapheneOS raccomanda solo l'uso delle app ufficiali di WireGuard (usabile su tutte le VPN commerciali e self-hosted) e Mullvad.
 
-## Applicazioni
+## Applicazioni e store su GrapheneOS {#applicazioni}
 
 Una nuova installazione di GrapheneOS include un numero minimo di applicazioni, e ci sono diversi motivi per questo:
 includere più app nel sistema operativo aumenterebbe la superficie d'attacco sin dall'inizio. GrapheneOS preferisce
@@ -934,7 +976,7 @@ di essi sarebbero realmente in linea con i suoi valori e obiettivi.
 Tra le poche app disponibili, GrapheneOS include il proprio 'App Store'. Questo repository è principalmente destinato
 alla distribuzione delle applicazioni sviluppate direttamente dal progetto GrapheneOS e di versioni rinforzate di app
 open-source. La lista delle app disponibili sarà volutamente mantenuta minima, mentre le app di terze parti dovrebbero
-cercare di essere incluse in Accrescent, lo store ufficialmente approvato di GrapheneOS, installabile tramite l'app store di Graphene.
+cercare di essere incluse in Accrescent, lo store alternativo consigliato da GrapheneOS, installabile tramite l'app store di Graphene.
 
 ### Applicazioni Preinstallate
 
@@ -950,7 +992,7 @@ raccolta invasiva di statistiche d'uso né caricare le foto sui loro servizi. Al
 l'editor di screenshot (Markup) e il Termometro (per i Pixel con sensore appropriato), sono presenti nel GrapheneOS
 App Store, poiché non disponibili nel Play Store.
 
-Da notare come tutte le app stock di graphene sono comunque di alta qualitá e ottimizzate per sicurezza e privacy: per esempio la camera stock rimuove i metadati dalle foto che scattate e le app hanno tutte solo i minimi permessi richiesti per il funzionamento.
+Da notare come tutte le app stock di graphene sono comunque di alta qualità e ottimizzate per sicurezza e privacy: per esempio la camera stock rimuove i metadati dalle foto che scattate e le app hanno tutte solo i minimi permessi richiesti per il funzionamento.
 
 ### Fotocamera
 
@@ -965,14 +1007,14 @@ GrapheneOS. Per ridurre la superficie d'attacco, l'accesso diretto all'hardware 
 controllato tramite un toggle aggiuntivo. Il toggle _'Accesso speciale agli acceleratori hardware per le app Google'_
 è abilitato di default ma non concede accessi aggiuntivi ai dati.
 
-In caso vogliate foto di qualitá più alta potete installare la google cam e disattivare l'accesso ad internet per l'applicazione.
+In caso vogliate foto di qualità più alta potete installare la Pixel Camera (non richiede i Play Services) e disattivare l'accesso ad internet per l'applicazione.
 
 ### Galleria
 
-GrapheneOS prevede di sostituire completamente l'attuale app Galleria, ma al momento non è disponibile alcuna app
-con licenza accettabile e capacità di editing delle immagini adeguata. Se cercate un'alternativa open-source valida,
-GrapheneOS consiglia [IacobIonut01/Gallery](https://github.com/IacobIonut01/Gallery/blob/main/README.md) e
-[Aves](https://github.com/deckerst/aves/blob/develop/README.md). Personalmente trovo ottima anche tutta la suite di app tra cui anche la galleria di [Fossify](https://fossify.org), se cercate app stock alternative open source queste sono tutte ottime.
+L'attuale app Galleria è quella base dell'AOSP. GrapheneOS prevede di sostituirla con una versione autonoma della
+galleria che sta sviluppando per la sua app Fotocamera, ma per ora non è ancora disponibile. Se cercate un'alternativa
+open-source valida, due delle più apprezzate sono [ReFra](https://github.com/IacobIonut01/ReFra) (prima si chiamava
+Gallery) e [Aves](https://github.com/deckerst/aves/blob/develop/README.md). Personalmente trovo ottima anche tutta la suite di app tra cui anche la galleria di [Fossify](https://fossify.org), se cercate app stock alternative open source queste sono tutte ottime.
 
 ### Tastiera
 
@@ -985,9 +1027,9 @@ La moderna Gboard di Google è sicuramente una delle tastiere migliori al moment
 opta per statistiche d'uso e altre opzioni invasive. Ricordate che le tastiere attive hanno accesso a tutto il testo
 digitato, al testo in modifica e ai contenuti degli appunti in ogni momento.
 
-Se cercate un'alternativa open-source, valutate [HeliBoard](https://github.com/Helium314/HeliBoard) che é al momento secondo me la miglior tastiera open source android. Ci sono anche altre alternative come floris o futo che peró trovo ancora molto acerbe. 
+Se cercate un'alternativa open-source, valutate [HeliBoard](https://github.com/HeliBorg/HeliBoard) che è al momento secondo me la miglior tastiera open source Android. Ci sono anche altre alternative come FlorisBoard o FUTO Keyboard che però trovo ancora molto acerbe. 
 
-Un opzione potrebbe essere anche usate la GBoard togliendole i permessi di rete anche se personalmente tendo a sconsigliare questa opzione.
+Un'opzione potrebbe essere anche usare la Gboard togliendole i permessi di rete anche se personalmente tendo a sconsigliare questa opzione.
 
 ### Browser Vanadium
 
@@ -997,73 +1039,7 @@ contenuti web. Il progetto consiglia di usare il browser così com'è; estension
 farvi distinguere di più, rendendovi più facilmente tracciabili. Per impedire ai siti web di accedere ai sensori
 standard, potete disattivare il permesso _'Sensori'_ per l'app del browser.
 
-É un browser di altissima qualitá consigliatissimo come utilizzo di tutti i giorni. Su dispositivi mobili evitate assulutamente i browser basati su firefox in quanto garantiscono livelli di sicurezza molto minori.
-
-## Compatibilità delle App
-
-Attualmente, solo un sottoinsieme molto ristretto di app Android non è compatibile con GrapheneOS. Queste sono
-specificamente app che utilizzano il Play Integrity API, che richiede che il sistema operativo sia ufficialmente
-certificato da Google. Questo colpisce principalmente app bancarie/finanziarie, giochi competitivi basati sulla
-posizione come Ingress, oltre a alcuni casi strani come l'app McDonald's, Authy e l'app Uber per conducenti.
-Implementando questa funzione, queste app scelgono di vietare l'uso di sistemi operativi alternativi e modificati.
-
-Ciò impedisce anche i pagamenti NFC tramite Google Pay. In pratica, la situazione cambia molto da banca a banca:
-alcune app bancarie europee e alcuni wallet proprietari funzionano, altre no. Considerate i pagamenti contactless su
-GrapheneOS come una funzione da verificare caso per caso, non come una garanzia generale.
-
-Anche se GrapheneOS fornisce lo stesso modello di sicurezza standard di Android stock, Google certifica i sistemi
-operativi non in base alla sicurezza, ma al fatto che siano stati concessi in licenza. Esistono modi per aggirare
-alcune di queste restrizioni, ma probabilmente sarebbero bloccati col tempo e rappresenterebbero solo una soluzione
-temporanea. Secondo il progetto GrapheneOS, l'unica soluzione permanente è un'azione regolatoria o legale basata sul
-fatto che si tratta di un comportamento altamente anticoncorrenziale e illegale. Personalmente trovo tutta questa faida un problema inutile in quanto si possono utilizzare mezzi di pagamento migliori come Bitcoin o Cash.
-
-### Dipendenza dai Play Services
-
-Un altro aspetto della compatibilità delle app di Graphene è che alcune applicazioni dipendono dai Play Services di
-Google, spesso per messaggi e social media. Molte app si affidano al Firebase Cloud Messaging (FCM) di Google per
-ricevere notifiche. Alcune app possono ripiegare su propri meccanismi di push o polling frequente, ma ciò richiede
-spesso l'esecuzione dell'app con un servizio in primo piano.
-
-Un esempio è Signal, che utilizza il proprio meccanismo di push quando FCM non è disponibile. Tuttavia, ci sono
-segnalazioni di prestazioni scarse e inefficienza (consumo eccessivo di batteria). In alternativa, il client
-[Molly](https://molly.im/) è spesso raccomandato per l'uso senza Play Services.
-
-Per le app che dipendono strettamente dai Play Services, avete la possibilità di installare e utilizzare i Google Play
-Services ufficiali limitati al sandbox delle app standard. Grazie al livello di compatibilità, Google Play non
-riceverà alcun accesso speciale o privilegi su GrapheneOS. Fornisce una compatibilità quasi completa, fatta eccezione
-per un piccolo sottoinsieme di funzionalità non ancora portate o non implementabili a causa della loro natura
-intrinsecamente privilegiata. Il Play Store e i suoi servizi sono completamente disponibili, inclusi gli acquisti
-in-app e i controlli delle licenze di app/contenuti. Può installare, aggiornare e disinstallare app come al solito,
-purché autorizzato come sorgente di app e con consenso per ogni azione.
-
-Per utilizzare il livello di compatibilità, installate 'Google Play services' dal GrapheneOS App Store. Questo
-installerà anche il Play Store, che è una dipendenza dei Play Services. Sui setup più vecchi, precedenti ad Android 15,
-può comparire anche **Google Services Framework**: se c'è, non rimuovetelo. L'uso del Play Store richiede l'accesso a
-un account Google solo se volete installare app dal Play Store o usare funzioni dipendenti dall'account.
-
-Dopo aver installato i Play Services, riceverete una notifica _"Permesso opzionale mancante"_ dal livello di
-compatibilità. Toccandola, vi verrà chiesto se volete consentire ai Google Play Services di funzionare sempre in
-background, mantenendo aperta una connessione al server FCM di Google per notifiche affidabili, ma riducendo la durata
-della batteria. Accettando, l'uso in background verrà impostato su 'Non ottimizzato'. Lasciandolo su 'Ottimizzato' si
-limiterà fortemente l'uso in background in base a quanto viene utilizzato, mentre disabilitarlo impedirà quasi
-totalmente l'uso in background. Scegliete in base all'importanza delle notifiche push tramite FCM per voi.
-
-Se volete evitare Google il più possibile, potete installarli solo nel profilo in cui vi servono davvero. La scelta
-più semplice resta spesso l'Owner profile; se invece volete compartimentalizzare le app che dipendono da Google,
-installate Play Services in un profilo utente o di lavoro separato e lasciate pulito il resto del dispositivo.
-
-### Android Auto
-
-Se avete connesso il vostro telefono Android alla vostra auto, probabilmente conoscete Android Auto. Originariamente
-richiede accessi privilegiati, ma il livello di compatibilità sandboxed di GrapheneOS lo rende utilizzabile con un
-livello di privilegi ridotto. Potete installare e utilizzare le versioni ufficiali di Android Auto, ma deve essere
-installato tramite il GrapheneOS App Store. 
-
-Dopo l'installazione, aprite _Impostazioni &raquo; App &raquo; Sandboxed Google Play &raquo; Android Auto_ e abilitate
-almeno _"Consenti permessi per Android Auto cablato"_. Se non funziona solo con questo toggle, potrebbe essere
-necessario abilitare anche i permessi wireless. Permessi aggiuntivi per il reindirizzamento dell'audio, delle chiamate
-telefoniche e delle notifiche ad Android Auto possono essere concessi a vostra discrezione. Notate che attualmente
-Android Auto non funziona da uno spazio privato o profilo di lavoro.
+È un browser di altissima qualità consigliatissimo come utilizzo di tutti i giorni. Su dispositivi mobili evitate assolutamente i browser basati su firefox in quanto garantiscono livelli di sicurezza molto minori.
 
 ### Obtainium e App Verifier
 
@@ -1133,15 +1109,15 @@ un pacchetto dannoso con una firma valida. Questo è probabilmente più difficil
 codice sorgente su piattaforme come GitHub, che F-Droid potrebbe utilizzare per compilare e firmare pacchetti alla
 cieca.
 
-Generalmente non cé uno store perfetto per scaricare le app, il client per F-Droid [Droidify](https://droidify.eu.org/) fixa alcune delle problematiche di questo store di applicativi ed é per questo raccomandato rispetto al client originale.
+Generalmente non c'è uno store perfetto per scaricare le app, il client per F-Droid [Droidify](https://droidify.app/) fixa alcune delle problematiche di questo store di applicativi ed è per questo raccomandato rispetto al client originale.
 
-Purtroppo non cé al momento una soluzione definitiva per scaricare le app su graphene, come leggerete dopo ogni scelta porta vantaggi di sicurezza, privacy o comoditá introducendo a sua volta altri problemi. Usate la soluzione che più si addice ai vostri bisogni.
+Purtroppo non c'è al momento una soluzione definitiva per scaricare le app su graphene, come leggerete dopo ogni scelta porta vantaggi di sicurezza, privacy o comodità introducendo a sua volta altri problemi. Usate la soluzione che più si addice ai vostri bisogni.
 
 ### Play Store & Aurora Store
 
 Attualmente, l'app ufficiale del Google Play Store rimane il metodo più sicuro (ma non privacy) per installare app closed-source,
 soprattutto rispetto a siti mirror come [APKPure](https://apkpure.com/apkpure-app.html), che hanno copie di tutti i
-pacchetti di applicazioni del Play Store - spesso usati per bypassare restrizioni regionali. Per ribadire, le app Play
+pacchetti di applicazioni del Play Store (spesso usati per bypassare restrizioni regionali). Per ribadire, le app Play
 Store e Play Services di Google sono trattate come app regolari senza privilegi speciali su GrapheneOS, e la decisione
 di separarle in un profilo secondario è a discrezione dell'utente.
 
@@ -1154,27 +1130,94 @@ utilizzare l'opzione anonima poco affidabile di Aurora.
 
 C'è una critica sul fatto che l'uso di molte app, servizi e infrastrutture di Google possa contraddire lo scopo di
 usare GrapheneOS. A questo proposito, il progetto chiarisce che lo scopo di GrapheneOS non è evitare specificamente
-Google, ma fornire un alto livello di privacy e sicurezza - anche per chi non vuole fare grandi sacrifici in termini
+Google, ma fornire un alto livello di privacy e sicurezza, anche per chi non vuole fare grandi sacrifici in termini
 di esperienza utente. Il lavoro continuo per fornire un livello di compatibilità completamente funzionale per i
 servizi di Google non è una caratteristica banale, ma una in cui GrapheneOS sta investendo molte risorse. In ogni
 caso, una nuova installazione di GrapheneOS è completamente priva di Google, e la scelta di utilizzare il livello di
 compatibilità o evitarlo è completamente vostra.
 
 ### Riflessione sui vari store
-Personalmente trovo obtanium un ottima app che peró purtroppo pecca sul fatto che non permette agli utenti di "scoprire" nuove app ma solo di scaricare app specifiche. 
+Personalmente trovo Obtainium un'ottima app che però purtroppo pecca sul fatto che non permette agli utenti di "scoprire" nuove app ma solo di scaricare app specifiche. 
 
 Parlando di Droidify, Aurora e Google Play, oggi farei questa sintesi: **Droidify/F-Droid** hanno senso per software
 open source se accettate i trade-off di sicurezza; **Google Play** resta la fonte più robusta per le app proprietarie;
 **Aurora** la terrei come opzione secondaria o di emergenza, non come scelta principale.
 
-Il play store di google é la soluzione più sicura ma con i maggiori trade-offs di privacy richiesti (permessi, dipendenze, account e dati personali). Se cercate altissima sicurezza questo rimane il metodo più restistente ad attacchi esdterni. A mio parere tutti gli store soddisfano richieste di mercato divcerse.
+Il Play Store di Google è la soluzione più sicura ma con i maggiori trade-offs di privacy richiesti (permessi, dipendenze, account e dati personali). Se cercate altissima sicurezza questo rimane il metodo più resistente ad attacchi esterni. A mio parere tutti gli store soddisfano richieste di mercato diverse.
 
-## Problemi e Risoluzioni
+## Compatibilità delle App: banche, Google Wallet e Play Integrity
+
+Attualmente, solo un sottoinsieme molto ristretto di app Android non è compatibile con GrapheneOS. Queste sono
+specificamente app che utilizzano il Play Integrity API, che richiede che il sistema operativo sia ufficialmente
+certificato da Google. Questo colpisce principalmente app bancarie/finanziarie, giochi competitivi basati sulla
+posizione come Ingress, oltre a alcuni casi strani come l'app McDonald's, Authy e l'app Uber per conducenti.
+Implementando questa funzione, queste app scelgono di vietare l'uso di sistemi operativi alternativi e modificati.
+
+Ciò impedisce anche i pagamenti contactless (NFC) tramite Google Wallet. In pratica, la situazione cambia molto da banca a banca:
+alcune app bancarie europee e alcuni wallet proprietari funzionano, altre no. Considerate i pagamenti contactless su
+GrapheneOS come una funzione da verificare caso per caso, non come una garanzia generale.
+
+Anche se GrapheneOS fornisce lo stesso modello di sicurezza standard di Android stock, Google certifica i sistemi
+operativi non in base alla sicurezza, ma al fatto che siano stati concessi in licenza. Esistono modi per aggirare
+alcune di queste restrizioni, ma probabilmente sarebbero bloccati col tempo e rappresenterebbero solo una soluzione
+temporanea. Secondo il progetto GrapheneOS, l'unica soluzione permanente è un'azione regolatoria o legale basata sul
+fatto che si tratta di un comportamento altamente anticoncorrenziale e illegale. Personalmente trovo tutta questa faida un problema inutile in quanto si possono utilizzare mezzi di pagamento migliori come [Bitcoin](/bitcoin/) o Cash.
+
+### Dipendenza dai Play Services e Google Play sandboxed
+
+Un altro aspetto della compatibilità delle app di Graphene è che alcune applicazioni dipendono dai Play Services di
+Google, spesso per messaggi e social media. Molte app si affidano al Firebase Cloud Messaging (FCM) di Google per
+ricevere notifiche. Alcune app possono ripiegare su propri meccanismi di push o polling frequente, ma ciò richiede
+spesso l'esecuzione dell'app con un servizio in primo piano.
+
+Un esempio è Signal, che utilizza il proprio meccanismo di push quando FCM non è disponibile. Tuttavia, ci sono
+segnalazioni di prestazioni scarse e inefficienza (consumo eccessivo di batteria). In alternativa, il client
+[Molly](https://molly.im/) è spesso raccomandato per l'uso senza Play Services.
+
+Per le app che dipendono strettamente dai Play Services, avete la possibilità di installare e utilizzare i Google Play
+Services ufficiali limitati al sandbox delle app standard. Grazie al livello di compatibilità, Google Play non
+riceverà alcun accesso speciale o privilegi su GrapheneOS. Fornisce una compatibilità quasi completa, fatta eccezione
+per un piccolo sottoinsieme di funzionalità non ancora portate o non implementabili a causa della loro natura
+intrinsecamente privilegiata. Il Play Store e i suoi servizi sono completamente disponibili, inclusi gli acquisti
+in-app e i controlli delle licenze di app/contenuti. Può installare, aggiornare e disinstallare app come al solito,
+purché autorizzato come sorgente di app e con consenso per ogni azione.
+
+Per utilizzare il livello di compatibilità, installate 'Google Play services' dal GrapheneOS App Store. Questo
+installerà anche il Play Store, che è una dipendenza dei Play Services. Sui setup più vecchi, precedenti ad Android 15,
+può comparire anche **Google Services Framework**: se c'è, non rimuovetelo. L'uso del Play Store richiede l'accesso a
+un account Google solo se volete installare app dal Play Store o usare funzioni dipendenti dall'account.
+
+Dopo aver installato i Play Services, riceverete una notifica _"Permesso opzionale mancante"_ dal livello di
+compatibilità. Toccandola, vi verrà chiesto se volete consentire ai Google Play Services di funzionare sempre in
+background, mantenendo aperta una connessione al server FCM di Google per notifiche affidabili, ma riducendo la durata
+della batteria. Accettando, l'uso in background verrà impostato su 'Non ottimizzato'. Lasciandolo su 'Ottimizzato' si
+limiterà fortemente l'uso in background in base a quanto viene utilizzato, mentre disabilitarlo impedirà quasi
+totalmente l'uso in background. Scegliete in base all'importanza delle notifiche push tramite FCM per voi.
+
+Se volete evitare Google il più possibile, potete installarli solo nel profilo in cui vi servono davvero. La scelta
+più semplice resta spesso l'Owner profile; se invece volete compartimentalizzare le app che dipendono da Google,
+installate Play Services in un profilo utente o di lavoro separato e lasciate pulito il resto del dispositivo.
+
+### Android Auto
+
+Se avete connesso il vostro telefono Android alla vostra auto, probabilmente conoscete Android Auto. Originariamente
+richiede accessi privilegiati, ma il livello di compatibilità sandboxed di GrapheneOS lo rende utilizzabile con un
+livello di privilegi ridotto. Potete installare e utilizzare le versioni ufficiali di Android Auto, ma deve essere
+installato tramite il GrapheneOS App Store. 
+
+Dopo l'installazione, aprite _Impostazioni &raquo; App &raquo; Sandboxed Google Play &raquo; Android Auto_ e abilitate
+almeno _"Consenti permessi per Android Auto cablato"_. Se non funziona solo con questo toggle, potrebbe essere
+necessario abilitare anche i permessi wireless. Permessi aggiuntivi per il reindirizzamento dell'audio, delle chiamate
+telefoniche e delle notifiche ad Android Auto possono essere concessi a vostra discrezione. Android Auto funziona anche
+da uno spazio privato: in quel caso la configurazione si trova in _Impostazioni &raquo; Sicurezza e privacy &raquo;
+Spazio privato &raquo; Sandboxed Google Play &raquo; Android Auto_.
+
+## Problemi comuni su GrapheneOS e soluzioni
 
 ### Problemi di Geolocalizzazione
 
 Determinare la posizione è un altro servizio fornito originariamente dai Play Services di Google. Invece, GrapheneOS
-reindirizza le richieste di posizione al sistema operativo, che utilizza esclusivamente la localizzazione satellitare
+reindirizza le richieste di posizione al sistema operativo, che di default utilizza solo la localizzazione satellitare
 (GNSS), richiedendo la ricezione del segnale satellitare. Ciò può risultare inaffidabile in situazioni in cui il cielo
 è oscurato, ad esempio da un soffitto di cemento, causando molte lamentele sulle app basate sulla posizione non
 funzionanti correttamente su GrapheneOS.
@@ -1188,11 +1231,18 @@ IP.
 Potete opzionalmente attivare la scansione Wi-Fi e Bluetooth in _Impostazioni &raquo; Posizione &raquo; Servizi di
 localizzazione_. Questo permetterà alle app e ai servizi con il permesso _"Dispositivi vicini"_ di scansionare reti
 Wi-Fi e dispositivi Bluetooth vicini anche quando Wi-Fi e Bluetooth sono disattivati, migliorando potenzialmente le
-funzionalità basate sulla posizione. Il progetto GrapheneOS sta lavorando a una propria implementazione di questo,
-inizialmente come proxy per i server di Apple e successivamente come database proprietario.
+funzionalità basate sulla posizione.
 
-Se avete installato i Play Services sandboxed e volete utilizzare il servizio di localizzazione di rete di Google per
-fornire stime di posizione più accurate, prima dovete disattivare l'opzione _"Reindirizza richieste di posizione al
+La soluzione più comoda è la **posizione di rete** di GrapheneOS, opzionale e disattivata di default. Stima la posizione
+in base alle reti Wi-Fi vicine (e, in mancanza di queste, alle celle telefoniche), quindi funziona anche al chiuso e
+tra palazzi alti. La trovate in _Impostazioni &raquo; Posizione &raquo; Servizi di localizzazione &raquo; Posizione di
+rete_ e potete scegliere se usare il servizio di Apple direttamente o tramite un proxy di GrapheneOS, che nasconde il
+vostro indirizzo IP ad Apple. Il calcolo della posizione avviene sul telefono e il progetto sta costruendo un proprio
+database, che permetterà anche l'uso completamente offline.
+
+Se avete installato i Play Services sandboxed e volete comunque utilizzare il servizio di localizzazione di rete di
+Google (GrapheneOS lo sconsiglia, salvo casi particolari, perché la sua posizione di rete copre quasi tutte le
+esigenze), prima dovete disattivare l'opzione _"Reindirizza richieste di posizione al
 sistema operativo"_ in _Impostazioni &raquo; App &raquo; Sandboxed Google Play_. Successivamente, dovrete modificare
 l'autorizzazione di posizione dei Play Services impostandola su _"Consenti sempre"_ e abilitare _"Usa posizione
 precisa"_. Per consentire l'uso della scansione di rete, è necessario anche concedere il permesso _"Dispositivi
@@ -1233,7 +1283,7 @@ Discord](https://discord.com/invite/grapheneos). GrapheneOS ha anche comunità s
 
 ## Sostieni il Progetto
 
-Se questa guida ti é stata utile, il modo migliore per ringraziarmi é condividere questo articolo con amici, parenti, social media e gruppi telegram: resta il gesto più apprezzato di tutti <3 Se vuoi un supporto più diretto, dai un'occhiata ai servizi nello shop qua sotto.
+Se questa guida ti è stata utile, il modo migliore per ringraziarmi è condividere questo articolo con amici, parenti, social media e gruppi telegram: resta il gesto più apprezzato di tutti <3 Se vuoi un supporto più diretto, dai un'occhiata ai servizi nello shop qua sotto.
 
 Se hai domande puoi contattarmi al mio profilo telegram [@Turtlecute33](https://t.me/turtlecute33) o tramite email a turtlecute@proton.me. Grazie della lettura!
 
@@ -1243,7 +1293,7 @@ Se hai domande puoi contattarmi al mio profilo telegram [@Turtlecute33](https://
 
 ## Guide Correlate
 
-- **[De-Google Android: Guida Completa alla Privacy](/android)** - Configurazione completa per qualsiasi telefono Android de-googled
-- **[Come Creare un Threat Model](/threat-model)** - Definisci le tue minacce prima di scegliere gli strumenti di difesa
-- **[VPN Self-Hosted con AdBlock](/vpn)** - Proteggi il traffico del tuo GrapheneOS con una VPN personale
-- **[Tutorial Nodo Tor](/tor)** - Naviga in modo anonimo e contribuisci alla rete Tor
+- **[De-Google Android: Guida Completa alla Privacy](/android)**: configurazione completa per qualsiasi telefono Android de-googled
+- **[Come Creare un Threat Model](/threat-model)**: definisci le tue minacce prima di scegliere gli strumenti di difesa
+- **[VPN Self-Hosted con AdBlock](/vpn)**: proteggi il traffico del tuo GrapheneOS con una VPN personale
+- **[Tutorial Nodo Tor](/tor)**: naviga in modo anonimo e contribuisci alla rete Tor

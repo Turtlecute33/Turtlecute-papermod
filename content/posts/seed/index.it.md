@@ -1,11 +1,11 @@
 ---
 title: "Seed Bitcoin con i Dadi: Genera le Tue Chiavi"
-description: "Genera una frase mnemonica Bitcoin di 24 parole usando solo dadi, carta e penna. Guida pratica passo-passo per la massima sicurezza."
-summary: "Genera una frase mnemonica Bitcoin di 24 parole usando solo dadi, carta e penna. Guida pratica passo-passo per la massima sicurezza."
-keywords: ["seed", "seed bitcoin", "seed con dadi", "dadi bitcoin", "seed bitcoin ita"]
+description: "Come generare un seed Bitcoin di 24 parole con dadi, carta e penna: entropia, checksum SHA256 e parole BIP39 calcolati a mano, passo passo."
+summary: "Come generare un seed Bitcoin di 24 parole con dadi, carta e penna: entropia, checksum SHA256 e parole BIP39 calcolati a mano, passo passo."
+keywords: ["seed", "seed bitcoin", "seed con dadi", "dadi bitcoin", "seed bitcoin ita", "frase mnemonica bitcoin", "bip39"]
 author: "Turtlecute"
 date: 2026-01-22
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 url: /seed
 images: ["/seed/seed.png"]
 series: ["Privacy Bitcoin"]
@@ -19,7 +19,7 @@ faq:
   - question: "Quanti lanci di dado servono per creare un seed di 24 parole?"
     answer: "Servono 256 lanci di dado per generare i 256 bit di entropia necessari. I lanci vengono organizzati in 23 righe da 11 cifre binarie più una 24ª riga da 3 cifre."
   - question: "Cos'è il checksum nella 24ª parola del seed?"
-    answer: "Il checksum sono gli ultimi 8 bit calcolati tramite l'hash SHA256 dei tuoi 256 bit di entropia. Serve a verificare che non ci siano errori di trascrizione nel seed."
+    answer: "Il checksum sono gli ultimi 8 bit del seed: corrispondono ai primi 8 bit (le prime 2 cifre esadecimali) dell'hash SHA256 dei tuoi 256 bit di entropia. Serve a verificare che non ci siano errori di trascrizione nel seed."
   - question: "Posso generare il seed su un computer connesso a Internet?"
     answer: "No, per la massima sicurezza devi usare un computer air-gapped, cioè completamente isolato da Internet. Non basta disattivare il Wi-Fi: è consigliabile rimuovere fisicamente la scheda wireless."
   - question: "Cosa succede se sbaglio una cifra durante il calcolo manuale?"
@@ -55,7 +55,7 @@ howto:
       url: "/seed#passo-4-cerca-il-bip-39"
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Come generare 256 bit di entropia reale usando dei semplici dadi
 > - Come calcolare il checksum per completare la 24a parola del seed
 > - Come convertire i numeri binari in parole BIP39 a mano
@@ -83,7 +83,7 @@ Quando crei la tua vera chiave, quella che userai per custodire i tuoi Bitcoin, 
 
 Ok, iniziamo...
 
-## Passo 1 – Crea Numeri Binari con Entropia
+## Passo 1: Crea Numeri Binari con Entropia
 
 È possibile generare entropia lanciando una moneta 256 volte, ma è più casuale e veloce usare i dadi. Puoi acquistare dadi da casinò per garantire tiri equi e casuali, ma va benissimo usare qualsiasi dado comune. Anche se i tuoi dadi non sono perfetti e hanno qualche difetto, fintanto che ne usi diversi alla volta, otterrai una casualità sufficiente.
 
@@ -95,9 +95,9 @@ Questa è la procedura (una delle tante possibili):
 
 Esempio:
 
-![Esempio righe binarie](image8.webp)
+![Righe da 1 a 12 di cifre binarie ottenute lanciando i dadi, divise in gruppi 4-4-3](image8.webp)
 
-![Righe binarie raggruppate](image10.webp)
+![Righe da 13 a 24 di cifre binarie: la 24ª riga ha solo 3 cifre](image10.webp)
 
 > Ci sono 256 cifre binarie: 23 serie complete di 11 cifre con la 24ª riga che ne richiede solo tre.
 
@@ -109,27 +109,29 @@ Abbiamo bisogno di altre 8 cifre, ossia 8 bit, per creare la nostra 24ª parola.
 
 Possiamo creare questi 256 bit di dati casuali come preferiamo, purché siano effettivamente entropici. Se non sono casuali, qualcuno potrebbe essere in grado di riprodurre i dati, ricreare la tua chiave privata e prendere tutti i tuoi Bitcoin. Ad esempio, se crei 256 bit di tutti zeri (chiaramente non casuali), qualcuno sarà in grado di indovinare la tua chiave privata. Ecco la prova: ho generato una chiave privata da quella terribile casualità di tutti zeri e ho trovato il portafoglio esistente di qualcuno. Se non fosse già stato svuotato, avrei potuto rubare i fondi.
 
-![Esempio chiave non casuale](image9.webp)
+![Storico di un wallet Bitcoin generato da una chiave privata di tutti zeri, già svuotato](image9.webp)
 
 > Sapevano chiaramente cosa stavano facendo perché si trattava di una piccola somma che non è stata lasciata lì per molto tempo. Potrebbe essere stata una dimostrazione, chissà. Ma altre persone hanno creato chiavi private non casuali facilmente indovinabili e di conseguenza hanno perso i loro Bitcoin. Ma non preoccuparti, se crei una chiave privata veramente casuale, qualcuno dovrebbe ripetere esattamente i tuoi lanci di dadi binari o lanci di monete e, grazie alla matematica esponenziale, ciò non accadrà prima della fine dell'universo.
 
 {{< cta type="inline" title="Vuoi proteggere i tuoi Bitcoin dalla A alla Z?" text="Generare il seed è solo il primo passo. La Guida Privacy Bitcoin copre tutto: nodo, wallet, transazioni private e coinjoin." url="https://shop.priorato.org" button="Scopri la Guida Privacy Bitcoin" icon="₿" >}}
 
-## Passo 2 – Calcolare il Checksum
+## Passo 2: Calcolare il Checksum
 
 Questi ultimi 8 bit mancanti devono essere calcolati per formare quello che viene chiamato "checksum".
 
 [Cos'è un checksum](https://en.wikipedia.org/wiki/Checksum)? Un checksum è il modo in cui i computer sanno che hai commesso un errore di battitura quando inserisci dati come il numero della tua carta di credito, del tuo conto bancario o il tuo codice fiscale. Può essere davvero utile che il computer ti avverta se hai commesso un errore di battitura nella tua chiave privata!
 
-Per calcolare il checksum avrai bisogno di un computer Linux o Mac [(la procedura può essere fatta a mano, ma è molto complicata – ecco una guida)](https://armantheparman.com/sha256/). Se usi Windows, oggi la soluzione più pratica è installare **WSL** dal Microsoft Store o dalle funzionalità di sistema e poi aggiungere Ubuntu. Utilizzerai quel terminale Linux per eseguire i comandi che seguono.
+Per calcolare il checksum avrai bisogno di un computer Linux o Mac [(la procedura può essere fatta a mano, ma è molto complicata: ecco una guida)](https://armantheparman.com/sha256/). Se usi Windows, oggi la soluzione più pratica è installare **WSL** dal Microsoft Store o dalle funzionalità di sistema e poi aggiungere Ubuntu. Utilizzerai quel terminale Linux per eseguire i comandi che seguono.
 
 Agli utenti Windows consiglio di adottare questa soluzione alternativa. Ne ho provate altre ma ho sempre riscontrato dei problemi. Un'altra soluzione potrebbe essere usare il tool di Massimo Musumeci che però altererebbe l'ordine con cui stiamo facendo le cose in questa guida: [Tool di Massimo](https://github.com/massmux/bip39checksum)
 
 Ora che hai un terminale sul tuo computer Mac, Linux o Windows con WSL, digita il comando seguente. Sostituisci le mie cifre binarie con le tue cifre binarie casuali (nota che dovrebbe essere tutta una riga molto lunga, anche se il modo in cui viene visualizzato qui potrebbe sembrare diverso):
 
-> echo 10101111001110000000111101100011 1101011110100101001000101100111101111 0100011000010100011111100100010100011 1100011101010001100111111100001010001 1000101011101000101001111111010100101 0011110110110110000001101111010011000 0011101011010010000100010000100001001 11 | shasum -a 256 -0
+```
+echo 10101111001110000000111101100011 1101011110100101001000101100111101111 0100011000010100011111100100010100011 1100011101010001100111111100001010001 1000101011101000101001111111010100101 0011110110110110000001101111010011000 0011101011010010000100010000100001001 11 | shasum -a 256 -0
+```
 
-**Spiegazione del codice**: il comando `echo` mostrerà il risultato dell'operazione nel terminale; il comando `shasum -a 256` comunica al PC di eseguire la funzione di hash SHA256 sui dati da noi inseriti. Il flag `-0` non è strettamente necessario: il comando calcola l'hash della rappresentazione testuale della stringa binaria che abbiamo inserito.
+**Spiegazione del codice**: il comando `echo` passa la stringa di cifre al comando successivo (il simbolo `|` fa da "tubo"); il comando `shasum -a 256` comunica al PC di eseguire la funzione di hash SHA256 sui dati da noi inseriti. Il flag `-0` è fondamentale: dice a `shasum` di leggere ogni "0" e ogni "1" come un singolo bit, ignorando spazi e a capo. Senza `-0` il comando calcolerebbe l'hash del testo (i caratteri "0" e "1") e otterreste un checksum sbagliato.
 
 Eseguendo questo comando, l'hash risultante viene visualizzato nella riga seguente, che inizierà con "b184":
 
@@ -155,7 +157,7 @@ Questi numeri a quattro cifre sono il checksum che aggiungeremo ai nostri bit pe
 
 Aggiungili alla 24ª riga per completare la serie finale di 11 cifre binarie. Ora hai 264 cifre in totale (vedi come viene completata la 24ª riga nel diagramma più in basso).
 
-## Passo 3 – Conversione da Binario a Decimale
+## Passo 3: Conversione da Binario a Decimale
 
 Ciascuno dei gruppi di 11 cifre binarie deve essere convertito in un numero decimale.
 
@@ -169,7 +171,9 @@ Prendiamo ciascun gruppo di undici cifre binarie sulla nostra pagina (ogni riga)
 
 Per il numero 10101111001, devi digitare:
 
-> echo "$((2#10101111001))"
+```
+echo "$((2#10101111001))"
+```
 
 Otterrai come output "1401". A questo punto, calcola il decimale di tutti i tuoi 24 gruppi di 11 cifre binarie.
 
@@ -191,11 +195,11 @@ Aggiungi i numeri decimali per ottenere il totale:
 
 Ora ripeti questo processo per tutte le 24 righe:
 
-![Esempio conversione riga binaria 1](image5.webp) ![Esempio conversione riga binaria 2](image6.webp)
+![Conversione da binario a decimale delle righe da 1 a 12 del seed](image5.webp) ![Conversione da binario a decimale delle righe da 13 a 24 del seed](image6.webp)
 
 Ora avrai 24 numeri decimali che vanno da 0 a 2047.
 
-## Passo 4 – Cerca il BIP 39
+## Passo 4: Cerca il BIP 39
 
 Il protocollo BIP 39 (Bitcoin Improvement Proposal numero 39) specifica 2048 parole diverse, elencate in ordine alfabetico. Quando questo elenco viene letto, ogni parola può essere identificata dalla sua posizione numerica nell'elenco. I numeri appena calcolati vengono utilizzati per cercare la parola corrispondente. Ad esempio, la prima riga ha prodotto il numero 1401 che equivale alla parola "quality" nell'elenco di parole BIP 39 ordinato.
 
@@ -211,11 +215,11 @@ C'è un aspetto da tenere presente: i computer contano gli elementi a partire da
 
 La mia prima riga di 11 cifre binarie dà come risultato 1401 in decimale. Quindi nell'elenco GitHub, devo trovare la parola sulla riga 1402 (1401 + 1). Otterrò la parola "quality". Procedi a cercare ogni decimale, avendo cura di aggiungere 1 al risultato calcolato in modo che corrisponda alla numerazione delle righe di GitHub e trova la parola per ciascuna delle 24 righe.
 
-![Esempio parola BIP39](image3.webp) ![Esempio parola BIP39 alternativa](image13.webp)
+![Righe da 1 a 12 convertite in numeri decimali e nelle parole BIP39 del seed](image3.webp) ![Righe da 13 a 24 convertite in numeri decimali e nelle parole BIP39 del seed](image13.webp)
 
 Ben fatto! Se sei arrivato fin qui, ora hai una frase mnemonica Bitcoin valida di 24 parole. Ora puoi buttarla via. A meno che tu non abbia utilizzato l'approccio completamente manuale, non puoi usarla per i tuoi Bitcoin perché non è stata creata in un ambiente sicuro!
 
-In realtà, prima di buttarla, potresti provare a inserire le parole in un portafoglio hardware o in un portafoglio software e vedere se vengono accettate. Se vengono rifiutate, hai commesso un errore da qualche parte, il che è molto facile da fare con l'approccio manuale. Se c'è qualche errore, il checksum non corrisponderà e tutti i portafogli segnaleranno immediatamente un errore.
+In realtà, prima di buttarla, potresti provare a inserire le parole in un [portafoglio hardware](/hardware-wallet) o in un portafoglio software e vedere se vengono accettate. Se vengono rifiutate, hai commesso un errore da qualche parte, il che è molto facile da fare con l'approccio manuale. Se c'è qualche errore, il checksum non corrisponderà e tutti i portafogli segnaleranno immediatamente un errore.
 
 ## Per le Tue Chiavi Reali
 
@@ -229,7 +233,7 @@ Genera assolutamente le tue chiavi usando un procedimento il più possibile manu
 
 ## Guide Correlate
 
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - La guida completa alla privacy su Bitcoin: dove custodire il seed che hai appena generato
-- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)** - Proteggi la privacy dei tuoi UTXO con il mixing decentralizzato
-- **[Come Utilizzare RoboSats](/robosats)** - Acquista Bitcoin senza KYC per riceverli sul wallet generato con il tuo seed
-- **[Come Creare un Threat Model](/threat-model)** - Valuta le minacce prima di decidere come custodire le tue chiavi
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: La guida completa alla privacy su Bitcoin: dove custodire il seed che hai appena generato
+- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)**: Proteggi la privacy dei tuoi UTXO con il mixing decentralizzato
+- **[Come Utilizzare RoboSats](/robosats)**: Acquista Bitcoin senza KYC per riceverli sul wallet generato con il tuo seed
+- **[Come Creare un Threat Model](/threat-model)**: Valuta le minacce prima di decidere come custodire le tue chiavi

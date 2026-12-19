@@ -1,0 +1,24 @@
+{{- /* Hugo's built-in sitemap, two changes:
+       - a section or series page takes the lastmod of its newest guide when that is
+         newer (its own date came from the _index.md git date)
+       - no changefreq/priority: search engines ignore them, and "weekly" was not true
+       Single language, so no xhtml:link alternates. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range where .Pages "Sitemap.Disable" "ne" true }}
+  {{- if .Permalink }}
+  {{- $lm := .Lastmod }}
+  {{- if or .IsSection (eq .Kind "term") }}
+    {{- range first 1 .RegularPages.ByLastmod.Reverse }}
+      {{- if .Lastmod.After $lm }}{{ $lm = .Lastmod }}{{ end }}
+    {{- end }}
+  {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not $lm.IsZero }}
+    <lastmod>{{ $lm.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>

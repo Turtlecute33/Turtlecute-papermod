@@ -1,11 +1,11 @@
 ---
-title: "RoboSats: Comprare Bitcoin P2P Senza KYC"
+title: "RoboSats: Guida in Italiano per Comprare Bitcoin Senza KYC"
 description: "Guida passo-passo a RoboSats: acquista e vendi Bitcoin in modo anonimo via Tor, senza documenti e senza KYC. Tutorial completo in italiano."
 summary: "Guida passo-passo a RoboSats: acquista e vendi Bitcoin in modo anonimo via Tor, senza documenti e senza KYC. Tutorial completo in italiano."
-keywords: ["RoboSats", "Bitcoin", "P2P", "no KYC", "guida RoboSats", "Bitcoin anonimo"]
+keywords: ["RoboSats", "guida RoboSats", "come usare RoboSats", "RoboSats italiano", "comprare Bitcoin P2P", "Bitcoin senza KYC", "Bitcoin anonimo"]
 author: "Turtlecute"
 date: 2026-02-17
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 url: /robosats
 images: ["/robosats/img/robosats1.webp"]
 series: ["Privacy Bitcoin"]
@@ -19,13 +19,13 @@ faq:
   - question: "Serve un documento d'identità per usare RoboSats?"
     answer: "No, RoboSats non richiede alcun documento né verifica dell'identità (KYC). Ogni scambio avviene con un avatar robot generato casualmente."
   - question: "Come si accede a RoboSats?"
-    answer: "È necessario scaricare e installare Tor Browser, quindi visitare il sito .onion ufficiale di RoboSats. Esiste anche un'app Android scaricabile da GitHub o F-Droid."
+    answer: "È necessario scaricare e installare Tor Browser, quindi visitare il sito .onion ufficiale di RoboSats. Esiste anche un'app Android, con Tor già integrato, scaricabile da GitHub o dal repository IzzyOnDroid per F-Droid."
   - question: "Cos'è la cauzione di fedeltà su RoboSats?"
-    answer: "È un piccolo deposito in satoshi (1-3% dell'importo) che viene bloccato temporaneamente nel tuo wallet Lightning per garantire che entrambe le parti completino lo scambio. Viene restituito al termine del trade."
+    answer: "È un piccolo deposito in satoshi (di default il 3% dell'importo; chi crea l'ordine può sceglierlo tra il 2% e il 15%) che viene bloccato temporaneamente nel tuo wallet Lightning per garantire che entrambe le parti completino lo scambio. Viene restituito al termine del trade."
   - question: "Cosa succede se l'altra parte cerca di truffarmi?"
     answer: "Se si verifica un problema, viene aperta una controversia (automaticamente alla scadenza o manualmente). Lo staff del coordinatore esamina le prove fornite e decide a chi assegnare i fondi."
   - question: "Quali sono i limiti di importo per un ordine su RoboSats?"
-    answer: "Un ordine non può essere inferiore a 20.000 satoshi né superiore a 4.000.000 di satoshi, per evitare problemi di routing sulla rete Lightning."
+    answer: "Un ordine non può essere inferiore a 20.000 satoshi. Il massimo lo fissa ogni coordinatore, ma non può superare i 5.000.000 di satoshi, per evitare problemi di routing sulla rete Lightning."
   - question: "Posso annullare un ordine su RoboSats dopo averlo accettato?"
     answer: "Sì, tramite annullamento collaborativo, a patto che l'acquirente non abbia ancora confermato l'invio della fiat. Dopo la conferma, l'annullamento richiede l'apertura di una controversia."
 howto:
@@ -43,7 +43,7 @@ howto:
       text: "Apri Tor Browser e visita l'indirizzo ufficiale di RoboSats o usa l'app Android verificata."
       url: "/robosats#introduzione"
     - name: "Generare un avatar robot"
-      text: "Crea un'identità usa e getta e conserva il token necessario per recuperare il robot durante il trade."
+      text: "Crea o importa la tua Garage Key, da cui l'app ricava un robot usa e getta per ogni trade, e conservala in un posto sicuro."
       url: "/robosats#generazione-dellavatar"
     - name: "Esplorare il libro ordini"
       text: "Filtra gli ordini per valuta, metodo di pagamento, importo, premio e coordinatore."
@@ -58,7 +58,7 @@ howto:
 
 ![Schermata iniziale RoboSats](img/robosats1.webp)
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Come accedere a RoboSats tramite Tor Browser in modo anonimo
 > - Come creare un'identità robot usa e getta per ogni scambio
 > - Come acquistare Bitcoin come compratore e come creare ordini di vendita
@@ -70,11 +70,11 @@ RoboSats permette di comprare e vendere Bitcoin peer-to-peer tramite Tor senza K
 
 Comprare Bitcoin su exchange centralizzati significa consegnare documenti, selfie e dati bancari a piattaforme che possono essere hackerate o obbligate a condividere le tue informazioni. RoboSats offre un'alternativa radicale: scambi peer-to-peer via Tor, identità usa e getta e nessun documento richiesto. Questa guida ti mostra come usarlo in modo sicuro dall'inizio alla fine.
 
-**Nota (2026):** questa guida è stata scritta per RoboSats v0.1.0. Da allora il progetto si è evoluto significativamente: dalla v0.6.0 RoboSats utilizza un **modello federato** con più coordinatori indipendenti i cui ordini vengono aggregati in un unico libro ordini. L'interfaccia è stata rinnovata, la messaggistica/notifiche si è spostata verso **Nostr** e nelle release più recenti sono arrivate anche funzioni come range orders e recensioni dei coordinatori. I concetti fondamentali e il flusso di acquisto/vendita descritti in questa guida restano validi, ma l'interfaccia che vedrete potrebbe essere diversa dagli screenshot.
+**Nota (dicembre 2026):** questa guida è stata scritta per RoboSats v0.1.0. Da allora il progetto si è evoluto significativamente: dalla v0.6.0 (marzo 2024) RoboSats utilizza un **modello federato** con più coordinatori indipendenti i cui ordini vengono aggregati in un unico libro ordini, e ogni coordinatore fissa le proprie commissioni e i propri limiti. L'interfaccia è stata rinnovata, la messaggistica/notifiche si è spostata verso **Nostr** e nelle release più recenti sono arrivate anche funzioni come range orders e recensioni dei coordinatori. Con la v0.8.8 (novembre 2026) i token dei singoli robot sono stati sostituiti da un'unica **Garage Key** (la vedi nella sezione sull'avatar) e l'app Android ha Tor integrato. I concetti fondamentali e il flusso di acquisto/vendita descritti in questa guida restano validi, ma l'interfaccia che vedrete potrebbe essere diversa dagli screenshot.
 
-Questa guida ti accompagnerà passo dopo passo nell'utilizzo di RoboSats per acquistare e vendere Bitcoin in modo anonimo e sicuro. Imparerai come generare il tuo account, esplorare i vari ordini, acquistare, vendere e gestire eventuali controversie.
+Questa guida ti accompagnerà passo dopo passo nell'utilizzo di RoboSats per acquistare e vendere Bitcoin in modo anonimo e sicuro. Imparerai come generare il tuo account, esplorare i vari ordini, acquistare, vendere e gestire eventuali controversie. Se vuoi confrontarlo con le alternative (Peach, Vexl, Bisq e compagnia), trovi tutto nella guida [Comprare Bitcoin senza KYC](/no-kyc).
 
-Questa guida è stata tradotta dal sito ufficiale di RoboSats. Se desideri visualizzarla in altre lingue, puoi dare un'occhiata [qui](https://learn.robosats.com/read/en/). Se sei un utente Android, esiste anche un'app di RoboSats scaricabile da [GitHub](https://github.com/RoboSats/robosats/releases) o [F-Droid](https://apt.izzysoft.de/fdroid/index/apk/com.robosats) aggiungendo il repository di IzzyOnDroid.
+Questa guida è stata tradotta dal sito ufficiale di RoboSats. Se desideri visualizzarla in altre lingue, puoi dare un'occhiata [qui](https://learn.robosats.org/read/en/). Se sei un utente Android, esiste anche un'app di RoboSats (con Tor già integrato) scaricabile da [GitHub](https://github.com/RoboSats/robosats/releases) o [F-Droid](https://apt.izzysoft.de/fdroid/index/apk/com.robosats) aggiungendo il repository di IzzyOnDroid.
 
 Per accedere al sito web è necessario usare [Tor browser](https://www.torproject.org/download/), una volta scaricato, installato e aperto potete visitare [questo link](http://robosatsy56bwqn56qyadmcxkx767hnabg4mihxlmgyt6if5gnuxvzad.onion/) per accedere all'home page.
 
@@ -107,23 +107,23 @@ RoboSats aiuta gli utenti a preservare la propria privacy utilizzando avatar gen
 
 ![Avatar robot RoboSats](img/robosats_avatar.webp)
 
-RoboSats ti dà il benvenuto con un avatar robot unico. Il robot è generato deterministicamente in base al token che vedi sotto di esso. Questo token è tutto ciò di cui hai bisogno per recuperare l'account in futuro, quindi assicurati di salvarlo in modo sicuro!
+Dalla v0.8.8 RoboSats ti dà il benvenuto chiedendoti di creare (o importare) la tua **Garage Key**: una chiave principale, generata nel tuo browser, da cui l'app ricava in modo deterministico un robot nuovo per ogni trade. Non devi più salvare un token diverso a ogni scambio: per recuperare i tuoi robot in futuro basta la Garage Key. Chi la possiede controlla tutti i tuoi robot, quindi custodiscila bene!
 
-I token sono generati nel tuo browser. Tuttavia, se non ti fidi della casualità del tuo dispositivo, puoi anche inserire manualmente dell'entropia.
-
-Clicca su "Genera" per creare il tuo primo account su RoboSats!
+Negli screenshot qui sotto vedi ancora la vecchia schermata con il token del singolo robot e il pulsante "Genera": il concetto è lo stesso, cambia solo che ora la chiave vale per tutti i robot.
 
 ![Generazione avatar RoboSats](img/robosats_generate_avatar.webp)
 
-Il token rimarrà nella memoria del tuo browser per un certo periodo, quindi potresti ancora avere la possibilità di copiarlo più tardi toccando l'icona del profilo nell'angolo in basso a sinistra. Tuttavia, il tuo browser dimenticherà il token se aggiorni o chiudi la pagina!
+Dal tuo profilo puoi vedere i robot già usati, quelli con un trade attivo e il prossimo robot libero. Un robot che ha concluso un trade viene segnato come usato e non può più creare né accettare ordini.
 
 ![Icona profilo RoboSats](img/robosats_profile_icon.webp)
 
-Sarebbe meglio scriverlo su carta... ma è un sacco di lavoro! Molto spesso è sufficiente copiarlo negli appunti e salvarlo altrove. Se il tuo browser si blocca, la batteria del telefono si esaurisce o perdi la connessione durante l'acquisto, avrai bisogno del token per accedere nuovamente e continuare lo scambio!
+Scrivi la Garage Key su carta o salvala in un password manager. Se il tuo browser si blocca, la batteria del telefono si esaurisce o perdi la connessione durante l'acquisto, avrai bisogno della Garage Key per accedere nuovamente e continuare lo scambio!
 
 ## Recupero di un Robot {#recupero-di-un-robot}
 
-Per recuperare un token salvato, basta sostituire il token nella casella di testo e premere "Genera Robot". Il sito ti saluterà con "Abbiamo trovato il tuo avatar Robot. Bentornato!"
+Per recuperare i tuoi robot basta incollare la Garage Key nella schermata di recupero: l'app cerca sui relay Nostr gli account già usati e ripristina i robot, compresi quelli con un trade in corso.
+
+Se arrivi da una versione precedente, l'app si apre in modalità **Legacy**: serve solo a chiudere i trade aperti con i vecchi token, mentre creare o accettare ordini è disabilitato. Concludi i trade in sospeso e poi crea la tua Garage Key.
 
 ## Esplorazione del Libro degli Ordini {#esplorazione-del-libro-degli-ordini}
 
@@ -168,9 +168,9 @@ Ogni ordine ha un contatore di scadenza. Per impostazione predefinita, i nuovi o
 
 Quando hai deciso quale ordine accettare, basta premere il pulsante "Accetta Ordine". Vedrai la casella del contratto. Segui le indicazioni della casella del contratto fino a completare lo scambio! :)
 
-La prima cosa da fare è bloccare una piccola cauzione di fedeltà (solo il 3% dell'importo dello scambio per impostazione predefinita), così il venditore saprà che sei affidabile. I satoshi di questa cauzione rimarranno bloccati nel tuo portafoglio. Se cerchi di barare o annulli unilateralmente, perderai i satoshi bloccati nella cauzione.
+La prima cosa da fare è bloccare una piccola cauzione di fedeltà (solo il 3% dell'importo dello scambio per impostazione predefinita; chi crea l'ordine può fissarla tra il 2% e il 15%), così il venditore saprà che sei affidabile. I satoshi di questa cauzione rimarranno bloccati nel tuo portafoglio. Se cerchi di barare o annulli unilateralmente, perderai i satoshi bloccati nella cauzione.
 
-![Cauzione di fedelta RoboSats](img/robosats_fidelity_bond.webp)
+![Cauzione di fedeltà RoboSats](img/robosats_fidelity_bond.webp)
 
 Scansiona o copia la fattura nel tuo portafoglio Lightning. Potrebbe apparire come un pagamento in sospeso, bloccarsi o persino sembrare che il tuo portafoglio si sia bloccato. Dovresti sempre controllare sul sito di RoboSats se la cauzione è stata bloccata (il tuo portafoglio probabilmente non te lo dirà! Controlla la lista di compatibilità dei portafogli).
 
@@ -182,11 +182,11 @@ Non appena la tua cauzione è bloccata, RoboSats ti chiederà di fornire una fat
 
 Mentre stai inviando la tua fattura di pagamento, al venditore viene chiesto di bloccare la cauzione del trade (hold invoice). Se sei più veloce di lui, dovrai aspettare. Altrimenti, potresti già essere in grado di chattare con lui.
 
-C'è un limite di tempo di 3 ore per inviare la fattura (da parte dell'acquirente) e bloccare la cauzione del trade (da parte del venditore). Se il tempo scade, l'ordine scadrà e il robot che non ha rispettato gli obblighi contrattuali perderà la cauzione. Questo è un meccanismo che aiuta a prevenire lo spam di ordini falsi, la perdita di tempo delle controparti e gli attacchi DDoS al libro degli ordini.
+C'è un limite di tempo (di default 3 ore, ma chi crea l'ordine può cambiarlo) per inviare la fattura (da parte dell'acquirente) e bloccare la cauzione del trade (da parte del venditore). Se il tempo scade, l'ordine scadrà e il robot che non ha rispettato gli obblighi contrattuali perderà la cauzione. Questo è un meccanismo che aiuta a prevenire lo spam di ordini falsi, la perdita di tempo delle controparti e gli attacchi DDoS al libro degli ordini.
 
 ![Limite di tempo ordine](img/robosats_time_limit.webp)
 
-Non appena il venditore blocca i satoshi, è sicuro inviare la valuta fiat! Come acquirente, dovrai chiedere al venditore i dettagli per effettuare il pagamento fiat. Condividi solo le informazioni strettamente necessarie su di te per non compromettere la tua privacy. Ricorda che la conversazione in chat potrebbe andare persa se aggiorni il browser.
+Non appena il venditore blocca i satoshi, è sicuro inviare la valuta fiat! Come acquirente, dovrai chiedere al venditore i dettagli per effettuare il pagamento fiat. Condividi solo le informazioni strettamente necessarie su di te per non compromettere la tua privacy. La chat è cifrata end-to-end con le chiavi PGP dei due robot e puoi esportarne il registro: fallo, perché in caso di controversia ti servirà.
 
 ![Chat RoboSats](img/robosats_chat.webp)
 
@@ -210,11 +210,11 @@ Possiamo creare l'ordine esattamente come lo desideriamo. Ma ricorda che devi pu
 
 Nella pagina del creatore di ordini è richiesto solo di inserire la valuta, il tipo di ordine (acquisto/vendita) e l'importo. Tuttavia, è buona pratica specificare i metodi di pagamento che accetti. Potrebbe essere anche utile impostare un premio/sconto per far accettare il tuo ordine più velocemente. Ricorda che come venditore puoi incentivare gli acquirenti ad accettare il tuo ordine abbassando il premio. Se ci sono troppi acquirenti, tuttavia, puoi aumentare il premio per ottenere un profitto di trading. In alternativa, puoi impostare un importo fisso di satoshi.
 
-**Limiti**: un ordine non può essere inferiore a 20.000 satoshi. Non può essere superiore a 4.000.000 di satoshi per evitare fallimenti di routing Lightning.
+**Limiti**: un ordine non può essere inferiore a 20.000 satoshi. Il massimo lo decide ogni coordinatore, ma non può comunque superare i 5.000.000 di satoshi, per evitare fallimenti di routing Lightning.
 
 ![Limiti ordine RoboSats](img/robosats_order_limits.webp)
 
-Devi copiare o scansionare la fattura con il tuo portafoglio Lightning per bloccare la tua cauzione di fedeltà come creatore (solo l'1% dell'importo dello scambio). Bloccando questa cauzione, i prenditori sanno che sei affidabile e sei impegnato a seguire questo scambio. Nel tuo portafoglio potrebbe apparire come un pagamento in sospeso, bloccarsi o persino sembrare che il tuo portafoglio si sia bloccato. Dovresti sempre controllare sul sito di RoboSats se la cauzione è stata bloccata (il tuo portafoglio probabilmente non te lo dirà! Controlla la lista di compatibilità dei portafogli).
+Devi copiare o scansionare la fattura con il tuo portafoglio Lightning per bloccare la tua cauzione di fedeltà come creatore (la stessa percentuale che vale per il prenditore: di default il 3% dell'importo dello scambio). Bloccando questa cauzione, i prenditori sanno che sei affidabile e sei impegnato a seguire questo scambio. Nel tuo portafoglio potrebbe apparire come un pagamento in sospeso, bloccarsi o persino sembrare che il tuo portafoglio si sia bloccato. Dovresti sempre controllare sul sito di RoboSats se la cauzione è stata bloccata (il tuo portafoglio probabilmente non te lo dirà! Controlla la lista di compatibilità dei portafogli).
 
 ![Cauzione creatore](img/robosats_maker_bond.webp)
 
@@ -226,7 +226,7 @@ Nella scheda del contratto puoi anche vedere quanti altri ordini sono pubblici p
 
 ![Statistiche ordine RoboSats](img/robosats_order_stats.webp)
 
-Evviva, qualcuno ha accettato l'ordine! Ha 4 minuti per bloccare una cauzione di fedeltà come prenditore; se non procede, il tuo ordine sarà reso pubblico di nuovo automaticamente.
+Evviva, qualcuno ha accettato l'ordine! Ha pochi minuti (di solito meno di 4) per bloccare una cauzione di fedeltà come prenditore; se non procede, il tuo ordine sarà reso pubblico di nuovo automaticamente.
 
 ![Ordine accettato](img/robosats_order_taken.webp)
 
@@ -234,7 +234,7 @@ Non appena il prenditore blocca la cauzione, dovrai bloccare la cauzione del tra
 
 ![Escrow trade Lightning](img/robosats_escrow.webp)
 
-Una volta che hai bloccato la cauzione del trade e l'acquirente ha inviato la fattura di pagamento, è sicuro ricevere la fiat! Condividi con l'acquirente le informazioni minime necessarie per ricevere la fiat. Ricorda che la conversazione in chat potrebbe andare persa se aggiorni il browser.
+Una volta che hai bloccato la cauzione del trade e l'acquirente ha inviato la fattura di pagamento, è sicuro ricevere la fiat! Condividi con l'acquirente le informazioni minime necessarie per ricevere la fiat. Anche qui, esporta il registro della chat: in caso di controversia ti servirà.
 
 ![Invio fiat](img/robosats_send_fiat.webp)
 
@@ -254,7 +254,7 @@ Dopo che la cauzione del trade è stata bloccata e prima che l'acquirente confer
 
 ![Annullamento collaborativo](img/closing.webp)
 
-Questo non è assolutamente consigliato, poiché uno dei due trader perderebbe la sua cauzione di fedeltà, eccetto in casi eccezionali (a discrezione dello staff).
+Aprire una controversia solo per annullare non è assolutamente consigliato, poiché uno dei due trader perderebbe la sua cauzione di fedeltà, eccetto in casi eccezionali (a discrezione dello staff).
 
 ## Controversie {#controversie}
 
@@ -266,7 +266,7 @@ Questo in realtà non è possibile, poiché una controversia verrà aperta autom
 
 ![Apertura controversia](img/robosats_open_dispute.webp)
 
-In caso di controversia, assicurati di fornire un metodo di contatto allo staff del coordinatore. Dovrai scrivere una dichiarazione completa dei fatti; ricorda che lo staff non può leggere la tua chat privata per giudicare cosa è successo. È utile inviare immagini/screenshot. Per la massima privacy, questi possono essere crittografati tramite chiave PGP e caricati su qualsiasi sistema di condivisione file anonimo.
+In caso di controversia, assicurati di fornire un metodo di contatto allo staff del coordinatore. Dovrai scrivere una dichiarazione completa dei fatti; ricorda che lo staff non può leggere la tua chat privata per giudicare cosa è successo. È utile allegare il registro della chat esportato (in formato JSON) e immagini/screenshot. Per la massima privacy, questi possono essere crittografati tramite chiave PGP e caricati su qualsiasi sistema di condivisione file anonimo.
 
 ![Risoluzione controversia](img/robosats_dispute_resolution.webp)
 
@@ -284,7 +284,7 @@ Se questa guida ti è piaciuta, condividila con i tuoi amici e sui social networ
 
 ## Guide Correlate
 
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - La guida completa alla privacy su Bitcoin: nodo, wallet, transazioni e molto altro
-- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)** - Dopo aver acquistato su RoboSats, mixa i tuoi bitcoin con JoinMarket
-- **[Generare un Seed Bitcoin con i Dadi](/seed)** - Crea le chiavi private del wallet dove ricevere i tuoi satoshi in modo sicuro
-- **[Tutorial Nodo Tor](/tor)** - RoboSats funziona su Tor: scopri come supportare la rete
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: La guida completa alla privacy su Bitcoin: nodo, wallet, transazioni e molto altro
+- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)**: Dopo aver acquistato su RoboSats, mixa i tuoi bitcoin con JoinMarket
+- **[Generare un Seed Bitcoin con i Dadi](/seed)**: Crea le chiavi private del wallet dove ricevere i tuoi satoshi in modo sicuro
+- **[Tutorial Nodo Tor](/tor)**: RoboSats funziona su Tor: scopri come supportare la rete

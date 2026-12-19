@@ -5,7 +5,8 @@
 {{- end -}}
 
 {{- if not .Date.IsZero -}}
-{{- $scratch.Add "meta" (slice (printf "<span title='%s'>Aggiornato il %s</span>" ($modified) ($modified | time.Format (default "2 January 2006" site.Params.DateFormat)))) -}}
+{{- /* <time datetime> instead of a title tooltip: the tooltip showed the raw Go time ("+0200 +0200" in CI) */ -}}
+{{- $scratch.Add "meta" (slice (printf "<span>Aggiornato il <time datetime='%s'>%s</time></span>" ($modified.Format "2006-01-02T15:04:05-07:00") ($modified | time.Format (default "2 January 2006" site.Params.DateFormat)))) -}}
 {{- end -}}
 
 {{- if (.Param "ShowReadingTime") -}}

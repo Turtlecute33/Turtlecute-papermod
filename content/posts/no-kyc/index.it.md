@@ -5,7 +5,7 @@ summary: "Tutti i metodi per acquistare Bitcoin senza documenti nel 2026: RoboSa
 keywords: ["Bitcoin senza KYC", "no KYC Bitcoin", "comprare Bitcoin anonimo", "buy Bitcoin no KYC", "P2P Bitcoin", "RoboSats", "Peach Bitcoin", "Vexl"]
 author: "Turtlecute"
 date: 2026-06-12
-lastmod: 2026-06-13
+lastmod: 2026-12-19
 url: /no-kyc
 images: ["/no-kyc/cover.webp"]
 series: ["Privacy Bitcoin"]
@@ -15,18 +15,18 @@ cover:
   relative: true
 faq:
   - question: "Perché gli exchange chiedono i documenti?"
-    answer: "Perché sono soggetti regolamentati: con MiCA e le normative antiriciclaggio europee, ogni azienda che custodisce o scambia crypto per conto dei clienti deve identificarli. Le piattaforme P2P non custodial, dove lo scambio avviene direttamente tra privati, restano fuori da questo perimetro."
+    answer: "Perché sono soggetti regolamentati: con MiCA e le normative antiriciclaggio europee, ogni azienda che custodisce o scambia crypto per conto dei clienti deve identificarli. Sulle piattaforme P2P non custodial lo scambio avviene direttamente tra privati: non c'è un intermediario che custodisce o scambia per voi, e quindi nessuno a cui imporre l'identificazione."
   - question: "Qual è il modo più semplice per comprare Bitcoin senza documenti?"
-    answer: "Per piccoli importi via app mobile, Peach Bitcoin (bonifico SEPA istantaneo) è il più immediato. Per la massima privacy, RoboSats via Tor con Lightning Network. Per chi preferisce il contante di persona, Vexl o un incontro con un bitcoiner fidato."
+    answer: "Per piccoli importi via app mobile, Peach Bitcoin (bonifico SEPA istantaneo) è il più immediato, ma da settembre 2026 ha sospeso il suo escrow classico e nei suoi termini dichiara di non rivolgersi agli utenti UE: controllate le condizioni attuali prima di usarlo. Per la massima privacy, RoboSats via Tor con Lightning Network. Per chi preferisce il contante di persona, Vexl o un incontro con un bitcoiner fidato."
   - question: "Quanto costa in più comprare Bitcoin senza KYC?"
     answer: "In genere dal 2% al 10% sopra il prezzo di mercato, a seconda del metodo: le piattaforme P2P con buona liquidità stanno sul 2-5%, gli ATM superano spesso il 10%. È il prezzo della privacy: dati personali in meno, premium in più."
   - question: "I Bitcoin comprati senza KYC sono anonimi per sempre?"
     answer: "No. La blockchain è pubblica: se poi mandate quei Bitcoin a un exchange col vostro nome, o li spendete rivelando la vostra identità, il collegamento si crea. Comprare no-KYC è il primo passo; servono anche buone pratiche di privacy on-chain."
   - question: "Cosa cambia con il regolamento antiriciclaggio europeo (AMLR) dal 2027?"
-    answer: "Dal luglio 2027 i soggetti regolamentati non potranno più offrire conti anonimi né gestire privacy coin, e ci saranno controlli rafforzati sopra i 1.000 euro. La norma riguarda gli intermediari: la self-custody e gli scambi P2P tra privati sono fuori dal suo perimetro."
+    answer: "Dal luglio 2027 i soggetti regolamentati non potranno più offrire conti anonimi né gestire privacy coin, e ci saranno controlli rafforzati sopra i 1.000 euro. La norma colpisce gli intermediari: la self-custody e gli scambi P2P tra privati non passano da nessun intermediario a cui imporla."
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Perché il KYC è un rischio per te e perché conviene evitarlo
 > - Tutti i metodi disponibili nel 2026: RoboSats, Peach, Vexl, Bisq, HodlHodl, ATM e voucher
 > - I pro e i contro onesti di ogni piattaforma (commissioni, limiti, rischi)
@@ -55,7 +55,7 @@ I problemi concreti del KYC:
 
 Se vi ricordate i tempi in cui bastava un sito con una carta prepagata, dimenticateli. La regolamentazione europea ha chiuso quella porta:
 
-- **MiCA** (in vigore da fine 2024) obbliga ogni azienda che scambia o custodisce crypto per conto dei clienti ad autorizzarsi e identificare tutti. In Italia il regime transitorio scade proprio in questi giorni (30 giugno 2026): da luglio operano solo soggetti autorizzati, con KYC completo.
+- **MiCA** (in vigore da fine 2024) obbliga ogni azienda che scambia o custodisce crypto per conto dei clienti ad autorizzarsi e identificare tutti. In Italia il regime transitorio è scaduto il 30 giugno 2026: da luglio operano solo soggetti autorizzati, con KYC completo.
 - **Travel Rule**: ogni trasferimento che passa da un exchange viaggia con nome e cognome di mittente e destinatario, senza soglia minima. Sopra i 1.000 euro verso un wallet personale, l'exchange deve pure verificare che il wallet sia vostro.
 - **AMLR** (dal luglio 2027): divieto di conti anonimi presso i soggetti regolamentati e stop alle privacy coin sugli exchange.
 - **ATM sotto pressione**: sequestri in Germania, operatori che sospendono il servizio in attesa delle licenze MiCA, e nel Regno Unito gli sportelli sono di fatto illegali (nessun operatore autorizzato).
@@ -72,12 +72,12 @@ A mio parere il miglior punto di partenza per chi vuole la massima privacy. Robo
 
 **Pro:**
 - Privacy totale: nessun dato richiesto, accesso via Tor
-- Commissioni bassissime (0,2% totale)
+- Commissioni bassissime (0,2% totale con le impostazioni standard; ogni coordinatore può fissare le sue)
 - Escrow con hold invoice Lightning: il venditore non può scappare coi vostri soldi
 - Bonifici SEPA istantanei, Revolut e decine di altri metodi in EUR
 
 **Contro:**
-- Importi limitati (massimo circa 4 milioni di satoshi per ordine, per i limiti di routing Lightning)
+- Importi limitati: il massimo per ordine lo decide ogni coordinatore, con un tetto di 5 milioni di satoshi (per i limiti di routing Lightning)
 - Serve già un wallet Lightning compatibile con le hold invoice
 - Le scadenze sono strette: se vi dimenticate un ordine, perdete la cauzione
 - Curva di apprendimento iniziale ripida
@@ -86,16 +86,19 @@ Ho scritto una guida passo-passo completa: **[RoboSats: Comprare Bitcoin P2P Sen
 
 ### Peach Bitcoin: la Via Facile da Mobile {#peach}
 
-Peach è un'app mobile di una società svizzera, pensata apposta per il mercato europeo (su Android la trovate sul Play Store o come APK dal sito ufficiale; su iOS per ora è solo in beta via TestFlight). Pubblicate un'offerta di acquisto, l'app vi abbina a un venditore, pagate con bonifico SEPA e ricevete i sats. Essendo svizzera, opera sotto il regime elvetico e non sotto MiCA: niente documenti fino a 1.000 CHF al giorno e 100.000 CHF l'anno (i primi due trade sono limitati a 50 CHF ciascuno, per prendere confidenza).
+Peach è un'app mobile di una società svizzera, nata pensando al mercato europeo: su Android la trovate sul Play Store, su Zapstore o come APK dal sito ufficiale, su iPhone sull'App Store; da giugno 2026 c'è anche una versione web che si collega all'app del telefono. Pubblicate un'offerta di acquisto, l'app vi abbina a un venditore, pagate con bonifico SEPA e ricevete i sats. Essendo svizzera, opera sotto il regime elvetico e non sotto MiCA: niente documenti fino a 1.000 CHF al giorno e 100.000 CHF l'anno.
+
+**!ATTENZIONE!** Da settembre 2026 Peach lavora in modalità ridotta. Il regolatore svizzero sta riesaminando l'accordo che dal 2022 le permetteva di operare senza KYC, e nel frattempo Peach ha sospeso il suo escrow classico: possono vendere solo utenti verificati o con una lunga reputazione senza dispute perse, e chi non ha fatto il KYC può avere un solo trade aperto alla volta. In più, i termini di Peach dicono che l'azienda non si rivolge agli utenti UE, che dopo il 1° luglio 2026 il servizio in Europa può risultare limitato e che l'accesso dall'Europa può essere bloccato in qualsiasi momento. Controllate la situazione prima di contarci.
 
 **Pro:**
 - L'esperienza più semplice in assoluto: è un'app, non un rito di iniziazione
 - Bonifici SEPA in EUR, perfetta per acquisti ricorrenti (DCA)
-- Escrow gestito con multifirma, reputazione dei venditori visibile
+- Reputazione dei venditori visibile e sistema di dispute dentro l'app
 
 **Contro:**
 - Commissione del 2% (pagata da chi compra), più il premium del venditore
-- C'è una società registrata dietro: se un domani le autorità svizzere cambiano idea, i dati di scambio esistono
+- Escrow ridimensionato: sulle offerte di vendita i sats restano sotto il pieno controllo del venditore, sulle offerte di acquisto l'escrow è condiviso tra voi e il venditore, e Peach può solo sbloccarlo per chi vince una disputa
+- C'è una società registrata dietro, e infatti è già finita nel mirino del regolatore svizzero: i dati di scambio esistono
 - Il bonifico parte dal vostro conto bancario: la banca vede un pagamento verso uno sconosciuto (non sa che è Bitcoin, ma la traccia fiat resta)
 
 ### Vexl: il Contante tra Amici di Amici {#vexl}
@@ -143,7 +146,7 @@ Bisq è il decano degli exchange decentralizzati: software open source, nessuna 
 **Contro:**
 - Limite per trade basso (circa 600 dollari) e premium alti, anche 10-15%: pagate cari quei sats
 - Nasce desktop: l'app Android è arrivata solo di recente, su iOS esiste solo una companion app da collegare a un nodo desktop
-- A maggio 2026 un bug del vecchio Bisq 1 ha permesso il furto di circa 11 BTC (Bisq Easy non era coinvolto e la falla è stata corretta, ma è un promemoria che il software P2P va sempre tenuto aggiornato)
+- A maggio 2026 un bug del vecchio Bisq 1 ha permesso il furto di circa 11,6 BTC (Bisq Easy non era coinvolto e la falla è stata corretta), e a luglio Bisq 1 è stato fermato di nuovo per qualche giorno, per precauzione, in attesa delle correzioni di un audit di sicurezza: il software P2P va sempre tenuto aggiornato
 
 #### Mostro e lnp2pBot: la Frontiera {#mostro}
 
@@ -163,7 +166,7 @@ In Italia ci sono ancora circa 215 sportelli Bitcoin. Una volta erano il metodo 
 
 ### Voucher (Azteco) {#voucher}
 
-Azteco vende voucher Bitcoin riscattabili senza account: comprate un codice, lo inserite sul loro sito e ricevete i sats (anche via Lightning). Fino a 1.000 dollari per voucher senza documenti. Il problema è dove comprarli: in Europa i punti vendita fisici in contanti sono rarissimi (in Italia non ne risultano), quindi di solito si passa da rivenditori online. E qui occhi aperti: se pagate il voucher con carta, la traccia di pagamento esiste comunque, e le commissioni dei reseller arrivano al 10%. I voucher scadono dopo 30 giorni e non sono rimborsabili. Carini come regalo per orange-pillare un amico, meno come metodo principale.
+Azteco vende voucher Bitcoin riscattabili senza account: comprate un codice, lo inserite sul loro sito e ricevete i sats (anche via Lightning). Fino a 1.000 euro (o dollari) per voucher senza documenti. Il problema è dove comprarli: in Italia, sulla carta, li vendono i negozi della rete MrPay (da 1 a 1.000 euro), ma trovare un punto vendita che li tratti davvero non è scontato, quindi spesso si finisce sui rivenditori online. E qui occhi aperti: se pagate il voucher con carta, la traccia di pagamento esiste comunque, e le commissioni dei reseller arrivano al 10%. I voucher possono avere una scadenza e non sono rimborsabili in contanti. Carini come regalo per orange-pillare un amico, meno come metodo principale.
 
 ### Contanti di Persona {#contanti}
 
@@ -195,7 +198,7 @@ Vista al contrario: state pagando il 3-5% per **non** finire nel prossimo data b
 
 Comprare no-KYC è inutile se poi fate pasticci. Ricordate che la privacy è una catena: si spezza all'anello più debole.
 
-1. **Self-custody prima di tutto.** Prima ancora di comprare, preparate un wallet di cui controllate il seed. Se non l'avete mai fatto, ho una guida per [generare un seed coi dadi](/seed). Lightning per gli importi piccoli, on-chain per la cassaforte.
+1. **Self-custody prima di tutto.** Prima ancora di comprare, preparate un wallet di cui controllate il seed. Se non l'avete mai fatto, ho una guida per [generare un seed coi dadi](/seed). Lightning per gli importi piccoli, on-chain per la cassaforte (meglio ancora con un [hardware wallet](/hardware-wallet)).
 2. **Mai mischiare.** Non mandate i sats no-KYC sullo stesso wallet (o peggio, sullo stesso exchange) dei sats comprati col documento. Il collegamento on-chain distrugge retroattivamente la privacy di entrambi.
 3. **Etichettate gli UTXO.** Ogni moneta ha una storia: il vostro wallet deve ricordare da dove viene ogni input (quasi tutti i wallet seri supportano le label).
 4. **Importi piccoli e ricorrenti.** Meglio dieci acquisti da 100 euro che uno da 1.000: meno rischio per trade, meno pattern riconoscibili, e con le commissioni P2P attuali non cambia quasi nulla.
@@ -204,13 +207,13 @@ Comprare no-KYC è inutile se poi fate pasticci. Ricordate che la privacy è una
 
 **!ATTENZIONE!** La truffa più comune nel P2P è il pagamento fiat reversibile: qualcuno vi paga con metodi contestabili (PayPal "beni e servizi", assegni, bonifici revocabili) e dopo aver ricevuto i sats annulla il pagamento. Se vendete, accettate solo metodi irreversibili: SEPA istantaneo, contante, ricariche.
 
-{{< cta type="inline" title="Vexl e Peach chiedono un numero di telefono. Quale gli date?" text="Avete appena letto un'intera guida per non dare i documenti a nessuno: registrarvi con la SIM intestata a voi sarebbe un autogol. Con una SIM no KYC il numero di telefono smette di essere il vostro anello debole, su queste app e ovunque." url="https://shop.priorato.org" button="Scopri le SIM no KYC" icon="📱" >}}
+{{< cta type="inline" title="Vexl chiede un numero di telefono. Quale gli date?" text="Avete appena letto un'intera guida per non dare i documenti a nessuno: registrarvi con la SIM intestata a voi sarebbe un autogol. Con una SIM no KYC il numero di telefono smette di essere il vostro anello debole, su Vexl e ovunque." url="https://shop.priorato.org" button="Scopri le SIM no KYC" icon="📱" >}}
 
 ## Conclusioni {#conclusioni style="color: white;"}
 
 Ricapitoliamo il viaggio: avete capito perché il KYC è un rischio e non una formalità, conoscete il panorama normativo del 2026 (che colpisce gli intermediari, non voi), avete una mappa completa dei metodi P2P con i loro compromessi onesti, e sapete come non vanificare tutto dopo l'acquisto.
 
-La mia ricetta personale, se può servirvi da bussola: **RoboSats** per la privacy massima, **Peach** per la comodità del DCA da mobile, **Vexl e i meetup** per costruire una rete locale in contanti e, volendo, **HodlHodl** quando servono importi più grandi. Il resto sono opzioni di nicchia: sappiate che esistono, ma non partite da lì.
+La mia ricetta personale, se può servirvi da bussola: **RoboSats** per la privacy massima, **Peach** per la comodità del DCA da mobile (quando tornerà a pieno regime), **Vexl e i meetup** per costruire una rete locale in contanti e, volendo, **HodlHodl** quando servono importi più grandi. Il resto sono opzioni di nicchia: sappiate che esistono, ma non partite da lì.
 
 Bravissimo eroe, sei arrivato fino in fondo: ora fai parte di quella minoranza di tartarughe che compra Bitcoin come andrebbe comprato. Grazie mille per la lettura! Se questa guida ti è stata utile, condividila con chi sta ancora caricando selfie col documento su un exchange.
 
@@ -226,7 +229,7 @@ Bravissimo eroe, sei arrivato fino in fondo: ora fai parte di quella minoranza d
 
 ## Guide Correlate
 
-- **[RoboSats: Comprare Bitcoin P2P Senza KYC](/robosats)** - Il tutorial passo-passo completo per il metodo più privato di questa guida
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - Nodo, wallet, UTXO e transazioni: la privacy dopo l'acquisto
-- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)** - Mixa i tuoi bitcoin per spezzare i collegamenti on-chain
-- **[Generare un Seed Bitcoin con i Dadi](/seed)** - Crea il wallet sicuro dove ricevere i tuoi sats no-KYC
+- **[RoboSats: Comprare Bitcoin P2P Senza KYC](/robosats)**: Il tutorial passo-passo completo per il metodo più privato di questa guida
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: Nodo, wallet, UTXO e transazioni per la privacy dopo l'acquisto
+- **[JoinMarket: Guida Completa ai CoinJoin](/joinmarket)**: Mixa i tuoi bitcoin per spezzare i collegamenti on-chain
+- **[Generare un Seed Bitcoin con i Dadi](/seed)**: Crea il wallet sicuro dove ricevere i tuoi sats no-KYC

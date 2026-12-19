@@ -1,11 +1,11 @@
 ---
 title: "JoinMarket CoinJoin Bitcoin: Guida Completa"
-description: "Impara a usare JoinMarket per fare coinjoin su Bitcoin: installazione, configurazione, tumbler e maker. Tutorial pratico in italiano."
-summary: "Impara a usare JoinMarket per fare coinjoin su Bitcoin: installazione, configurazione, tumbler e maker. Tutorial pratico in italiano."
-keywords: ["Bitcoin", "coinjoin", "joinmarket", "payjoin", "wasabi wallet", "samurai wallet", "joinmarket ita", "jam italiano", "jbitcoin ita"]
+description: "Guida JoinMarket per fare coinjoin su Bitcoin: installazione, configurazione, maker e tumbler. Aggiornata al 2026, con il nuovo client JoinMarket NG."
+summary: "Guida JoinMarket per fare coinjoin su Bitcoin: installazione, configurazione, maker e tumbler. Aggiornata al 2026, con il nuovo client JoinMarket NG."
+keywords: ["Bitcoin", "coinjoin", "joinmarket", "payjoin", "wasabi wallet", "samourai wallet", "joinmarket ita", "jam italiano", "joinmarket ng"]
 author: "Turtlecute"
 date: 2026-02-08
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 url: /joinmarket
 images: ["/joinmarket/jm.webp"]
 series: ["Privacy Bitcoin"]
@@ -17,7 +17,9 @@ faq:
   - question: "Cos'è JoinMarket e a cosa serve?"
     answer: "JoinMarket è un software che permette di effettuare CoinJoin su Bitcoin in modo completamente decentralizzato e trustless, senza alcun coordinatore centrale. Serve a migliorare la privacy delle transazioni Bitcoin rendendo difficile il tracciamento onchain."
   - question: "JoinMarket è sicuro dopo l'arresto degli sviluppatori di Samourai Wallet?"
-    answer: "Sì, JoinMarket è completamente decentralizzato e non dipende da alcun coordinatore centrale. A differenza di Samourai Wallet, non può essere chiuso sequestrando un server."
+    answer: "Sì, il protocollo JoinMarket è completamente decentralizzato e non dipende da alcun coordinatore centrale. A differenza di Samourai Wallet, non può essere chiuso sequestrando un server."
+  - question: "JoinMarket è ancora sviluppato?"
+    answer: "Il client originale (joinmarket-clientserver) è archiviato da novembre 2026, con la v0.9.12 di aprile come ultima versione: funziona ancora e si può usare, ma non riceve più aggiornamenti. Non usatelo per inviare pagamenti PayJoin, perché ha un bug noto che non verrà corretto e che può farvi perdere il pagamento. Esiste anche un nuovo client, JoinMarket NG, compatibile con lo stesso mercato di maker e taker ma con comandi diversi; è ancora in alpha."
   - question: "Qual è la differenza tra maker e taker in JoinMarket?"
     answer: "Il maker offre la propria liquidità sul mercato interno di JoinMarket e guadagna satoshi come compenso. Il taker è chi richiede il CoinJoin, sceglie le controparti e paga le fee ai maker."
   - question: "Cos'è il tumbler di JoinMarket e come si usa?"
@@ -57,7 +59,7 @@ howto:
       url: "/joinmarket#tumbler"
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Cos'è JoinMarket e come funziona il mixing trustless e decentralizzato
 > - Come installare e configurare JoinMarket sul tuo nodo Bitcoin
 > - Come inviare bitcoin con coinjoin, fare da maker e guadagnare satoshi
@@ -67,16 +69,18 @@ howto:
 
 JoinMarket è un wallet e protocollo CoinJoin per Bitcoin senza coordinatore centrale. I taker pagano per creare CoinJoin, i maker offrono liquidità e ricevono fee. È utile per migliorare la privacy onchain, ma richiede gestione attenta di UTXO, mixdepth, fee, indirizzi di destinazione e threat model.
 
+> **Aggiornamento di dicembre 2026:** a novembre 2026 il client originale di JoinMarket, `joinmarket-clientserver`, è stato archiviato, con la v0.9.12 di aprile come ultima versione. Funziona ancora e questa guida resta valida, ma il software non riceve più aggiornamenti. Non usatelo per inviare pagamenti PayJoin: ha un bug noto, che non verrà corretto, con cui potete perdere il pagamento. Nel frattempo è nato un nuovo client, [JoinMarket NG](https://github.com/joinmarket-ng/joinmarket-ng), compatibile con lo stesso mercato di maker e taker ma con comandi diversi da quelli che vedrete qui; per ora è ancora in alpha.
+
 Le tue transazioni Bitcoin sono pubbliche e tracciabili. Ogni volta che invii o ricevi satoshi, un analista della blockchain potrebbe collegare i tuoi movimenti alla tua identità. JoinMarket risolve questo problema permettendoti di fare coinjoin in modo totalmente trustless e decentralizzato, senza affidarti a nessun coordinatore centrale. In questa guida imparerai a usarlo dalla A alla Z.
 
-**Nota:** se cercavate Samourai Wallet, sappiate che nel 2024 i suoi sviluppatori sono stati arrestati e il coordinatore è stato sequestrato. Il servizio non è più operativo. JoinMarket, essendo completamente decentralizzato e senza coordinatore centrale, non soffre di questo problema.
+**Nota:** se cercavate Samourai Wallet, sappiate che nel 2024 i suoi sviluppatori sono stati arrestati e il coordinatore è stato sequestrato; a novembre 2025 sono stati condannati a 5 e 4 anni di carcere. Il servizio non è più operativo. JoinMarket, essendo completamente decentralizzato e senza coordinatore centrale, non soffre di questo problema.
 
 Se avete trovato questa pagina cercando online "Join**T**market" avete tutta la mia sincera stima. Siete capitati, però, in una guida che tratta un argomento completamente differente, ma estremamente interessante!
 
-Questa guida ha richiesto tantissimo lavoro, tempo e impegno per essere completata ed é a disposizione in modo completamente gratuito. Se hai trovato i contenuti qui presenti interessanti e utili, il modo migliore per sostenere il mio progetto di divulgazione è condividerli. Questo sito non contiene analytics, pubblicità o elementi traccianti: vive grazie a chi lo fa conoscere.
+Questa guida ha richiesto tantissimo lavoro, tempo e impegno per essere completata ed è a disposizione in modo completamente gratuito. Se hai trovato i contenuti qui presenti interessanti e utili, il modo migliore per sostenere il mio progetto di divulgazione è condividerli. Questo sito non contiene analytics, pubblicità o elementi traccianti: vive grazie a chi lo fa conoscere.
   
 
-## Definizione teorica Joinmarket
+## Cos'è JoinMarket
 
 Possiamo definire JoinMarket come uno strumento, o un wallet, che permette di effettuare CoinJoin con altri utenti in maniera totalmente trustless e senza alcun coordinatore centrale.  
 Essendo tutta la parte teorica di questo tool estremamente ampia, ho deciso di affrontarla in una puntata specifica del mio podcast. Consiglio vivamente di proseguire nella lettura dopo aver ascoltato l'episodio, così da assimilare al meglio i concetti di base per utilizzare in maniera corretta questo programma.  
@@ -86,13 +90,13 @@ Potete recuperare la puntata a questi link diretti:
 *   [Spotify](https://open.spotify.com/episode/1UaeQxpNq9capLE3KwArbo)
 *   [Apple Podcasts](https://podcasts.apple.com/it/podcast/il-priorato-del-bitcoin/id1668567418)
 *   [Amazon music](https://music.amazon.it/podcasts/b1b27a88-c1c9-48de-a301-20f31d29c676/episodes/54dec992-5b03-463a-bb98-f653b72ccb63/il-priorato-del-bitcoin-joinmarket-dalla-teoria-alla-pratica---turtlecute)
-*   [Antenna pod](https://antennapod.org/) é un podcast manager gratuito e opensource che non richiede registrazione.  
-    Per trovare la puntata scaricate l'app, aggiungete manualmente il mio podcast incollando [questo link](https://anchor.fm/s/bd5d5b20/podcast/rss) nella sezione ¨feed rss¨, cercate poi la puntata dedicata a JoinMarket.
+*   [Antenna pod](https://antennapod.org/) è un podcast manager gratuito e opensource che non richiede registrazione.  
+    Per trovare la puntata scaricate l'app, aggiungete manualmente il mio podcast incollando [questo link](https://anchor.fm/s/bd5d5b20/podcast/rss) nella sezione "feed RSS", cercate poi la puntata dedicata a JoinMarket.
 
   
-Da questo punto in poi tutti gli argomenti affrontati nel podcast veranno considerati già "conosciuti" e quindi non verranno ri-trattati.
+Da questo punto in poi tutti gli argomenti affrontati nel podcast verranno considerati già "conosciuti" e quindi non verranno ri-trattati.
 
-## Installazione
+## Come installare JoinMarket {#installazione}
 
 
 Sistemi operativi:
@@ -108,7 +112,7 @@ Di default su raspiblitz si avvierà Joininbox (una GUI per JM), per accedere al
 
 <details>
 <summary>Umbrel</summary>
-Umbrel é una delle distro plug & play più conosciuta anche se personalmente non la ho mai utilizzata. Nello store delle app é presente JAM (una versione con interfaccia grafica molto bella ma estremamente limitata nelle funzioni). Consiglio vivamente di usare JoinMarket (per fruire di tutte le sue possibilità) da shell seguendo questa guida. Per l'installazione é presente un tutorial direttamente sul [Github ufficiale](https://github.com/JoinMarket-Org/joinmarket-clientserver).
+Umbrel è una delle distro plug & play più conosciute anche se personalmente non l'ho mai utilizzata. Nello store delle app è presente JAM (una versione con interfaccia grafica molto bella ma estremamente limitata nelle funzioni). Occhio: a dicembre 2026 la versione di Jam nello store di Umbrel non funziona con Bitcoin Core 30 o successivi. Consiglio vivamente di usare JoinMarket (per fruire di tutte le sue possibilità) da shell seguendo questa guida. Per l'installazione è presente un tutorial direttamente sul [Github ufficiale](https://github.com/JoinMarket-Org/joinmarket-clientserver).
 </details>
 
 <details>
@@ -124,7 +128,7 @@ Tutta la parte di installazione e setup di Joinmarket è già coperta come parte
 
 ## File di configurazione
 
-JoinMarket é un software personalizzabile e con un'infinitá di settaggi; quest'ultimi sono specificati in un file di configurazione presente nella directory principale del programma chiamato ´Joinmarket.cfg´.  
+JoinMarket è un software personalizzabile e con un'infinità di settaggi; quest'ultimi sono specificati in un file di configurazione presente nella directory principale del programma chiamato `joinmarket.cfg`.  
   
 In questa sezione andremo ad analizzare alcuni campi che potrebbe essere interessante approfondire e/o modificare, in base alle proprie esigenze. Vorrei sottolineare che tutte le modifiche di seguito elencate sono utili da conoscere per adattare il funzionamento del software alle esigenze personali pur non essendo obbligatorie.  
   
@@ -142,17 +146,17 @@ oppure
 
 una volta aperto noteremo numerose righe con varie impostazioni e relativa spiegazione in inglese. Nello specifico analizzeremo qua sotto le variabili più interessanti:  
 
-*   `merge_algorithm` in caso facessimo da maker questo campo regola con quanta aggressivitá il software consoliderá gli Output non spesi. In caso avessimo molti UTXO da consolidare, potrebbe aver senso switchare da ´gradual´ a ´greedy´
-*   `tx_fees` regola come taker le FEE con cui pagare la transazione, é molto utile modificare questo setting in caso usaste spesso il tumbler (ne parleremo in seguito) in quanto se ci fosse uno spike delle FEE durante l'esecuzione di quest'ultimo, se non settassimo correttamente questo campo, rischieremmo di andare a spendere tantissimi sats per i coinjoin. Settando valori in migliaia (come per esempio 2000) questo equivarrá a 2 sats/vByte, 3500 a 3.5 sats/vByte e così via. Mi sentirei di consigliare un numero che va da 1500 a 6000 in base alle vostre necessitá.
-*   `max_cj_fee_abs` serve a specificare quanto siamo disposti a pagare in termini assoluti i maker che scegliamo durante il coinjoin. Di default questo campo per i maker é 200 sats, una buona opzione potrebbe essere un numero variabile da 200 a 1000 sats per controparte (questo in base a quanto volete spendere e quanto anon-set ricercate per i vostri coinjoin)
-*   `max_cj_fee_rel` ha la stessa funzione del campo sopra ma specifica le FEE relative (percentuali) che siamo disposti a pagare ad ogni controparte. Essendo questo un valore "percentuale", state attenti a non settare valori alti per evitare costi elevati nei coinjoin con grossi importi. Il valore di default per i maker é ´0.00002´, consiglio un valore simile o leggermente superiore.
-*   `minimum_makers` é il campo che specifica con quante altre controparti facciamo CJ, di default joinmarket sceglie sempre da 4 a 9 controparti, volendo, per una maggiore privacy, possiamo alzare questo valore a 5 o 6 (renderá però le transazioni più costose).
-*   `cjfee_a` specifica, in caso facessimo da maker, quanti sats in termini assoluti vogliamo incassare per l'affitto della nostra liquiditá. Questo campo é totalmente soggettivo, il valore di default é gia ottimo (avremo così miglior privacy come maker) possiamo valutare di portarlo a 0 se vogliamo fare più coinjoin in meno tempo.
+*   `merge_algorithm` in caso facessimo da maker questo campo regola con quanta aggressività il software consoliderà gli Output non spesi. In caso avessimo molti UTXO da consolidare, potrebbe aver senso passare dal valore `default` a `gradual`, `greedy` o `greediest` (dal più graduale al più aggressivo)
+*   `tx_fees` regola come taker le FEE con cui pagare la transazione, è molto utile modificare questo setting in caso usaste spesso il tumbler (ne parleremo in seguito) in quanto se ci fosse uno spike delle FEE durante l'esecuzione di quest'ultimo, se non settassimo correttamente questo campo, rischieremmo di andare a spendere tantissimi sats per i coinjoin. Settando valori in migliaia (come per esempio 2000) questo equivarrà a 2 sats/vByte, 3500 a 3.5 sats/vByte e così via. Mi sentirei di consigliare un numero che va da 1500 a 6000 in base alle vostre necessità.
+*   `max_cj_fee_abs` serve a specificare quanto siamo disposti a pagare in termini assoluti i maker che scegliamo durante il coinjoin. Di default questo campo non è impostato e JoinMarket vi chiederà un valore al primo invio; una buona opzione potrebbe essere un numero variabile da 200 a 1000 sats per controparte (questo in base a quanto volete spendere e quanto anon-set ricercate per i vostri coinjoin)
+*   `max_cj_fee_rel` ha la stessa funzione del campo sopra ma specifica le FEE relative (percentuali) che siamo disposti a pagare ad ogni controparte. Essendo questo un valore "percentuale", state attenti a non settare valori alti per evitare costi elevati nei coinjoin con grossi importi. Il valore di default per i maker è `0.00002`, consiglio un valore simile o leggermente superiore.
+*   `minimum_makers` è il numero minimo di controparti che devono rispondere perché il CJ vada in porto (di default 4): JoinMarket ne contatta di più (con sendpayment da 8 a 10) e completa la transazione anche se qualcuna sparisce. Volendo, per una maggiore privacy, possiamo alzare questo valore a 5 o 6 (renderà però le transazioni più costose).
+*   `cjfee_a` specifica, in caso facessimo da maker, quanti sats in termini assoluti vogliamo incassare per l'affitto della nostra liquidità. Questo campo è totalmente soggettivo, il valore di default è già ottimo (avremo così miglior privacy come maker) possiamo valutare di portarlo a 0 se vogliamo fare più coinjoin in meno tempo.
 *   `cjfee_r` uguale al campo sopra ma in termini percentuali e non assoluti. Anche qua consiglio di lasciare il valore di default o abbassarlo per attrarre più takers.
 *   `ordertype` con questo campo scegliamo da maker se farci pagare in maniera assoluta (absoffer) o percentuale (reloffer). Solitamente i takers preferiscono le offerte assolute per questioni economiche.
-*   `minsize` se da maker non vogliamo avere UTXO troppo piccoli possiamo specificare il coinjoin minimo per partecipare. Questo campo é espresso in satoshi ed é totalmente soggettivo . Potremmo lasciare questo campo a 0 oppure aumentare fino a 500000 (sats), 1000000 (sats), ecc...
+*   `minsize` se da maker non vogliamo avere UTXO troppo piccoli possiamo specificare il coinjoin minimo per partecipare. Questo campo è espresso in satoshi ed è totalmente soggettivo. Potremmo lasciare il valore di default (100000 sats) oppure aumentarlo fino a 500000 (sats), 1000000 (sats), ecc...
 
-Prestate molta attenzione a non modificare per sbaglio i campi errati, alcune delle varibili presenti nel file joinmarket.cfg se impostate erroneamente potrebbero compromettere la funzionalitá del software o annientare completamente la vostra privacy, occhi aperti e attenzione al massimo!
+Prestate molta attenzione a non modificare per sbaglio i campi errati, alcune delle variabili presenti nel file joinmarket.cfg se impostate erroneamente potrebbero compromettere la funzionalità del software o annientare completamente la vostra privacy, occhi aperti e attenzione al massimo!
 
 {{< cta type="inline" title="Vuoi approfondire la privacy su Bitcoin?" text="Ho scritto una guida completa che copre nodi, wallet, transazioni e coinjoin per proteggere davvero la tua privacy finanziaria." url="https://shop.priorato.org" button="Scopri la Guida Privacy Bitcoin" icon="₿" >}}
 
@@ -167,14 +171,18 @@ Alcuni nodi impostano automaticamente i valori corretti per questi campi all'int
                             
 *   `rpc_host = localhost #default usually correct`
                             
-*   `rpc_port = 8332 # default for mainnet`  
+*   `rpc_port = 8332 # default for mainnet`
+
+*   `rpc_wallet_file = jm_wallet` (il wallet watch-only dentro Bitcoin Core, obbligatorio da Core 0.21 in poi; se non esiste lo create con `bitcoin-cli -named createwallet wallet_name=jm_wallet disable_private_keys=true`)
+
+Con Bitcoin Core 30 o successivi serve almeno JoinMarket v0.9.12, l'unica versione che supporta i wallet descriptor.
     
 
 A questo punto potremo procedere con la creazione del nostro wallet all'interno di JoinMarket:  
   
 `python wallet-tool.py generate`  
   
-Questo comando ci fará inserire una password con cui criptare il wallet e il nome che vogliamo dare ad esso, quando vi chiederá se volete supportare o meno i fidelity bond consiglio di usare l'opzione ´yes´, l'output restituito sará simile a questo:  
+Questo comando ci farà inserire una password con cui criptare il wallet e il nome che vogliamo dare ad esso, quando vi chiederà se volete supportare o meno i fidelity bond consiglio di usare l'opzione `yes`, l'output restituito sarà simile a questo:  
  
 ```
 (jmvenv)$ python wallet-tool.py generate
@@ -190,9 +198,9 @@ saved to wallet.jmdat
                        
 
   
-in caso dia errore é molto probabile che abbiamo settato male i 4 campi RPC sopra specificati. Nel caso potrebbe aiutare seguire [questa guida](https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/master/docs/USAGE.md#configure) presente nella documentazione originale di JM.  
+in caso dia errore è molto probabile che abbiamo settato male i campi RPC sopra specificati. Nel caso potrebbe aiutare seguire [questa guida](https://github.com/JoinMarket-Org/joinmarket-clientserver/blob/master/docs/USAGE.md#configure) presente nella documentazione originale di JM.  
   
-Abbiamo completato il setup del nostro ambiente di lavoro e possiamo cominciare ad esplorare i comandi che più ci torneranno utili. Tutti gli script di cui parleremo possono essere lanciati in console seguiti da ´--help´ per avere una spiegazione approfondita.  
+Abbiamo completato il setup del nostro ambiente di lavoro e possiamo cominciare ad esplorare i comandi che più ci torneranno utili. Tutti gli script di cui parleremo possono essere lanciati in console seguiti da `--help` per avere una spiegazione approfondita.  
   
 Possiamo ora provare a lanciare:
 
@@ -202,7 +210,7 @@ esempio: python wallet-tool.py wallet.jmdat
 ```
                     
 
-questo comando vi mostrerá tutti i vari mixdepth del portafoglio con i vari indirizzi catalogati come:
+questo comando vi mostrerà tutti i vari mixdepth del portafoglio con i vari indirizzi catalogati come:
 
 *   New (address mai usato)
 *   Change-out (resto di una precedente transazione)
@@ -277,15 +285,15 @@ Total balance:	0.00000000
             
             
 
-ora possiamo procedere a depositare i nostri primi satoshi all'interno di uno o più indirizzi ricordando che, indipendendentemente da maker o taker, il software non andrá mai a consolidare utxo in mixdepth diversi direttamente, in questo modo potremo tenere separati sats con diverso livello di privacy all'interno del wallet.  
+ora possiamo procedere a depositare i nostri primi satoshi all'interno di uno o più indirizzi ricordando che, indipendentemente da maker o taker, il software non andrà mai a consolidare utxo in mixdepth diversi direttamente, in questo modo potremo tenere separati sats con diverso livello di privacy all'interno del wallet.  
 
 ## Inviare bitcoin con coinjoin singolo
 
-Possiamo ora muovere i nostri satoshi. Uno dei comandi principali di questo software é lo script:  
+Possiamo ora muovere i nostri satoshi. Uno dei comandi principali di questo software è lo script:  
   
 `python sendpayment.py`  
   
-che ci permetterá di inviare transazioni ad altri indirizzi con o senza coinjoin. Andiamo ad analizzare il suo funzionamento ed alcuni esempi pratici. Di default la formattazione del comando é:
+che ci permetterà di inviare transazioni ad altri indirizzi con o senza coinjoin. Andiamo ad analizzare il suo funzionamento ed alcuni esempi pratici. Di default la formattazione del comando è:
 
 ``` 
 python sendpayment.py *opzioni visionabili con --help* *nome del wallet* *ammontare di satoshi* *indirizzo di destinazione*
@@ -295,7 +303,7 @@ un esempio basic di utilizzo potrebbe essere:
 python sendpayment.py wallet.jmdat 5000000 1mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
 ``` 
 
-in questo caso andremo ad inviare all'indirizzo 1mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c 0.05 Btc ovvero 5000000 satoshi dal nostro mixdepth 0 (quello di default) andando a scegliere da 4 a 9 controparti per il coinjoin (opzione di default).
+in questo caso andremo ad inviare all'indirizzo 1mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c 0.05 BTC ovvero 5000000 satoshi dal nostro mixdepth 0 (quello di default) andando a scegliere da 8 a 10 controparti per il coinjoin (opzione di default).
 
 Per avere maggior controllo su come e quali utxo spendere possiamo andare ad analizzare le opzioni aggiuntive a questo comando:  
   
@@ -305,15 +313,15 @@ python sendpayment.py -N 5 -m 1 wallet.jmdat 100000000 1mprGzBA9rQk82Ly41TsmpQGa
 
 in questo esempio abbiamo aggiunto due specifiche: -N indica con quante controparti andremo a mixare, -m il mixdepth da cui andremo a prelevare i fondi. Di fatto abbiamo inviato 100.000.000 sats (1 btc) all'indirizzo 1mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c con i fondi presenti nel mixdepth 1 e mixando con 5 controparti.
 
-Se mettessimo come valore di invio 0 specificando un mixdepth, joinmarket effettuerá un cosidetto ´sweep´, ovvero invierá tutti i fondi presenti in quel mixdepth consolidandoli tra di loro:  
+Se mettessimo come valore di invio 0 specificando un mixdepth, joinmarket effettuerà un cosiddetto `sweep`, ovvero invierà tutti i fondi presenti in quel mixdepth consolidandoli tra di loro:  
   
 ```
 python sendpayment.py -N 7 -m 0 wallet.jmdat 0 1mprGzBA9rQk82Ly41TsmpQGa8UPpZb2w8c
 ``` 
 
-quì abbiamo inviato tutti i fondi dal mixdepth 0 (potevamo anche non specificalo perché é quello di default) mixando con 7 controparti.
+qui abbiamo inviato tutti i fondi dal mixdepth 0 (potevamo anche non specificarlo perché è quello di default) mixando con 7 controparti.
 
-Il comando sendpayment serve per muovere fondi da joinmarket a wallet esterni o per inviare satoshi ad una persona aggiungendo un layer di privacy tra noi e lui. Per guadagnare un sufficiente livello di privacy sui nostri UTXO é più indicato usare il comando tumbler.py che spiegheremo più avanti in questa guida.  
+Il comando sendpayment serve per muovere fondi da joinmarket a wallet esterni o per inviare satoshi ad una persona aggiungendo un layer di privacy tra noi e lui. Per guadagnare un sufficiente livello di privacy sui nostri UTXO è più indicato usare il comando tumbler.py che spiegheremo più avanti in questa guida.  
   
 
 ## Fare da Maker
@@ -322,7 +330,7 @@ Lo script che andremo a trattare in questa sezione è:
   
 `yg-privacyenhanced.py`  
   
-Questo programma serve per agire come maker nel marcato di joinmarket. Il software si connetterá al nostro nodo bitcoin ed al mercato interno della piattaforma in cui i maker si presentano come offerenti di liquiditá e i taker cercano le controparti.  
+Questo programma serve per agire come maker nel mercato di joinmarket. Il software si connetterà al nostro nodo bitcoin ed al mercato interno della piattaforma in cui i maker si presentano come offerenti di liquidità e i taker cercano le controparti.  
 In caso vogliate usare un fidelity bond potrete crearne uno con questa formattazione:  
   
 
@@ -335,10 +343,10 @@ python3 wallet-tool.py *nome del wallet* gettimelockaddress *data del blocco esp
 esempio:  
   
 ```
-python3 wallet-tool.py testwallet.jmdat gettimelockaddress 2025-11
+python3 wallet-tool.py testwallet.jmdat gettimelockaddress 2027-11
 ``` 
   
-l'output che vi verrá restituito sarà un indirizzo bitcoin (ovvero quello su cui dovrete depositare i fondi che volete destinare al fidelity).  
+l'output che vi verrà restituito sarà un indirizzo bitcoin (ovvero quello su cui dovrete depositare i fondi che volete destinare al fidelity).  
   
 
  **!!ATTENZIONE!!**
@@ -346,55 +354,55 @@ l'output che vi verrá restituito sarà un indirizzo bitcoin (ovvero quello su c
 Ci sono due cose a cui fare molta attenzione se avete intenzione di creare un FB:
 
 *   Una volta depositati i fondi, questi non potranno essere più mossi fino alla scadenza di esso. Prestate attenzione a quanti sats inviate all'indirizzo e a come formattate la data. Non sono ammessi errori!
-*   Il fidelity é facilmente riconoscibile onchain, pertanto é consigliabile depositare fondi attraverso un coinjoin e con provenienza non collegata alla vostra identitá. La stessa cosa é consigliabile farla anche una volta che vorrete spostare il bond scaduto fuori da JM.
+*   Il fidelity è facilmente riconoscibile onchain, pertanto è consigliabile depositare fondi attraverso un coinjoin e con provenienza non collegata alla vostra identità. La stessa cosa è consigliabile farla anche una volta che vorrete spostare il bond scaduto fuori da JM.
 
-É importante ricordare che é possibile refillare il fidelity con una sola transazione, in caso di multipli UTXO solo il maggiore verrà considerato valido per il FB.  
+È importante ricordare che il fidelity si finanzia con una sola transazione e non si può ricaricare: un secondo invio allo stesso indirizzo crea un bond separato e, in caso di multipli UTXO, solo il maggiore verrà considerato valido per il FB.  
   
 Trattiamo ora lo script citato all'inizio di questo paragrafo, una volta creato il bond (opzionale) siamo pronti per avviare l'eseguibile per fare da maker su joinmarket.  
 Una volta depositati i satoshi ai vari indirizzi e mixdepth potremo dare il comando:  
   
 `python yg-privacyenhanced.py *nome del wallet*`  
   
-Da questo momento in poi (dopo qualche minuto di collegamento alla rete) e fino a quando non interromperemo lo script, il nostro client JM comparirà sulla lista dei maker attivi sul protocollo e offrirá la nostra liquiditá a varie controparti per effettuare coinjoin. Non aspettatevi decine di coinjoin al giorno (a meno di fidlity enorme e grande liquiditá depositata sul wallet), ricordate anche che fattori come le FEE richieste e i satoshi depositati influiscono sulla frequenza con cui farete da maker.  
+Da questo momento in poi (dopo qualche minuto di collegamento alla rete) e fino a quando non interromperemo lo script, il nostro client JM comparirà sulla lista dei maker attivi sul protocollo e offrirà la nostra liquidità a varie controparti per effettuare coinjoin. Non aspettatevi decine di coinjoin al giorno (a meno di fidelity enorme e grande liquidità depositata sul wallet), ricordate anche che fattori come le FEE richieste e i satoshi depositati influiscono sulla frequenza con cui farete da maker.  
 Eseguendo il comando sottostante potrete vedere lo storico di tutte le transazioni effettuate sul wallet e l'eventuale guadagno (se fate da maker) o spesa di FEE (se siete taker) che avete avuto in tutto l'arco di vita del portafoglio.  
   
 `python wallet-tool.py *nome del wallet* history`  
   
-Una volta che i vostri satoshi faranno dei coinjoin, si muoveranno da un mixdepth all'altro fino ad arrivare all'ultimo. Una volta superato il quarto torneranno al mixdepth 0, a voi la scelta di quanta privacy ottenere prima di spostarli su un cold wallet, é consigliabile concludere un ciclo completo del wallet.
+Una volta che i vostri satoshi faranno dei coinjoin, si muoveranno da un mixdepth all'altro fino ad arrivare all'ultimo. Dopo il mixdepth 4 torneranno al mixdepth 0, a voi la scelta di quanta privacy ottenere prima di spostarli su un [cold wallet](/hardware-wallet), è consigliabile concludere un ciclo completo del wallet.
 
-## Tumbler
+## Il tumbler di JoinMarket {#tumbler}
 Eccoci finalmente alla parte più succosa di JoinMarket, il tumbler!  
-se avete ascoltato il podcast sapete giá di cosa si tratta. Una raccomandazione prima di iniziare: ATTENTI ALLE FEE! Ricordatevi di settare i limiti nel file joinmarket.cfg (come spiegato all'inizio) e valutate di far girare il programma solo quando le fee onchain sono relativamente basse (sotto i 10 sats/vB).  
-Per lanciare il tumbler é necessario aver fermato lo script da maker (se era attivo), dopo potremo far partire il comando:  
+se avete ascoltato il podcast sapete già di cosa si tratta. Una raccomandazione prima di iniziare: ATTENTI ALLE FEE! Ricordatevi di settare i limiti nel file joinmarket.cfg (come spiegato all'inizio) e valutate di far girare il programma solo quando le fee onchain sono relativamente basse (sotto i 10 sats/vB).  
+Per lanciare il tumbler è necessario aver fermato lo script da maker (se era attivo), dopo potremo far partire il comando:  
   
 ```
 python tumbler.py *nome del wallet* *indirizzo1 su cui ricevere* *indirizzo2 su cui ricevere* *indirizzo3 su cui ricevere*
 ``` 
   
-É fondamentale inserire ALMENO 3 indirizzi di output per il tumbler: questo serve a garantire una buona privacy e a non creare link evidenti tra gli UTXO durante tutto il processo. Come al solito aggiungendo --help al comando é possibile andare a vedere tutti i dettagli aggiuntivi. Andiamo a visionare un esempio più complesso con regole avanzate:  
+È fondamentale inserire ALMENO 3 indirizzi di output per il tumbler: questo serve a garantire una buona privacy e a non creare link evidenti tra gli UTXO durante tutto il processo. Come al solito aggiungendo --help al comando è possibile andare a vedere tutti i dettagli aggiuntivi. Andiamo a visionare un esempio più complesso con regole avanzate:  
   
 
 ```
-python tumbler.py TestWallet.jmdat -N 7 2 -c 3 1 bc1qz3f80rtv0ux85d7rc06ldtvmpqyfx6ly48c9pa bc1qf3wljw44utyv7qd0z57zvdkfl20y470mva0nes bc1qw48asjpkwm3k2w8cketqhrre0uwq9f7ypwzmxl
+python tumbler.py TestWallet.jmdat -N 10 2 -c 3 1 bc1qz3f80rtv0ux85d7rc06ldtvmpqyfx6ly48c9pa bc1qf3wljw44utyv7qd0z57zvdkfl20y470mva0nes bc1qw48asjpkwm3k2w8cketqhrre0uwq9f7ypwzmxl
 ```
 
-In questo caso abbiamo lanciato uno script di tumbling che non userà il numero di controparti di default (il parametro -N indica che richiediamo 7 controparti con una varianza massima di 2, quindi un numero di maker random da 5 a 9) e con un numero maggiore di coinjoin per mixdepth (di default questo script effettua un numero random di coinjoin per sezione del wallet che va da 1 a 3, usando il comando -c 3 1 invece sará da 2 A 4).In questo modo spenderemo più sats in fee ma avremo un anonimity set maggiore.  
+In questo caso abbiamo lanciato uno script di tumbling che non userà il numero di controparti di default (il parametro -N 10 2 indica una media di 10 controparti con deviazione standard 2, quindi di solito tra 8 e 12; la documentazione ufficiale consiglia di non scendere sotto le 8) e con un numero maggiore di coinjoin per mixdepth (di default questo script effettua in media 2 coinjoin per sezione del wallet, di solito da 1 a 3; con -c 3 1 la media sale a 3, di solito da 2 a 4). In questo modo spenderemo più sats in fee ma avremo un anonimity set maggiore.  
   
-É possibile anche aggiungere quanti indirizzi di output si vogliono (minimo 3, non c'è un massimo se non il buon senso). Non é invece possibile, per questioni di privacy, decidere come saranno distribuiti i satoshi tra gli indirizzi specificati come output.  
+È possibile anche aggiungere quanti indirizzi di output si vogliono (minimo 3, non c'è un massimo se non il buon senso). Non è invece possibile, per questioni di privacy, decidere come saranno distribuiti i satoshi tra gli indirizzi specificati come output.  
   
-Il tumbler é un processo volutamente lungo, occasionalmente potrebbe capitare che qualcosa smetta di funzionare, nella maggior parte dei casi questo si risolverà in autonomia nel giro di poche ore. In caso di crash totale potremo tentare di riavviarlo con il comando:  
+Il tumbler è un processo volutamente lungo, occasionalmente potrebbe capitare che qualcosa smetta di funzionare, nella maggior parte dei casi questo si risolverà in autonomia nel giro di poche ore. In caso di crash totale potremo tentare di riavviarlo con il comando:  
   
-`python tumbler.py --restart`  
+`python tumbler.py --restart *nome del wallet*`  
   
-oppure basterá far ripartire un nuovo comando di tumbling. Questo non avvierà lo scheduling del tumbler precedente ma inizierá un nuovo ciclo di mixing.  
+oppure basterà far ripartire un nuovo comando di tumbling. Questo non avvierà lo scheduling del tumbler precedente ma inizierà un nuovo ciclo di mixing.  
 In caso chiudendo il terminale SSH al vostro nodo si interrompa anche lo script potrete sfruttare il programma 'TMUX' installabile con il comando:  
   
 `sudo apt install tmux`  
   
-Lanciandolo da shell digitando 'tmux' vi si aprirá un terminale che rimarrá attivo in background anche chiudendo la connessione remota. Quando vi ri-connetterete al vostro nodo con il comando: 'tmux attach' ri-aprirete la shell lasciata aperta.
+Lanciandolo da shell digitando 'tmux' vi si aprirà un terminale che rimarrà attivo in background anche chiudendo la connessione remota. Quando vi ri-connetterete al vostro nodo con il comando: 'tmux attach' ri-aprirete la shell lasciata aperta.
 
 ## Conclusioni
-JoinMarket é un software sconfinato e personalizzabile. In questa guida abbiamo scoperto le funzioni principali in modo da rendere possibile per chiunque (o almeno ci ho provato, mi rendo conto che usare questo software non é una passeggiata) l'utilizzo di questo programma. Uno dei maggiori problemi di JM é proprio questo: il numero di persone che lo usano e che fanno da maker. Se pochi utenti sfruttano questo software, la privacy generale (anon-set) si abbassa. Ecco perché spero che questa guida possa incentivare l'uso e vi convinca a scaricare e installare il mio software preferito per fare coinjoin. In caso vogliate approfondire ancora di più alcuni aspetti vi consiglio di dare una lettura ai vari docs di approfondimento presenti su github, sono veramente ben fatti e li potete reperire [qui](https://github.com/JoinMarket-Org/joinmarket-clientserver/tree/master/docs).  
+JoinMarket è un software sconfinato e personalizzabile. In questa guida abbiamo scoperto le funzioni principali in modo da rendere possibile per chiunque (o almeno ci ho provato, mi rendo conto che usare questo software non è una passeggiata) l'utilizzo di questo programma. Uno dei maggiori problemi di JM è proprio questo: il numero di persone che lo usano e che fanno da maker. Se pochi utenti sfruttano questo software, la privacy generale (anon-set) si abbassa. Ecco perché spero che questa guida possa incentivare l'uso e vi convinca a scaricare e installare il mio software preferito per fare coinjoin. In caso vogliate approfondire ancora di più alcuni aspetti vi consiglio di dare una lettura ai vari docs di approfondimento presenti su github, sono veramente ben fatti e li potete reperire [qui](https://github.com/JoinMarket-Org/joinmarket-clientserver/tree/master/docs). Per la nuova implementazione trovate invece la [documentazione di JoinMarket NG](https://joinmarket-ng.github.io/joinmarket-ng/).  
   
 Buon mixing tartarughe!
 
@@ -404,7 +412,7 @@ Buon mixing tartarughe!
 
 ## Guide Correlate
 
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - La guida completa alla privacy su Bitcoin: nodo, wallet, transazioni e coinjoin
-- **[Come Utilizzare RoboSats](/robosats)** - Acquista Bitcoin P2P senza KYC per poi mixarli con JoinMarket
-- **[Generare un Seed Bitcoin con i Dadi](/seed)** - Crea le chiavi del tuo wallet JoinMarket in modo veramente sicuro
-- **[Tutorial Nodo Tor](/tor)** - JoinMarket usa Tor: scopri come contribuire alla rete
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: La guida completa alla privacy su Bitcoin: nodo, wallet, transazioni e coinjoin
+- **[Come Utilizzare RoboSats](/robosats)**: Acquista Bitcoin P2P senza KYC per poi mixarli con JoinMarket
+- **[Generare un Seed Bitcoin con i Dadi](/seed)**: Crea le chiavi del tuo wallet JoinMarket in modo veramente sicuro
+- **[Tutorial Nodo Tor](/tor)**: JoinMarket usa Tor: scopri come contribuire alla rete

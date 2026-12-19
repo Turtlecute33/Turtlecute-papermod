@@ -42,10 +42,24 @@
   </div>
   {{- end }}
 
+  {{- /* FAQ from the `faq` front matter. Plain strings, the same ones the
+         FAQPage JSON-LD in extend_head.html uses. Not in the TOC (built from .Content). */}}
+  {{- with .Params.faq }}
+  <section class="post-content faq" aria-labelledby="domande-frequenti">
+    <h2 id="domande-frequenti">Domande frequenti</h2>
+    {{- range . }}
+    <details class="faq-item">
+      <summary>{{ .question }}</summary>
+      <p>{{ .answer }}</p>
+    </details>
+    {{- end }}
+  </section>
+  {{- end }}
+
   <footer class="post-footer">
-    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    {{- /* The site has no tags: the series are the only links to the series pages */}}
     <ul class="post-tags">
-      {{- range ($.GetTerms $tags) }}
+      {{- range ($.GetTerms "series") }}
       <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
       {{- end }}
     </ul>

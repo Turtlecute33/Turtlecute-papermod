@@ -1,11 +1,11 @@
 ---
-title: "Threat Model: Come Definire le Tue Minacce"
-description: "Impara a creare un threat model efficace per proteggere la tua privacy e sicurezza digitale. Evita gli errori comuni dei principianti."
-summary: "Impara a creare un threat model efficace per proteggere la tua privacy e sicurezza digitale. Evita gli errori comuni dei principianti."
-keywords: ["modello di minaccia", "privacy", "sicurezza", "protezione dati", "threat modeling"]
+title: "Threat Model: Cos'è e Come Crearne Uno per la Privacy"
+description: "Cos'è un threat model (modello di minaccia) e come crearne uno per privacy e sicurezza digitale: minacce principali, contromisure ed errori da evitare."
+summary: "Cos'è un threat model (modello di minaccia) e come crearne uno per privacy e sicurezza digitale: minacce principali, contromisure ed errori da evitare."
+keywords: ["threat model", "modello di minaccia", "cos'è un threat model", "threat modeling", "threat model privacy", "sicurezza digitale", "protezione dati"]
 author: "Turtlecute"
 date: 2026-02-24
-lastmod: 2026-05-05
+lastmod: 2026-12-19
 url: /threat-model
 images: ["/threat-model/minaccia.png"]
 series: ["Privacy Digitale", "Sicurezza"]
@@ -16,6 +16,8 @@ cover:
 faq:
   - question: "Cos'è un threat model e perché è importante?"
     answer: "Un threat model (modello di minaccia) è un processo che ti permette di identificare le tue reali vulnerabilità e scegliere le contromisure giuste. Senza di esso, rischi di proteggerti dai rischi sbagliati sprecando tempo e denaro."
+  - question: "Come si crea un threat model in pratica?"
+    answer: "Rispondendo a cinque domande: cosa voglio proteggere, da chi, quanto è probabile che mi serva proteggerlo, quanto sarebbero gravi le conseguenze se fallisco e quanto sforzo sono disposto a fare. Per ogni cosa da proteggere si annotano avversario, probabilità, danno e contromisura scelta."
   - question: "Quali sono le principali categorie di minacce alla privacy?"
     answer: "Le quattro categorie principali sono: fornitori di servizi che spiano gli utenti, sorveglianza di massa tramite tracciamento cross-site, sviluppatori di app malevole e hacker che cercano di accedere ai tuoi dispositivi."
   - question: "La crittografia end-to-end protegge completamente i miei messaggi?"
@@ -39,9 +41,9 @@ howto:
     - "Password manager"
     - "Checklist di sicurezza"
   steps:
-    - name: "Definire cosa proteggere"
-      text: "Elenca dati, dispositivi, account, identità e comunicazioni da proteggere."
-      url: "/threat-model#definizione-di-una-minaccia"
+    - name: "Definire cosa proteggere e da chi"
+      text: "Rispondi alle cinque domande: cosa proteggere, da chi, quanto è probabile che serva, quanto sarebbe grave fallire e quanto sforzo accetti."
+      url: "/threat-model#come-creare-un-threat-model"
     - name: "Identificare fornitori e tracciamento"
       text: "Valuta quali servizi possono raccogliere dati e quali attività collegano identità diverse."
       url: "/threat-model#privacy-dai-fornitori-di-servizi"
@@ -57,21 +59,21 @@ howto:
 ---
 
 
-> **TL;DR** - In questa guida imparerai:
-> - Come definire correttamente una minaccia (non sono solo le "big tech")
+> **TL;DR**: In questa guida imparerai:
+> - Come costruire il tuo threat model con 5 domande pratiche (e perché la minaccia non sono solo le "big tech")
 > - Le 4 categorie principali di minacce: fornitori di servizi, sorveglianza di massa, malware e hacker
 > - Come proteggerti con crittografia end-to-end, separazione delle identità e compartimentazione
 > - Le cattive pratiche da evitare quando costruisci il tuo modello di minaccia
 
 ## Sintesi
 
-Un threat model è il processo con cui identifichi cosa vuoi proteggere, da chi, con quali capacità dell'avversario e con quali contromisure realistiche. Senza un modello di minaccia rischi di comprare strumenti inutili, ignorare rischi concreti o rendere la tua vita digitale piu scomoda senza aumentare davvero la sicurezza.
+Un threat model è il processo con cui identifichi cosa vuoi proteggere, da chi, con quali capacità dell'avversario e con quali contromisure realistiche. Senza un modello di minaccia rischi di comprare strumenti inutili, ignorare rischi concreti o rendere la tua vita digitale più scomoda senza aumentare davvero la sicurezza.
 
 Installare una VPN o passare a Signal non serve a nulla se non sai da chi ti stai proteggendo. Troppi principianti spendono tempo e denaro in strumenti di privacy senza aver prima definito il proprio modello di minaccia, finendo per proteggersi dai rischi sbagliati. Creare un threat model è il primo passo fondamentale: ti permette di capire quali sono le tue reali vulnerabilità e scegliere le contromisure giuste.
 
 Il primo passo che una persona dovrebbe compiere per proteggere la propria privacy e sicurezza è creare un **Threat model**.
 
-## Definizione di una Minaccia {#definizione-di-una-minaccia}
+## Cos'è una Minaccia nel Threat Model {#definizione-di-una-minaccia}
 
 Per creare un threat model (in italiano modello di minaccia), dobbiamo prima definire cos'è un threat. Un errore comune commesso da chi si avvicina al mondo della privacy è considerare come minaccia le "grandi aziende tecnologiche". Questo approccio presenta un problema fondamentale:
 
@@ -86,11 +88,25 @@ Generalmente, ci sono quattro minacce principali da cui una persona vorrebbe pro
 3. **Uno sviluppatore di app che spia gli utenti attraverso il suo software maligno**
 4. **Un hacker che cerca di accedere ai computer degli utenti**
 
+Queste categorie di minaccia vengono dalla pagina [Common Threats](https://www.privacyguides.org/en/basics/common-threats/) di Privacy Guides.
+
 Una persona tipica includerebbe diverse di queste minacce nel proprio threat model, dando maggiore importanza ad alcune rispetto ad altre.
 
 Ad esempio, uno sviluppatore software potrebbe temere principalmente che un hacker rubi il suo codice sorgente, le chiavi di firma e i segreti; tuttavia, desidererebbe anche la privacy durante la navigazione web. Allo stesso modo, una persona comune potrebbe preoccuparsi principalmente della sorveglianza di massa e dei fornitori di servizi, ma necessiterebbe anche di una buona sicurezza per impedire a un hacker di rubare i suoi dati.
 
 Per i whistleblower, il modello di minaccia è molto più estremo. Oltre a quanto menzionato, hanno bisogno di **anonimato**. Devono non solo nascondere ciò che fanno e i dati che possiedono, evitando di essere hackerati da malintenzionati o governi, ma anche celare la propria identità.
+
+## Come Costruire il Tuo Threat Model: le 5 Domande {#come-creare-un-threat-model}
+
+Per costruire il tuo threat model bastano cinque domande e un foglio (va bene anche una nota sul telefono). Rispondi in modo concreto, con nomi di account, dispositivi e persone reali.
+
+1. **Cosa voglio proteggere?** Fai la lista di quello che hai da perdere: account (email, banca, social), dispositivi, foto e documenti, le tue conversazioni, ma anche informazioni come il tuo indirizzo di casa o con chi parli.
+2. **Da chi lo voglio proteggere?** Pensa a persone e organizzazioni precise: un ex partner geloso, un collega curioso, un truffatore che fa phishing, le aziende che vivono di pubblicità, il governo del paese in cui vivi. Ognuno ha mezzi e capacità diversi.
+3. **Quanto è probabile che mi serva proteggerlo?** Un attacco mirato di un'agenzia governativa è raro per quasi tutti, mentre il furto del telefono o una password riciclata finita in un data breach capitano molto più spesso. Parti da questi.
+4. **Quanto sarebbero gravi le conseguenze se fallisco?** Perdere l'accesso a un forum è una seccatura, perdere la [seed del wallet](/seed) o la [casella email](/email-security) da cui recuperi tutti gli altri account è un disastro. Più il danno è grave, più ha senso investire in protezione.
+5. **Quanto sforzo sono disposto a fare?** Ogni contromisura costa tempo, soldi o comodità. Una misura che abbandoni dopo una settimana non ti protegge, quindi scegli quelle che riesci a mantenere.
+
+Alla fine avrai una piccola tabella: per ogni cosa da proteggere, l'avversario, la probabilità, il danno e la contromisura che hai scelto. Rivedila quando cambia qualcosa nella tua vita, ad esempio un nuovo lavoro, un trasloco o un nuovo dispositivo.
 
 ## Privacy dai Fornitori di Servizi {#privacy-dai-fornitori-di-servizi}
 
@@ -125,10 +141,10 @@ I tuoi obiettivi dovrebbero essere:
 Invece di fare affidamento sulle politiche sulla privacy (promesse che verrebbero sicuramente violate), cerca di **offuscare le tue informazioni** in modo che sia difficile per i vari fornitori correlare i dati e creare un profilo su di te. Questo può includere:
 
 - **Utilizzare strumenti di crittografia come Cryptomator** prima di caricare dati su servizi cloud
-- **Usare carte prepagate o criptovalute** per proteggere le informazioni delle tue carte di credito/debito
-- **Utilizzare una VPN o TOR** per nascondere il tuo indirizzo IP
+- **Usare carte prepagate o criptovalute** per proteggere le informazioni delle tue carte di credito/debito (per Bitcoin trovi come farlo bene nella [guida alla privacy su Bitcoin](/bitcoin))
+- **Utilizzare una VPN o Tor** per nascondere il tuo indirizzo IP (se vuoi gestirti la VPN da solo, ecco la [guida alla VPN self-hosted](/vpn))
 
-> **Una politica sulla privacy dovrebbe essere considerata solo come ultima risorsa**, quando hai esaurito tutte le opzioni per una vera privacy e devi riporre completa fiducia nel tuo fornitore di servizi (dopo aver fatto il possibile per proteggere i tuoi dati puoi prendere in considerazione di valutare cose come la legislazione dei servizi o server che utilizzi, ma non é sicuramente la prioritá).
+> **Una politica sulla privacy dovrebbe essere considerata solo come ultima risorsa**, quando hai esaurito tutte le opzioni per una vera privacy e devi riporre completa fiducia nel tuo fornitore di servizi (dopo aver fatto il possibile per proteggere i tuoi dati puoi prendere in considerazione di valutare cose come la legislazione dei servizi o server che utilizzi, ma non è sicuramente la priorità).
 
 Ricorda che le aziende possono nascondere la loro proprietà o condividere le tue informazioni con broker di dati, anche se non operano nel settore pubblicitario. Quindi, ha poco senso concentrarsi esclusivamente sull'industria "ad-tech" come minaccia nel tuo threat model. È più logico proteggersi dai **fornitori di servizi nel loro complesso**; così facendo, qualsiasi tipo di minaccia di sorveglianza aziendale di cui la maggior parte delle persone si preoccupa sarà affrontata insieme alle altre.
 
@@ -156,13 +172,13 @@ Per minimizzare i potenziali danni causati da software maligno, dovresti adottar
 
 I sistemi operativi mobili sono generalmente più sicuri dei desktop in termini di sandboxing delle applicazioni. Le app non possono ottenere l'accesso root e possono accedere solo alle risorse di sistema che concedi loro.
 
-I sistemi operativi desktop sono generalmente indietro nel sandboxing adeguato. **ChromeOS** offre proprietà di sandboxing simili ad Android, e **macOS** dispone di un controllo completo dei permessi di sistema e del sandboxing opt-in (per gli sviluppatori) delle applicazioni; tuttavia, questi sistemi operativi trasmettono informazioni identificative ai rispettivi produttori OEM. **Linux** tende a non inviare informazioni ai fornitori di sistema, ma offre una protezione limitata contro exploit e app dannose. Questo può essere parzialmente mitigato con distribuzioni specializzate che utilizzano ampiamente macchine virtuali o container, come **Qubes OS**.
+I sistemi operativi desktop sono generalmente indietro nel sandboxing adeguato. **ChromeOS** offre proprietà di sandboxing simili ad Android, e **macOS** dispone di un controllo completo dei permessi di sistema e del sandboxing opt-in (per gli sviluppatori) delle applicazioni; tuttavia, questi sistemi operativi trasmettono informazioni identificative ai rispettivi produttori OEM. **Linux** tende a non inviare informazioni ai fornitori di sistema, ma offre una protezione limitata contro exploit e app dannose. Questo può essere parzialmente mitigato con distribuzioni specializzate che utilizzano ampiamente macchine virtuali o container, come **Qubes OS**. Se usi un Mac o Linux, trovi come blindarli nelle guide su [sicurezza di macOS](/macos-security) e [Linux hardening](/linux-hardening).
 
-Browser web, client email e applicazioni d'ufficio eseguono spesso codice non affidabile inviato da terze parti. Eseguire più macchine virtuali per separare tali applicazioni dal sistema principale e tra loro è una tecnica utile per impedire che un exploit comprometta l'intero sistema. Tecnologie come **Qubes OS** o **GrapheneOS** forniscono metodi pratici per implementare questa separazione in modo trasparente.
+Browser web, client email e applicazioni d'ufficio eseguono spesso codice non affidabile inviato da terze parti. Eseguire più macchine virtuali per separare tali applicazioni dal sistema principale e tra loro è una tecnica utile per impedire che un exploit comprometta l'intero sistema. Tecnologie come **Qubes OS** o **[GrapheneOS](/graphene)** forniscono metodi pratici per implementare questa separazione in modo trasparente.
 
-Se sei preoccupato per attacchi fisici, dovresti utilizzare un sistema operativo con un'implementazione di **secure boot** (avvio verificato) sicura, come **Android**, **iOS**, **ChromeOS** o **macOS**. Assicurati che il tuo disco sia criptato e che il sistema operativo utilizzi un **TPM**, **Secure Enclave** o **Secure Element** per limitare i tentativi di inserimento della passphrase di crittografia. Evita di condividere il tuo computer con persone di cui non ti fidi, poiché la maggior parte dei sistemi operativi desktop non cripta i dati separatamente per utente.
+Se sei preoccupato per attacchi fisici, dovresti utilizzare un sistema operativo con un'implementazione sicura di **verified boot** (avvio verificato), come **Android**, **iOS**, **ChromeOS** o **macOS**. Assicurati che il tuo disco sia criptato e che il sistema operativo utilizzi un **TPM**, **Secure Enclave** o **Secure Element** per limitare i tentativi di inserimento della passphrase di crittografia. Evita di condividere il tuo computer con persone di cui non ti fidi, poiché la maggior parte dei sistemi operativi desktop non cripta i dati separatamente per utente.
 
-## Cattive Pratiche {#cattive-pratiche}
+## Cattive Pratiche ed Errori da Evitare {#cattive-pratiche}
 
 Come principiante, potresti incorrere in alcune cattive pratiche durante la creazione di un threat model, tra cui:
 
@@ -176,11 +192,11 @@ Come discusso, focalizzarsi solo sulle reti pubblicitarie e fare affidamento esc
 
 Ad esempio, potresti non apprezzare **Google Drive** perché dà a Google accesso a tutti i tuoi dati. Il problema qui è la **mancanza di crittografia end-to-end**, che puoi risolvere usando uno strumento di crittografia come **Cryptomator** o passando a un fornitore che la offre nativamente, come **Proton Drive**. Spostarsi ciecamente da Google Drive a un fornitore che non offre crittografia end-to-end non ha senso.
 
-Ricorda che l'enumerazione delle minacce—cioè stilare una lista di attori considerati malevoli (come Google, Amazon, Meta, ecc.) e cercare di bloccare ogni loro attività—non funziona, non può funzionare e non funzionerà mai. Questo approccio è inefficace perché le minacce evolvono costantemente, e focalizzarsi su una lista specifica non ti proteggerà da attori sconosciuti o da nuove tecniche di attacco. Concentra lo sviluppo della tua strategia di difesa non su una lista di nemici ma su un modo generico per poter fermare una serie di attachi (la soluzione non é non dare dati a google, ma non dare dati in generale!).
+Ricorda che l'enumerazione delle minacce (cioè stilare una lista di attori considerati malevoli, come Google, Amazon, Meta, ecc., e cercare di bloccare ogni loro attività) non funziona, non può funzionare e non funzionerà mai. Questo approccio è inefficace perché le minacce evolvono costantemente, e focalizzarsi su una lista specifica non ti proteggerà da attori sconosciuti o da nuove tecniche di attacco. Concentra lo sviluppo della tua strategia di difesa non su una lista di nemici ma su un modo generico per poter fermare una serie di attacchi (la soluzione non è non dare dati a google, ma non dare dati in generale!).
 
 Un'altra considerazione importante è che il **software open-source** non è automaticamente privato o sicuro. Codice maligno può essere introdotto da sviluppatori del progetto, contributori, sviluppatori di librerie o da chi compila il codice. Inoltre, a volte un software open-source può avere proprietà di sicurezza inferiori rispetto alla sua controparte proprietaria.
 
-Ad esempio, la maggior parte dei desktop Linux tradizionali mancano di default di secure boot, protezione dell'integrità del sistema o controllo completo degli accessi per le app rispetto a macOS. Quando crei un modello di minaccia, è fondamentale valutare le proprietà di privacy e sicurezza di ogni software utilizzato e creare un threat model correlato ai propri bisogni di sicurezza e privacy, invece di fidarsi ciecamente solo perché è open-source.
+Ad esempio, la maggior parte dei desktop Linux tradizionali manca di un verified boot robusto, di protezione dell'integrità del sistema e di un controllo completo degli accessi per le app rispetto a macOS. Quando crei un modello di minaccia, è fondamentale valutare le proprietà di privacy e sicurezza di ogni software utilizzato e creare un threat model correlato ai propri bisogni di sicurezza e privacy, invece di fidarsi ciecamente solo perché è open-source.
 
 ## Conclusioni {#conclusioni}
 
@@ -200,7 +216,7 @@ Se desideri supportare il mio lavoro, dai un'occhiata ai servizi nello shop qui 
 
 ## Guide Correlate
 
-- **[De-Google Android: Guida Completa alla Privacy](/android)** - Applica il tuo threat model al telefono con una configurazione de-googled
-- **[GrapheneOS: Guida Completa al Miglior OS Privacy](/graphene)** - Il sistema operativo mobile con il miglior livello di sicurezza
-- **[VPN Self-Hosted con AdBlock](/vpn)** - Proteggi il tuo traffico di rete con una VPN personale
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - Estendi il tuo modello di minaccia alla privacy finanziaria
+- **[De-Google Android: Guida Completa alla Privacy](/android)**: Applica il tuo threat model al telefono con una configurazione de-googled
+- **[GrapheneOS: Guida Completa al Miglior OS Privacy](/graphene)**: Il sistema operativo mobile con il miglior livello di sicurezza
+- **[VPN Self-Hosted con AdBlock](/vpn)**: Proteggi il tuo traffico di rete con una VPN personale
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: Estendi il tuo modello di minaccia alla privacy finanziaria

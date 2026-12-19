@@ -1,11 +1,11 @@
 ---
 title: "Hardware Wallet Bitcoin: la Guida Definitiva (2026)"
-description: "Quale hardware wallet Bitcoin scegliere nel 2026? Requisiti, dilemma del secure element e il podio: PC Linux air-gapped, BitBox02 e Coldcard, con voti onesti."
-summary: "Quale hardware wallet Bitcoin scegliere nel 2026? Requisiti, dilemma del secure element e il podio: PC Linux air-gapped, BitBox02 e Coldcard, con voti onesti."
-keywords: ["hardware wallet bitcoin", "miglior hardware wallet", "coldcard", "bitbox02", "hardware wallet ita", "cold storage bitcoin", "air gapped bitcoin"]
+description: "Quale hardware wallet Bitcoin scegliere nel 2026? Requisiti, dilemma del secure element e il mio podio: PC Linux air-gapped e BitBox02, con voti onesti."
+summary: "Quale hardware wallet Bitcoin scegliere nel 2026? Requisiti, dilemma del secure element e il mio podio: PC Linux air-gapped e BitBox02, con voti onesti."
+keywords: ["hardware wallet bitcoin", "miglior hardware wallet", "bitbox02", "hardware wallet ita", "cold storage bitcoin", "air gapped bitcoin", "bitbox02 nova"]
 author: "Turtlecute"
 date: 2026-06-16
-lastmod: 2026-06-17
+lastmod: 2026-12-19
 url: /hardware-wallet
 images: ["/hardware-wallet/cover.webp"]
 series: ["Privacy Bitcoin"]
@@ -15,13 +15,13 @@ cover:
   relative: true
 faq:
   - question: "Qual è il miglior hardware wallet Bitcoin nel 2026?"
-    answer: "Non esiste un vincitore assoluto: dipende dal tuo modello di minaccia. Per la massima sovranità un vecchio PC Linux air-gapped e cifrato con LUKS che firma con Sparrow è imbattibile. Per un'esperienza facile e completa il BitBox02 Bitcoin-only è la scelta migliore. Per chi vuole controllo e features tecniche il Coldcard è il riferimento."
+    answer: "Non esiste un vincitore assoluto: dipende dal tuo modello di minaccia. Per la massima sovranità un vecchio PC Linux air-gapped e cifrato con LUKS che firma con Sparrow è imbattibile. Per un'esperienza facile e completa il BitBox02 Bitcoin-only è la scelta migliore."
   - question: "Un hardware wallet può essere davvero open source al 100%?"
-    answer: "Il firmware sì (BitBox02 è Apache 2.0, Jade e SeedSigner sono interamente aperti). Ma il secure element, il chip che resiste all'estrazione fisica del seed, è sempre proprietario: i produttori lo vendono sotto NDA e le sue difese anti-manomissione si basano in parte sulla segretezza. Un device senza secure element è 100% auditabile ma più esposto agli attacchi fisici."
+    answer: "Il firmware sì (BitBox02 è Apache 2.0, Jade e SeedSigner sono interamente aperti). Ma il secure element, il chip che resiste all'estrazione fisica del seed, è quasi sempre proprietario: i produttori lo vendono sotto NDA e le sue difese anti-manomissione si basano in parte sulla segretezza. L'eccezione più vicina è il TROPIC01 del Trezor Safe 7, con progetto e firmware pubblici senza NDA, ma anche lì alcuni blocchi restano proprietari. Un device senza secure element è 100% auditabile ma più esposto agli attacchi fisici."
   - question: "Conviene comprare un hardware wallet o usare un vecchio PC?"
     answer: "Un PC Linux air-gapped e cifrato con LUKS elimina la fiducia in un vendor, usa hardware generico (nessun profiling), è gratis e ha tutte le features di Sparrow. In cambio è un po' più difficile da configurare. Un hardware wallet dedicato è più comodo e immediato, ma ti lega a un produttore."
   - question: "Ledger è sicuro per Bitcoin?"
-    answer: "L'hardware di Ledger è eccellente (secure element ST33, certificato EAL6+). Il problema è la privacy: la Ledger app legge l'xpub e interroga i server di Ledger di default, e dopo Ledger Recover sappiamo che il firmware chiuso può estrarre il seed. Sconsigliato per chi tiene alla privacy, a meno di usarlo solo come firmatario in Sparrow col proprio nodo."
+    answer: "L'hardware di Ledger è eccellente (secure element ST33, certificato EAL6+). Il problema è la privacy: l'app Ledger Wallet (ex Ledger Live) legge l'xpub e interroga i server di Ledger di default, e dopo Ledger Recover sappiamo che il firmware chiuso può estrarre il seed. A dicembre 2026, inoltre, un bug nel sistema operativo chiuso ha permesso di ricostruire alcune chiavi Taproot dalle firme pubbliche. Sconsigliato per chi tiene alla privacy, a meno di usarlo solo come firmatario in Sparrow col proprio nodo."
   - question: "Cosa significa air-gapped per un hardware wallet?"
     answer: "Air-gapped significa che il device non si collega mai a una rete o a un computer connesso: le transazioni viaggiano come PSBT trasferiti via QR, microSD o chiavetta USB. Così il dispositivo che custodisce le chiavi private non tocca mai Internet, eliminando un'intera classe di attacchi remoti."
   - question: "Come compro un hardware wallet senza lasciare tracce?"
@@ -58,10 +58,10 @@ howto:
       url: "/hardware-wallet#pc-linux"
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Quali sono i requisiti veri di un buon hardware wallet (open source, secure element, privacy)
 > - Perché il mio setup vincitore non è nemmeno un hardware wallet, ma un vecchio PC Linux
-> - Pro, contro e voti onesti di BitBox02, Coldcard e degli altri device sul mercato
+> - Pro, contro e voti onesti di BitBox02 e degli altri device sul mercato
 > - Come comprare e usare il device senza vanificare la privacy con tracce fisiche
 
 Le tue chiavi private sono il tuo Bitcoin. Chi le controlla controlla i sats, punto. Un hardware wallet serve a una cosa sola: tenere quelle chiavi lontane da un computer connesso a Internet, dove malware, screen logger e attacchi remoti fanno strage. Ma il mercato è pieno di device che promettono sicurezza e in cambio ti chiedono di fidarti ciecamente di un produttore, leggono i tuoi saldi sui loro server, o nascondono il codice. In questa guida vi spiego i requisiti che contano davvero e poi vi do il mio podio personale, con voti onesti e senza peli sulla lingua.
@@ -84,14 +84,16 @@ Il secure element è un chip specializzato (i nomi che girano sono ATECC608 di M
 2. Eseguono un **firmware proprietario** scritto in fabbrica, che il produttore del wallet non vede mai in chiaro.
 3. Basano le difese anti-manomissione **sulla segretezza**: griglie metalliche di protezione che si accorgono se qualcuno prova ad aprire il chip, sensori che rilevano i tentativi di glitch, protezioni contro i side-channel. Pubblicarne i dettagli significherebbe consegnare all'attaccante la mappa delle difese.
 
+L'eccezione più vicina è il TROPIC01 di Tropic Square, usato nel Trezor Safe 7: progetto del chip e firmware sono pubblici e consultabili senza NDA, ma alcuni blocchi restano proprietari, e il Safe 7 lo affianca comunque a un secondo secure element chiuso.
+
 Da qui nascono due filosofie, due modelli di minaccia diversi:
 
 - **Senza secure element** (Jade, SeedSigner, vecchi Trezor): il device è 100% aperto e auditabile, ogni riga verificabile. Ma il seed vive nella memoria flash di un microcontrollore generico, vulnerabile all'estrazione fisica da parte di chi ha accesso al device e attrezzatura da laboratorio. La difesa è solo software (PIN con limite tentativi, passphrase, wipe).
-- **Con secure element** (Coldcard, BitBox02, Ledger): forte resistenza all'attacco fisico, ma quel chip è una scatola nera di cui dovete fidarvi a livello di produzione e supply chain.
+- **Con secure element** (BitBox02, Ledger): forte resistenza all'attacco fisico, ma quel chip è una scatola nera di cui dovete fidarvi a livello di produzione e supply chain.
 
-I device fatti bene mitigano il problema in modo intelligente: **il secure element fa solo da cassaforte, non da cervello**. Tutta la logica del wallet (derivazione delle chiavi, parsing delle transazioni, firma) gira nel firmware aperto e riproducibile sul microcontrollore principale; il chip si limita a custodire il seed e a rilasciarlo solo dopo il PIN corretto. Il Coldcard usa addirittura **due secure element di produttori diversi**, così una backdoor dovrebbe esistere contemporaneamente in più chip indipendenti. Il BitBox02 ne abbina uno solo a un firmware Apache 2.0 con build riproducibili.
+I device fatti bene mitigano il problema in modo intelligente: **il secure element fa solo da cassaforte, non da cervello**. Tutta la logica del wallet (derivazione delle chiavi, parsing delle transazioni, firma) gira nel firmware aperto e riproducibile sul microcontrollore principale; il chip si limita a custodire il seed e a rilasciarlo solo dopo il PIN corretto. Il BitBox02, per esempio, abbina il secure element a un firmware Apache 2.0 con build riproducibili.
 
-> **La morale:** non esiste un vincitore assoluto tra "tutto aperto ma estraibile" e "scatola nera ma blindata". Difendono minacce diverse. Senza secure element vi fidate del codice e temete il cacciavite; con secure element vi fidate del chip e non temete nulla di fisico. Scegliete in base al vostro modello di minaccia, non agli slogan.
+> **La morale:** non esiste un vincitore assoluto tra "tutto aperto ma estraibile" e "scatola nera ma blindata". Difendono minacce diverse. Senza secure element vi fidate del codice e temete il cacciavite; con secure element vi fidate del chip e non temete nulla di fisico. Scegliete in base al vostro [modello di minaccia](/threat-model), non agli slogan.
 
 ### Qualità e features di sicurezza e privacy {#sicurezza-privacy}
 
@@ -122,16 +124,16 @@ Prima ancora di accendere il device, c'è un capitolo che quasi nessuno tratta: 
 
 Ecco i principi che seguo, in ordine di importanza:
 
-- **Hardware generico batte hardware brandizzato Bitcoin.** Questo è il motivo numero uno per cui amo il setup con il vecchio PC: un laptop usato non dice niente di voi. Un pacco con scritto "Coldcard" o "BitBox" sopra, o anche solo la traccia di un ordine, vi marchia come possessori di sats agli occhi del corriere, del rivenditore, di chi mette le mani su una fuga di dati. Quando potete scegliere componenti comuni e neutri, fatelo.
-- **Pagate in Bitcoin o in contanti.** Quasi tutti i produttori seri (Coldcard, BitBox) accettano pagamento in BTC, spesso con uno sconto. Ai meetup e alle conferenze Bitcoin trovate spesso banchetti dove comprare il device in contanti, di persona, senza nessuna traccia digitale. È il metodo migliore.
+- **Hardware generico batte hardware brandizzato Bitcoin.** Questo è il motivo numero uno per cui amo il setup con il vecchio PC: un laptop usato non dice niente di voi. Un pacco con il marchio di un hardware wallet sopra, o anche solo la traccia di un ordine, vi marchia come possessori di sats agli occhi del corriere, del rivenditore, di chi mette le mani su una fuga di dati. Quando potete scegliere componenti comuni e neutri, fatelo.
+- **Pagate in Bitcoin o in contanti.** Quasi tutti i produttori seri, come BitBox, accettano pagamento in BTC. Ai meetup e alle conferenze Bitcoin trovate spesso banchetti dove comprare il device in contanti, di persona, senza nessuna traccia digitale. È il metodo migliore.
 - **Niente tracce fisiche.** Evitate la spedizione all'indirizzo di casa intestato a voi. Un punto di ritiro, un indirizzo alternativo, l'acquisto di persona: qualsiasi cosa spezzi il legame "questo Bitcoiner abita qui" è oro.
-- **Diffidate dei rivenditori dubbi.** Comprate dal sito ufficiale del produttore o da rivenditori fidati. I device manomessi durante la spedizione (supply chain attack) sono rari ma reali: i sigilli anti-manomissione esistono per questo, controllateli sempre.
+- **Diffidate dei rivenditori dubbi.** Comprate dal sito ufficiale del produttore o da rivenditori fidati. I device manomessi durante la spedizione (supply chain attack) sono rari ma reali: i sigilli anti-manomissione esistono per questo, controllateli sempre. Nell'autunno 2026 Trezor ha trovato in alcuni Safe 5, comprati da un suo ex rivenditore ufficiale nel Sud-est asiatico, un circuito nascosto con modulo cellulare che copiava tutto ciò che appariva sullo schermo, seed compreso, e lo inviava agli attaccanti.
 
 Ricordate che la privacy è una catena: non ha senso blindare le chiavi e poi farsi schedare alla cassa. Occhi aperti fin dal primo passo.
 
 ## Il Mio Podio {#podio style="color: white;"}
 
-Bene, basta teoria. Ecco i tre setup che consiglio davvero, in ordine. Vi anticipo subito la sorpresa: il mio numero uno non è nemmeno un hardware wallet.
+Bene, basta teoria. Ecco i due setup che consiglio davvero, in ordine. Vi anticipo subito la sorpresa: il mio numero uno non è nemmeno un hardware wallet.
 
 ### 🥇 Vincitore: un Vecchio PC Linux Air-Gapped {#pc-linux}
 
@@ -162,33 +164,16 @@ Se non volete smanettare con Linux e cercate un hardware wallet vero, comprato e
 
 Perché lo amo:
 
-- **Firmware pienamente open source** (licenza Apache 2.0) con **build riproducibili**: è l'unica del podio commerciale con una licenza open senza asterischi.
+- **Firmware pienamente open source** (licenza Apache 2.0) con **build riproducibili**: una licenza open senza asterischi.
 - **Edizione Bitcoin-only**: niente codice per altre cripto, superficie d'attacco ridotta. Bloccata in fabbrica, non si può convertire.
 - **UX pulita e davvero facile**, sia con l'app BitBoxApp sia con Sparrow. È il device più adatto a chi non è tecnico.
 - **Privacy curata**: Tor integrato nell'app, supporto al vostro nodo, nessuna telemetria. Architettura a doppio chip (secure element ATECC608B più microcontrollore col firmware aperto).
 
-Il limite, perché ce n'è uno e ve lo dico chiaro: il BitBox02 è **solo USB-C**, niente air-gap, niente QR, niente microSD. Per chi vuole il massimo isolamento (il device che non tocca mai un computer) questo è un compromesso. Per la stragrande maggioranza degli utenti, in cambio di un'esperienza eccellente e di un firmware totalmente aperto, è un compromesso che vale la pena. Resta saldamente il mio numero due. Prezzo: circa 149 euro. Sito ufficiale: [bitbox.swiss](https://bitbox.swiss).
+Il limite, perché ce n'è uno e ve lo dico chiaro: il BitBox02 si collega **solo via USB-C**, niente air-gap, niente QR, e la microSD serve solo per il backup, non per firmare. Per chi vuole il massimo isolamento (il device che non tocca mai un computer) questo è un compromesso. Per la stragrande maggioranza degli utenti, in cambio di un'esperienza eccellente e di un firmware totalmente aperto, è un compromesso che vale la pena. Resta saldamente il mio numero due. Prezzo: circa 149 euro. Sito ufficiale: [bitbox.swiss](https://bitbox.swiss).
 
-### 🥉 Coldcard: per Smanettoni e Massimo Controllo {#coldcard}
+Oggi esiste anche il **BitBox02 Nova** (circa 175 euro), sempre in edizione Bitcoin-only o Multi: stesso firmware aperto, schermo in vetro più resistente, un secure element certificato EAL6+ (Infineon OPTIGA Trust M V3) e il Bluetooth, che serve per usarlo con iPhone e iPad. Il BitBox02 classico, invece, non ha nessuna radio a bordo.
 
-![Coldcard Q, l'ammiraglia di Coinkite](coldcard.webp)
-*Il Coldcard Q, con tastiera QWERTY e scanner QR. Accanto, la più essenziale Mk5: features senza compromessi per i tecnici.*
-
-Il **Coldcard** (della canadese Coinkite) è il device dei tecnici, di chi vuole controllo totale e la lista di features più lunga del mercato. Esiste in due varianti che vale la pena distinguere:
-
-- **Coldcard Mk5** (circa 190 euro): l'essenziale. Erede della storica Mk4 da marzo 2026, mantiene lo stesso cuore di sicurezza ma con schermo Gorilla Glass, tastiera e case migliorati (e trasparente, così potete ispezionare l'interno a caccia di impianti). USB-C, microSD, NFC (disattivabile), air-gap completo via PSBT su microSD. Niente fotocamera/QR, e il tastierino resta in stile calcolatrice.
-- **Coldcard Q** (circa 250 euro): l'ammiraglia. **Tastiera QWERTY completa**, **scanner QR integrato**, doppio slot microSD, NFC, e **batterie AAA per operare totalmente wireless e air-gapped**. È il Coldcard che non tocca mai un computer.
-
-Cosa lo rende speciale:
-
-- **Bitcoin-only per natura**: Coinkite non fa firmware per altre cripto.
-- **Doppio secure element di produttori diversi** (Microchip + Maxim): per compromettere il device servirebbe una backdoor in più chip indipendenti insieme.
-- **Features di sicurezza estreme**: PIN trappola e wallet civetta (decoy), con l'opzione di azzerare il device a un PIN sbagliato, Seed XOR (dividere il seed in più parti), passphrase BIP39, multisig robusto, resina epossidica anti-manomissione e un LED di allarme cablato al secure element.
-- **Air-gap nativo** e compatibilità totale con Sparrow, Electrum, Specter, Nunchuk.
-
-Una nota tecnica a margine sull'open source: il firmware Coldcard è **verificabile e con build riproducibili**, ma la licenza è Creative Commons NonCommercial, quindi tecnicamente non è "open source" nel senso stretto OSI (a differenza dell'Apache 2.0 del BitBox). In pratica potete comunque leggere e verificare ogni riga di codice, che è ciò che conta per la sicurezza, ma è giusto saperlo.
-
-Il vero contro è la **curva di apprendimento**: il Coldcard è potente ma ostico, pensato per chi sa cosa sta facendo. Non è il primo device che metterei in mano a un principiante. Sito ufficiale: [coldcard.com](https://coldcard.com).
+Una nota sugli aggiornamenti: ad agosto 2026 BitBox ha corretto con il firmware 9.26.5 due vulnerabilità gravi trovate dai propri audit interni, senza furti segnalati. La più grave non toccava l'edizione Bitcoin-only, perché il suo firmware non contiene quel codice. Tenete sempre il firmware aggiornato.
 
 ## I Voti del Podio {#voti style="color: white;"}
 
@@ -209,12 +194,10 @@ Ecco la mia pagella, da 1 a 5 pallini. Legenda: **Facilità** (più pallini = pi
 <tbody>
 <tr><td style="text-align:left">🥇 PC Linux air-gapped</td><td style="text-align:center">●●○○○</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●●</td></tr>
 <tr><td style="text-align:left">🥈 BitBox02 BTC-only</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●○○</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●○</td><td style="text-align:center">●●●●○</td></tr>
-<tr><td style="text-align:left">🥉 Coldcard Mk5</td><td style="text-align:center">●●○○○</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●○</td><td style="text-align:center">●●●○○</td></tr>
-<tr><td style="text-align:left">🥉 Coldcard Q</td><td style="text-align:center">●●●○○</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●●</td><td style="text-align:center">●●●●○</td><td style="text-align:center">●●○○○</td></tr>
 </tbody>
 </table>
 
-In sintesi: il PC Linux vince su tutto tranne la facilità (il prezzo della massima sovranità). Il BitBox02 è il più facile e ben bilanciato. I Coldcard sono i più ricchi di features ma chiedono impegno e, nel caso della Q, anche un buon budget.
+In sintesi: il PC Linux vince su tutto tranne la facilità (il prezzo della massima sovranità). Il BitBox02 è il più facile e ben bilanciato.
 
 ## Gli Altri Device: Menzioni e Bocciature {#altri style="color: white;"}
 
@@ -228,17 +211,17 @@ L'idea è geniale: hardware generico (massima privacy all'acquisto, esattamente 
 
 ### Jade: Bella Idea, Software Pessimo {#jade}
 
-Il **Blockstream Jade** ha l'hardware economico (ESP32, circa 79 euro) e un'architettura open source interessante, con un "secure element virtuale" basato su un blind oracle (che potete anche auto-ospitare) al posto di un chip fisico. Sulla carta non male.
+Il **Blockstream Jade** ha l'hardware economico (ESP32, da 79 dollari per il Jade Classic a 149 per il Jade Plus) e un'architettura open source interessante, con un "secure element virtuale" basato su un blind oracle (che potete anche auto-ospitare) al posto di un chip fisico. Sulla carta non male.
 
-Nella pratica, però, la mia esperienza è negativa. Il problema è l'usabilità, a tutti i livelli: sia il **wallet companion Blockstream Green** sia **l'hardware stesso** sono, a mio parere, davvero poco intuitivi, con una **pessima UI/UX**. Macchinoso, poco curato, con un'esperienza d'uso che frustra invece di accompagnare. Sì, potete usare il Jade con Sparrow via QR e migliorare le cose, ma un device si giudica anche dall'ecosistema con cui te lo vendono. Non lo consiglio.
+Nella pratica, però, la mia esperienza è negativa. Il problema è l'usabilità, a tutti i livelli: sia il **wallet companion** (Blockstream Green, che dal 2025 si chiama Blockstream app) sia **l'hardware stesso** sono, a mio parere, davvero poco intuitivi, con una **pessima UI/UX**. Macchinoso, poco curato, con un'esperienza d'uso che frustra invece di accompagnare. Sì, potete usare il Jade con Sparrow via QR e migliorare le cose, ma un device si giudica anche dall'ecosistema con cui te lo vendono. Non lo consiglio.
 
 ### Ledger: Hardware Ottimo, Privacy Pessima {#ledger}
 
 Sul **Ledger** sono netto: l'**hardware è ottimo**. Il secure element ST33 è di livello bancario, certificato EAL6+, tra i migliori in circolazione per resistenza fisica. Se il criterio fosse solo "quanto è robusto il chip", Ledger sarebbe in alto.
 
-Ma il punto, per me, è la **privacy, ed è qui che Ledger crolla**. La Ledger app (Ledger Live) **legge l'xpub e interroga i server di Ledger di default**, collegando i vostri indirizzi alla loro infrastruttura. Aggiungeteci il disastro di **Ledger Recover**, il servizio che ha dimostrato che il firmware chiuso *può* estrarre il seed dal secure element (cosa che per anni avevano lasciato credere impossibile), e le ripetute fughe di dati dei clienti (l'ultima confermata a gennaio 2026 tramite un fornitore terzo). È inoltre **multi-coin**, non Bitcoin-only, e il firmware critico è chiuso.
+Ma il punto, per me, è la **privacy, ed è qui che Ledger crolla**. La sua app (Ledger Wallet, che fino al 2025 si chiamava Ledger Live) **legge l'xpub e interroga i server di Ledger di default**, collegando i vostri indirizzi alla loro infrastruttura. Aggiungeteci il disastro di **Ledger Recover**, il servizio che ha dimostrato che il firmware chiuso *può* estrarre il seed dal secure element (cosa che per anni avevano lasciato credere impossibile), e le ripetute fughe di dati dei clienti (nel 2026 due volte, sempre tramite fornitori terzi: Global-e a gennaio e Yotpo a dicembre). È inoltre **multi-coin**, non Bitcoin-only, e il firmware critico è chiuso. A dicembre 2026, poi, è saltato fuori un bug di casualità proprio nel codice chiuso. Con l'app Bitcoin precedente alla versione 2.6.0, chi aveva firmato molte volte dallo stesso indirizzo Taproot rischiava che qualcuno ricostruisse la chiave privata partendo dalle firme pubbliche sulla blockchain. Se usate un Ledger, aggiornate l'app e seguite le istruzioni ufficiali per spostare i fondi Taproot.
 
-Tradotto: hardware eccellente, ma per la privacy va usato in un modo solo. **Mai con la Ledger app, sempre con Sparrow (o un altro wallet di terze parti) puntato al vostro nodo.** È l'app ufficiale a leggere l'xpub e a fare da tramite verso i loro server; spostando la gestione su Sparrow quel problema di privacy sparisce. L'unica vera scocciatura è che per aggiornare le app interne del device siete comunque costretti a tirare fuori Ledger Live ogni tanto, ma per l'uso quotidiano (ricevere, firmare, controllare i saldi) restate su Sparrow. Resta il fatto che vi fidate comunque di un firmware chiuso.
+Tradotto: hardware eccellente, ma per la privacy va usato in un modo solo. **Mai con l'app di Ledger, sempre con Sparrow (o un altro wallet di terze parti) puntato al vostro nodo.** È l'app ufficiale a leggere l'xpub e a fare da tramite verso i loro server; spostando la gestione su Sparrow quel problema di privacy sparisce. L'unica vera scocciatura è che per aggiornare le app interne del device siete comunque costretti a tirare fuori Ledger Wallet ogni tanto, ma per l'uso quotidiano (ricevere, firmare, controllare i saldi) restate su Sparrow. Resta il fatto che vi fidate comunque di un firmware chiuso.
 
 ### Trezor: con Riserve Forti {#trezor}
 
@@ -248,7 +231,7 @@ Ma ho due riserve che me lo tengono lontano dal podio. Primo, un **passato di pr
 
 ### Passport e gli Altri {#passport}
 
-La **Foundation Passport** (Batch 2, Bitcoin-only, circa 199 dollari, ora affiancata dal nuovo Passport Prime più orientato a una "piattaforma di sicurezza" generale) è una soluzione meno comune ma curata: air-gapped via QR e microSD, firmware GPLv3, secure element Microchip, app companion Envoy ma anche compatibilità con Sparrow e Specter. Un device elegante e valido, se vi piace l'estetica e non vi spaventa il prezzo.
+La **Foundation Passport** (Batch 2, oggi chiamata Passport Core, Bitcoin-only) è una soluzione meno comune ma curata: air-gapped via QR e microSD, firmware GPLv3, secure element Microchip, app companion Envoy ma anche compatibilità con Sparrow e Specter. Un device elegante e valido, se vi piace l'estetica e non vi spaventa il prezzo. Occhio però: sul sito di Foundation oggi trovate in vendita solo il nuovo **Passport Prime** (circa 400 euro), che non è Bitcoin-only e punta a fare da "piattaforma di sicurezza" generale, con 2FA, chiavi di sicurezza, file cifrati e anche Bluetooth e NFC.
 
 Esistono poi parecchie altre soluzioni di nicchia. Sappiate che ci sono, ma a mio parere il vero gioco si fa tra le opzioni di cui sopra: per la maggior parte di voi, il podio basta e avanza.
 
@@ -260,7 +243,6 @@ Ricapitolando, perché un consiglio è utile solo se calza addosso:
 
 - **Vuoi la massima sovranità e non ti spaventa la riga di comando?** Il vecchio PC Linux air-gapped con LUKS e Sparrow. Costo zero, privacy massima, nessun vendor.
 - **Vuoi un device serio, facile e pronto all'uso?** BitBox02 Bitcoin-only. La scelta giusta per la maggioranza delle tartarughe.
-- **Sei tecnico e vuoi controllo e features senza compromessi?** Coldcard (Mk5 per risparmiare, Q per il top dell'usabilità tecnica).
 - **Vuoi spendere il minimo e divertirti col fai-da-te?** SeedSigner.
 
 E qualunque cosa scegliate: comprate in Bitcoin o in contanti, preferite hardware generico quando potete, usate Sparrow col vostro nodo, e generate il seed con cura.
@@ -269,7 +251,7 @@ E qualunque cosa scegliate: comprate in Bitcoin o in contanti, preferite hardwar
 
 Facciamo il punto del viaggio: ora sapete cosa rende davvero buono un hardware wallet (apertura del codice, il giusto compromesso sul secure element, privacy e compatibilità), conoscete il mio podio con voti onesti, sapete perché il setup vincitore non si compra ma si costruisce, e avete capito che la privacy inizia dal momento dell'acquisto, non dopo.
 
-La mia ricetta personale, se vi serve da bussola: **PC Linux air-gapped** se volete la sovranità totale, **BitBox02** se volete la via facile e ben fatta, **Coldcard** se siete tecnici e volete tutto. Il resto del mercato esiste, ma sapere cosa evitare (Ledger sulla privacy, Green su Jade) vale quanto sapere cosa scegliere.
+La mia ricetta personale, se vi serve da bussola: **PC Linux air-gapped** se volete la sovranità totale, **BitBox02** se volete la via facile e ben fatta. Il resto del mercato esiste, ma sapere cosa evitare (Ledger sulla privacy, l'app Blockstream su Jade) vale quanto sapere cosa scegliere.
 
 Bravissimo eroe, sei arrivato fino in fondo: ora fai parte di quella minoranza di tartarughe che custodisce i propri sats come si deve, senza delegare la fiducia a nessuno. Grazie mille per la lettura! Se questa guida ti è stata utile, condividila con chi tiene ancora i Bitcoin su un exchange.
 
@@ -285,7 +267,7 @@ Bravissimo eroe, sei arrivato fino in fondo: ora fai parte di quella minoranza d
 
 ## Guide Correlate
 
-- **[Generare un Seed Bitcoin con i Dadi](/seed)** - Crea le tue chiavi private con entropia reale, prima ancora di metterle sul device
-- **[Usare Bitcoin in Modo Privato](/bitcoin)** - Nodo, wallet, UTXO e transazioni: la privacy dopo aver messo al sicuro le chiavi
-- **[Comprare Bitcoin Senza KYC](/no-kyc)** - Riempi il tuo nuovo hardware wallet con sats che nessuno ha collegato alla tua identità
-- **[Hardening di Linux](/linux-hardening)** - Blinda il sistema che userai come firmatario air-gapped
+- **[Generare un Seed Bitcoin con i Dadi](/seed)**: Crea le tue chiavi private con entropia reale, prima ancora di metterle sul device
+- **[Usare Bitcoin in Modo Privato](/bitcoin)**: Nodo, wallet, UTXO e transazioni: la privacy dopo aver messo al sicuro le chiavi
+- **[Comprare Bitcoin Senza KYC](/no-kyc)**: Riempi il tuo nuovo hardware wallet con sats che nessuno ha collegato alla tua identità
+- **[Hardening di Linux](/linux-hardening)**: Blinda il sistema che userai come firmatario air-gapped

@@ -5,7 +5,7 @@ summary: "Guida completa al Linux hardening in italiano: scelta della distro sic
 keywords: ["linux hardening", "linux sicurezza", "hardening linux italiano", "linux security", "sicurezza linux guida", "linux distro privacy", "fedora hardening", "secureblue", "debian sicurezza", "qubes os", "qubes os sicurezza", "linux firewall", "cifratura disco linux", "LUKS cifratura", "flatpak sicurezza", "kernel hardening", "secure boot linux", "linux desktop sicuro", "hardening kernel linux", "wayland sicurezza"]
 author: "Turtlecute"
 date: 2026-03-10
-lastmod: 2026-06-28
+lastmod: 2026-12-19
 url: /linux-hardening
 images: ["/linux-hardening/cover.webp"]
 series: ["Privacy Digitale", "Sicurezza"]
@@ -15,7 +15,7 @@ cover:
   relative: true
 faq:
   - question: "Qual è la distribuzione Linux più sicura?"
-    answer: "Non esiste una risposta universale. Fedora Workstation e le sue varianti Atomic offrono un ottimo equilibrio tra sicurezza, aggiornamenti e usabilità. SecureBlue è un'opzione ancora più hardened basata su Fedora Atomic. Debian è la base più solida e a bassa manutenzione se preferite la stabilità. Per l'isolamento estremo tramite compartimentazione c'è Qubes OS, mentre per l'anonimato Whonix resta il riferimento."
+    answer: "Non esiste una risposta universale. Fedora Workstation e le sue varianti Atomic offrono un ottimo equilibrio tra sicurezza, aggiornamenti e usabilità. secureblue è un'opzione ancora più hardened basata su Fedora Atomic. Debian è la base più solida e a bassa manutenzione se preferite la stabilità. Per l'isolamento estremo tramite compartimentazione c'è Qubes OS, mentre per l'anonimato Whonix resta il riferimento."
   - question: "Linux è più sicuro di Windows o macOS?"
     answer: "Linux offre più controllo e trasparenza, ma non è automaticamente più sicuro. Senza hardening, un sistema Linux desktop può essere meno protetto di un Windows 11 o macOS aggiornato. La sicurezza dipende dalla configurazione e dalle abitudini dell'utente."
   - question: "Devo usare una rolling release per sicurezza?"
@@ -60,7 +60,7 @@ howto:
       url: "/linux-hardening#verifica"
 ---
 
-> **TL;DR** - In questa guida imparerai:
+> **TL;DR**: In questa guida imparerai:
 > - Come scegliere la distribuzione Linux giusta per le tue esigenze di sicurezza e privacy
 > - Come configurare cifratura disco, firewall e hardening del kernel fin dall'installazione
 > - Come isolare le applicazioni con Flatpak, Firejail e sandboxing avanzato
@@ -74,7 +74,7 @@ Il mondo Linux è spesso dipinto come un paradiso di sicurezza: basta installare
 
 Questa guida vi accompagnerà passo dopo passo: dalla scelta della distribuzione giusta fino alla configurazione di ogni aspetto di sicurezza. Non sarà una passeggiata, ma alla fine avrete un sistema di cui potrete fidarvi davvero.
 
-Ricordate che la sicurezza è un processo, non un prodotto. Non esiste il setup perfetto, ma esiste il setup *giusto per voi*. Ogni sezione di questa guida presenta pro e contro, così potete decidere cosa ha senso nel vostro caso specifico.
+Ricordate che la sicurezza è un processo, non un prodotto. Non esiste il setup perfetto, ma esiste il setup *giusto per voi*, e per trovarlo il punto di partenza è il vostro [threat model](/threat-model). Ogni sezione di questa guida presenta pro e contro, così potete decidere cosa ha senso nel vostro caso specifico.
 
 La guida è aperta a miglioramenti e consigli. Se volete contribuire, segnalare errori o proporre aggiunte, fate una pull request su [GitHub](https://github.com/Turtlecute33/Turtlecute-papermod).
 
@@ -109,7 +109,7 @@ La scelta della distribuzione è il fondamento di tutto. Una scelta sbagliata qu
 
 Questo è un punto su cui c'è molta confusione. Molti pensano che le distribuzioni "stabili" (come Debian stable) siano più sicure perché cambiano meno. In realtà è spesso il contrario.
 
-Le distribuzioni fixed release (come Debian) congelano le versioni dei pacchetti e applicano solo patch di sicurezza tramite backport. Il problema? Non tutte le fix di sicurezza ricevono un CVE (un identificativo ufficiale), e quindi non vengono mai portate nella distribuzione. Inoltre, il processo di backporting può esso stesso introdurre bug. Debian stessa ha avuto casi in cui una patch backportata ha creato vulnerabilità (il famoso caso DSA-1571 con OpenSSL).
+Le distribuzioni fixed release (come Debian) congelano le versioni dei pacchetti e applicano solo patch di sicurezza tramite backport. Il problema? Non tutte le fix di sicurezza ricevono un CVE (un identificativo ufficiale), e quindi non vengono mai portate nella distribuzione. Inoltre, il processo di backporting può esso stesso introdurre bug, e in generale ogni modifica che la distro fa al codice originale è un rischio in più. Debian stessa ne ha avuto la prova con il famoso caso DSA-1571: una modifica fatta solo da Debian al pacchetto OpenSSL rese prevedibili le chiavi crittografiche generate dal sistema.
 
 Le distribuzioni rolling o semi-rolling (come Fedora, openSUSE Tumbleweed, Arch) aggiornano i pacchetti alla versione upstream. Questo significa che ricevete le fix di sicurezza come le ha scritte lo sviluppatore originale, senza modifiche intermedie.
 
@@ -127,7 +127,7 @@ Con Wayland le applicazioni sono isolate tra loro a livello grafico. Sia GNOME c
 
 **GNOME** è la scelta più minimale e opinionata: meno opzioni di configurazione ma un'esperienza coerente e ben integrata con le tecnologie di sicurezza. È il default su Fedora Workstation e Ubuntu.
 
-**KDE Plasma** è l'alternativa per chi preferisce un desktop più personalizzabile e ricco di funzionalità. Il supporto Wayland in KDE Plasma è ormai maturo e stabile, ed è il default su Fedora KDE Spin e openSUSE. Se vi piace avere il controllo totale sull'aspetto e il comportamento del vostro desktop, KDE è un'ottima scelta senza compromessi di sicurezza.
+**KDE Plasma** è l'alternativa per chi preferisce un desktop più personalizzabile e ricco di funzionalità. Il supporto Wayland in KDE Plasma è ormai maturo e stabile, ed è il default su Fedora KDE Plasma Desktop (diventata un'edizione ufficiale di Fedora) e openSUSE. Se vi piace avere il controllo totale sull'aspetto e il comportamento del vostro desktop, KDE è un'ottima scelta senza compromessi di sicurezza.
 
 **!ATTENZIONE!** Se per qualche motivo state ancora usando un desktop environment con X11 (alcune distro meno aggiornate o configurazioni custom), molte delle protezioni descritte in questa guida (specialmente il sandboxing) saranno significativamente meno efficaci. Verificate di star usando Wayland con il comando `echo $XDG_SESSION_TYPE` (deve restituire `wayland`).
 
@@ -178,11 +178,11 @@ Questo significa che un aggiornamento non può fallire a metà lasciandovi con u
 - Alcuni software non disponibili come Flatpak richiedono workaround
 - La dipendenza da GRUB impedisce l'uso di Unified Kernel Images (limitando il Secure Boot avanzato)
 
-#### SecureBlue: hardening automatico
+#### secureblue: hardening automatico
 
-SecureBlue è basato su Fedora Atomic e aggiunge un layer di hardening significativo:
+secureblue è basato su Fedora Atomic e aggiunge un layer di hardening significativo:
 
-- **Trivalent**: un browser Chromium hardened con le patch di GrapheneOS Vanadium
+- **Trivalent**: un browser basato su Chromium, ispirato a Vanadium di [GrapheneOS](/graphene) e con le sue patch utili su desktop
 - **Hardened Malloc**: l'allocatore di memoria di GrapheneOS applicato a tutto il sistema
 - Configurazioni di sicurezza del kernel pre-applicate
 - Blacklist di moduli kernel non necessari
@@ -208,15 +208,15 @@ Se un qube viene compromesso, il danno resta confinato lì dentro: il malware no
 - È il sistema raccomandato a chi ha le esigenze di sicurezza più estreme
 
 **Contro:**
-- Requisiti hardware importanti: servono molta RAM (16 GB il minimo ragionevole) e una CPU con virtualizzazione
+- Requisiti hardware importanti: servono molta RAM (il minimo ufficiale è 6 GB, ma 16 GB, quelli consigliati, sono a mio parere il minimo ragionevole) e una CPU con virtualizzazione
 - Curva di apprendimento ripida: il modello a qube richiede un cambio di mentalità
 - Il supporto hardware (specialmente GPU e periferiche particolari) può dare problemi
 
 #### Whonix: per l'anonimato
 
-Se il vostro obiettivo è l'anonimato (non solo la privacy), Whonix è il riferimento. Funziona come due macchine virtuali: una Workstation dove lavorate e un Gateway che instrada tutto il traffico attraverso Tor.
+Se il vostro obiettivo è l'anonimato (non solo la privacy), Whonix è il riferimento. Funziona come due macchine virtuali: una Workstation dove lavorate e un Gateway che instrada tutto il traffico attraverso [Tor](/tor).
 
-Anche se un malware compromette la Workstation, non può scoprire il vostro vero indirizzo IP perché tutto il networking passa dal Gateway. Include anche keystroke anonymization, boot clock randomization, swap cifrato e parametri kernel hardened.
+Anche se un malware compromette la Workstation, non può scoprire il vostro vero indirizzo IP perché tutto il networking passa dal Gateway. Include anche keystroke anonymization, boot clock randomization e parametri kernel hardened.
 
 ![Schema dell'architettura Whonix: la VM Workstation comunica solo con la VM Gateway, che instrada tutto il traffico attraverso la rete Tor](whonix-architecture.svg)
 
@@ -231,7 +231,7 @@ Anche se un malware compromette la Workstation, non può scoprire il vostro vero
 
 Alcune distribuzioni sono spesso consigliate per motivi sbagliati:
 
-- **Kali Linux, BlackArch, Parrot OS**: sono strumenti per penetration testing, *non* sistemi sicuri per uso quotidiano. Hanno tool offensivi preinstallati e spesso girano come root. Usarli come desktop quotidiano è come guidare un'ambulanza per andare a fare la spesa
+- **Kali Linux, BlackArch, Parrot OS**: sono strumenti per penetration testing, *non* sistemi sicuri per uso quotidiano. Hanno tool offensivi preinstallati e una configurazione pensata per chi fa test di sicurezza. Usarli come desktop quotidiano è come guidare un'ambulanza per andare a fare la spesa
 - **Distribuzioni con kernel Linux-libre**: rimuovono le mitigazioni di sicurezza per il microcode proprietario e sopprimono gli avvisi di vulnerabilità CPU. Per motivi ideologici sacrificano la vostra sicurezza concreta
 - **Manjaro**: tiene indietro i pacchetti rispetto ad Arch senza un vero vantaggio di stabilità, creando una finestra di vulnerabilità inutile
 
@@ -243,15 +243,15 @@ Ok, avete scelto la vostra distribuzione. Ora vediamo come installarla nel modo 
 
 È fondamentale abilitare la cifratura completa del disco durante l'installazione. Con LUKS (Linux Unified Key Setup) tutti i dati sul vostro disco vengono cifrati: se qualcuno ruba il vostro laptop, senza la password non potrà leggere nulla.
 
-**!ATTENZIONE!** Se non abilitate la cifratura durante l'installazione, dovrete fare il backup di tutti i dati e reinstallare da zero. Non è possibile cifrare un disco già in uso senza perdere i dati.
+**!ATTENZIONE!** Se non abilitate la cifratura durante l'installazione, la strada più sicura sarà fare il backup di tutti i dati e reinstallare da zero. Esiste anche una procedura per cifrare un disco già in uso (`cryptsetup reencrypt --encrypt`), ma è delicata e la documentazione stessa impone un backup affidabile prima di lanciarla.
 
 Durante l'installazione, quando arrivate al partizionamento:
 
 1. Scegliete l'opzione di cifratura del disco (su Fedora si chiama "Encrypt my data")
 2. Impostate una passphrase lunga e complessa (questa è la chiave del vostro regno)
-3. Se il vostro installer lo supporta, usate l'opzione `--integrity` con cryptsetup per avere cifratura autenticata
+3. Se configurate LUKS a mano, potete valutare l'opzione `--integrity` di cryptsetup per avere cifratura autenticata (gli installer grafici di solito non la offrono)
 
-Per chi vuole il massimo: la cifratura autenticata verifica che i dati non siano stati manomessi, non solo che siano illeggibili. È un layer di protezione aggiuntivo contro attacchi fisici sofisticati.
+Per chi vuole il massimo: la cifratura autenticata verifica che i dati non siano stati manomessi, non solo che siano illeggibili. È un layer di protezione aggiuntivo contro attacchi fisici sofisticati, ma sappiate che la documentazione di cryptsetup la definisce ancora sperimentale.
 
 ![Schema del funzionamento di LUKS: il disco fisico contiene dati cifrati, il LUKS header gestisce le chiavi, e solo con la passphrase corretta si sblocca il volume](luks-layers.svg)
 
@@ -313,7 +313,7 @@ Poi assicuratevi di avere il microcode della CPU installato. Il microcode è fir
 ```bash
 # Fedora (incluso di default)
 # Verificate con:
-dnf list installed | grep microcode
+rpm -qa | grep -iE 'microcode|ucode'
 
 # Debian
 sudo apt install intel-microcode   # per CPU Intel
@@ -333,15 +333,22 @@ sudo fwupdmgr refresh
 sudo fwupdmgr update
 ```
 
+Da `fwupd` passano anche gli aggiornamenti dei certificati del Secure Boot. Nel 2026 sono scaduti i certificati Microsoft del 2011 con cui è firmato il bootloader (shim) di quasi tutte le distro: il PC continua ad avviarsi, ma le versioni future di shim firmate solo con i certificati nuovi del 2023 non partiranno con il Secure Boot attivo se il firmware non li ha ricevuti.
+
 ### Disabilitare la telemetria
 
 Alcune distribuzioni raccolgono dati anonimi sull'uso. Anche se le intenzioni sono buone, meno dati condividete e meglio è:
 
 ```bash
-# Fedora — disabilita il conteggio installazioni
-echo "countme=false" | sudo tee -a /etc/dnf/dnf.conf
+# Fedora: disabilita il conteggio installazioni
+# (scrive un override in /etc/dnf/repos.override.d/, i file dei repository restano intatti;
+# se dnf risponde "Unknown argument", prima installate dnf5-plugins)
+sudo dnf config-manager setopt '*.countme=0'
 
-# openSUSE — svuota l'identificativo anonimo
+# Fedora Atomic (Silverblue, Kinoite, secureblue): il conteggio è un timer a parte
+sudo systemctl mask --now rpm-ostree-countme.timer
+
+# openSUSE: svuota l'identificativo anonimo
 sudo truncate -s 0 /var/lib/zypp/AnonymousUniqueId
 ```
 
@@ -401,9 +408,6 @@ sudo firewall-cmd --add-service=dhcpv6-client --permanent
 
 # Applica le regole
 sudo firewall-cmd --reload
-
-# Abilita il lockdown (impedisce bypass via polkit)
-sudo firewall-cmd --lockdown-on
 ```
 
 #### Debian/Ubuntu (ufw)
@@ -415,7 +419,7 @@ sudo ufw default allow outgoing
 sudo ufw enable
 ```
 
-`ufw` è più semplice di firewalld ma meno flessibile. Non supporta le zone e non ha il lockdown mode. Per un desktop è comunque più che sufficiente.
+`ufw` è più semplice di firewalld ma meno flessibile, perché non supporta le zone. Per un desktop è comunque più che sufficiente.
 
 ![Schema del funzionamento del firewall in zona drop: tutto il traffico in ingresso viene bloccato, solo le connessioni in uscita sono permesse](firewall-zones.svg)
 
@@ -431,14 +435,16 @@ Come attivarlo dipende da chi gestisce il DNS sulla vostra distro. La maggior pa
 
 ```bash
 # Editate /etc/systemd/resolved.conf
-# Impostate:
+# Sotto la sezione [Resolve] impostate:
 DNSSEC=yes
 
 # Riavviate il servizio
 sudo systemctl restart systemd-resolved
 ```
 
-**Senza systemd-resolved** (capita su Debian e su alcune installazioni KDE, dove a gestire la rete è il solo NetworkManager): la strada più pulita è affidare la validazione DNSSEC a un resolver locale come `unbound`, che controlla le firme al posto vostro. È un filo di lavoro in più, ma il risultato di sicurezza è lo stesso.
+> **Attenzione!** Con `DNSSEC=yes`, se il server DNS che state usando non supporta DNSSEC tutte le risoluzioni falliscono e i siti smettono di aprirsi (può capitare con il DNS di qualche Wi-Fi pubblico). In quel caso usate `DNSSEC=allow-downgrade`, che funziona ovunque ma permette a un attaccante di forzare la disattivazione della verifica.
+
+**Senza systemd-resolved** (capita su Debian e su alcune installazioni KDE, dove a gestire la rete è il solo NetworkManager): la strada più pulita è affidare la validazione DNSSEC a un resolver locale come `unbound` (lo usiamo anche nella [guida alla VPN self-hosted](/vpn)), che controlla le firme al posto vostro. È un filo di lavoro in più, ma il risultato di sicurezza è lo stesso.
 
 In ogni caso, assicuratevi di usare un DNS provider che supporti DNSSEC. Per un layer aggiuntivo di privacy, considerate poi DNS-over-TLS o DNS-over-HTTPS.
 
@@ -455,27 +461,32 @@ La soluzione è **Network Time Security (NTS)** con chronyd:
 sudo apt install chrony
 ```
 
-Editate `/etc/chrony.conf` e usate server NTS. Un buon riferimento è la configurazione di GrapheneOS:
+Editate `/etc/chrony.conf` (su Debian e Ubuntu è `/etc/chrony/chrony.conf`), commentate con `#` le righe `pool` o `server` già presenti e usate server NTS. Un buon riferimento è la configurazione di GrapheneOS:
 
-```
+```text
 server time.cloudflare.com iburst nts
 server ntppool1.time.nl iburst nts
 server nts.netnod.se iburst nts
 server ptbtime1.ptb.de iburst nts
-minsources 2
+server time.dfm.dk iburst nts
+server time.cifelli.xyz iburst nts
+minsources 3
+authselectmode require
 ```
 
-Il parametro `minsources 2` richiede che almeno 2 sorgenti indipendenti concordino sull'ora, rendendo molto più difficile un attacco.
+Il parametro `minsources 3` richiede che almeno 3 sorgenti indipendenti concordino sull'ora, rendendo molto più difficile un attacco. `authselectmode require` fa sì che chrony usi solo le sorgenti autenticate con NTS.
 
-Abilitate il filtro seccomp per chrony:
+Abilitate il filtro seccomp più restrittivo per chrony (su Debian e Ubuntu è già attivo di default, con `DAEMON_OPTS="-F 1"` in `/etc/default/chrony`):
 
 ```bash
-# Fedora/Arch — editate /etc/sysconfig/chronyd
+# Fedora/Arch: editate /etc/sysconfig/chronyd (Fedora parte da "-F 2", meno restrittivo)
 OPTIONS="-F 1"
 
 # Poi riavviate
 sudo systemctl restart chronyd
 ```
+
+Se dopo il riavvio chronyd si chiude da solo (lo vedete con `systemctl status chronyd`), tornate a `-F 2`.
 
 ## Hardening del kernel Linux: sysctl, boot e moduli {#kernel style="color: white;"}
 
@@ -552,7 +563,7 @@ Dove si mettono questi parametri dipende dal bootloader che usate, non tanto dal
 
 #### Mitigazioni CPU
 
-```
+```text
 mitigations=auto,nosmt spectre_v2=on spectre_bhi=on spec_store_bypass_disable=on tsx=off kvm.nx_huge_pages=force nosmt=force l1d_flush=on spec_rstack_overflow=safe-ret gather_data_sampling=force reg_file_data_sampling=on
 ```
 
@@ -560,7 +571,7 @@ mitigations=auto,nosmt spectre_v2=on spectre_bhi=on spec_store_bypass_disable=on
 
 #### Protezione memoria e kernel
 
-```
+```text
 slab_nomerge init_on_alloc=1 init_on_free=1 pti=on vsyscall=none page_alloc.shuffle=1 randomize_kstack_offset=on debugfs=off oops=panic quiet loglevel=0
 ```
 
@@ -570,10 +581,11 @@ Questi parametri:
 - `pti=on`: isola le page table del kernel da quelle dell'utente (mitigazione Meltdown)
 - `vsyscall=none`: disabilita le vsyscall legacy (vettore di attacco noto)
 - `debugfs=off`: disabilita il filesystem di debug (riduce la superficie d'attacco)
+- `oops=panic`: al primo errore grave del kernel il sistema si ferma invece di andare avanti, e così può fermare alcuni tentativi di exploit. Con un driver difettoso, però, il PC può bloccarsi all'improvviso (Kicksecure infatti lo lascia disattivato di default): se avete crash inspiegabili, toglietelo per primo
 
 #### Mitigazioni DMA
 
-```
+```text
 intel_iommu=on amd_iommu=force_isolation efi=disable_early_pci_dma iommu=force iommu.passthrough=0 iommu.strict=1
 ```
 
@@ -587,6 +599,8 @@ Questi proteggono contro attacchi DMA da dispositivi hardware (come Thunderbolt 
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
+Su **Debian e Ubuntu** il procedimento è lo stesso (parametri in `GRUB_CMDLINE_LINUX` dentro `/etc/default/grub`), ma per rigenerare la configurazione si usa `sudo update-grub`.
+
 #### Come applicare su Fedora Atomic (rpm-ostree)
 
 ```bash
@@ -598,7 +612,7 @@ rpm-ostree kargs --append="slab_nomerge" --append="init_on_alloc=1" --append="in
 
 Molti moduli kernel vengono caricati automaticamente ma non sono necessari per il vostro hardware. Ogni modulo caricato è codice in più che gira con i massimi privilegi, una potenziale superficie d'attacco.
 
-Create un file `/etc/modprobe.d/blacklist.conf`. Un buon punto di partenza è la [blacklist di SecureBlue](https://github.com/secureblue/secureblue/blob/live/files/system/usr/lib/modprobe.d/secureblue.conf).
+Create un file `/etc/modprobe.d/blacklist.conf`. Un buon punto di partenza è la [blacklist di secureblue](https://github.com/secureblue/secureblue/blob/live/files/system/usr/lib/modprobe.d/secureblue.conf).
 
 I moduli più importanti da disabilitare se non li usate:
 
@@ -635,17 +649,17 @@ install uvcvideo /bin/false
 L'allocatore di memoria di default (glibc malloc) non ha protezioni avanzate contro gli exploit basati sulla corruzione della memoria. **hardened_malloc** di GrapheneOS è un'alternativa che aggiunge guardie, randomizzazione e controlli di integrità.
 
 ```bash
-# Fedora — dal repository Copr di SecureBlue
-sudo dnf copr enable secureblue/hardened_malloc
+# Fedora: dal repository Copr di secureblue
+sudo dnf copr enable secureblue/packages
 sudo dnf install hardened_malloc
 
-# Arch — da AUR
-yay -S hardened_malloc-git
+# Arch: da AUR
+yay -S hardened_malloc
 ```
 
 Per attivarlo globalmente, aggiungete a `/etc/ld.so.preload`:
 
-```
+```text
 /usr/lib64/libhardened_malloc.so
 ```
 
@@ -657,7 +671,7 @@ LD_PRELOAD=/usr/lib64/libhardened_malloc.so firefox
 
 Il compromesso da conoscere: hardened_malloc fa lavorare il sistema in modo più rigoroso, e questo ha due conseguenze. La prima è un piccolo costo in prestazioni e memoria, di solito impercettibile su un desktop. La seconda, più importante, è che alcune applicazioni che gestiscono la memoria in modo poco pulito possono crashare quando le forzate con hardened_malloc globale: capita spesso con i giochi, con alcune app Electron e con certi software proprietari. Per questo il mio consiglio è di non attivarlo subito a tappeto via `/etc/ld.so.preload`, ma di provarlo prima sulle singole applicazioni più esposte (il browser su tutte) con `LD_PRELOAD`, ed estenderlo a tutto il sistema solo se resta stabile.
 
-Una nota sulle distro: su Debian/Ubuntu e openSUSE non esiste un pacchetto ufficiale comodo, quindi dovrete compilarlo dai sorgenti del [repository ufficiale](https://github.com/GrapheneOS/hardened_malloc). Se vi sembra troppo lavoro, è un'ottima ragione in più per guardare a SecureBlue, che lo porta già configurato e testato.
+Una nota sulle distro: su Debian/Ubuntu e openSUSE non esiste un pacchetto ufficiale comodo, quindi dovrete compilarlo dai sorgenti del [repository ufficiale](https://github.com/GrapheneOS/hardened_malloc). Se vi sembra troppo lavoro, è un'ottima ragione in più per guardare a secureblue, che lo porta già configurato e testato.
 
 ### Kernel alternativi
 
@@ -741,7 +755,7 @@ flatpak --user override com.github.tchx84.Flatseal \
 
 Flatseal vi mostrerà tutti i permessi di ogni app Flatpak con un'interfaccia grafica chiara e semplice.
 
-**!ATTENZIONE!** Non abilitate gli aggiornamenti automatici non presidiati di Flatpak. Quando un'app si aggiorna, nuovi permessi vengono concessi automaticamente senza notifica. Aggiornate manualmente e controllate i changelog.
+**!ATTENZIONE!** Quando un aggiornamento chiede permessi nuovi, `flatpak update` ve li elenca ("New ... permissions") e aspetta la vostra conferma, mentre GNOME Software non installa da solo questi aggiornamenti. Il problema nasce con gli script o i timer che lanciano `flatpak update -y`: l'opzione `-y` accetta tutto, permessi nuovi compresi, senza chiedervi nulla. Aggiornate spesso (il browser soprattutto), ma fatelo voi e leggete l'elenco dei permessi prima di confermare.
 
 ### Firejail: per le app native
 
@@ -771,6 +785,7 @@ A mio parere, se potete usare Flatpak, preferitelo. Usate Firejail solo per le a
 I sistemi MAC come SELinux e AppArmor aggiungono un layer di controllo degli accessi che va oltre i permessi Unix tradizionali. Anche se un'applicazione gira come root, il MAC può impedirle di accedere a risorse non autorizzate dalla policy.
 
 - **Fedora**: SELinux è attivo e in enforcing mode di default. Non disabilitatelo
+- **Debian/Ubuntu**: AppArmor è attivo di default, con profili per diversi servizi
 - **openSUSE**: potete scegliere tra SELinux e AppArmor durante l'installazione
 - **Arch**: dovete installare e configurare AppArmor manualmente
 
@@ -801,13 +816,15 @@ sudo pacman -S sbctl
 # Generazione chiavi
 sudo sbctl create-keys
 
-# Iscrizione chiavi
-sudo sbctl enroll-keys
+# Iscrizione chiavi (-m tiene anche i certificati Microsoft)
+sudo sbctl enroll-keys -m
 
 # Firma del kernel e bootloader
 sudo sbctl sign -s /boot/vmlinuz-linux
 sudo sbctl sign -s /boot/EFI/BOOT/BOOTX64.EFI
 ```
+
+L'opzione `-m` tiene nel firmware anche i certificati Microsoft. Toglierla sarebbe più restrittivo, ma la documentazione di sbctl la raccomanda: alcune periferiche (per esempio certe schede video) hanno firmware firmato da Microsoft e, senza quei certificati, il PC potrebbe non avviarsi più.
 
 Su Fedora la procedura richiede percorsi e packaging diversi: verificate la documentazione aggiornata della vostra distribuzione prima di seguire passaggi equivalenti.
 
@@ -823,7 +840,7 @@ La configurazione è specifica per ogni distribuzione e bootloader. Su Fedora co
 2. Firmare l'UKI con le chiavi sbctl
 3. Agganciare le chiavi di cifratura ai PCR del TPM (minimo PCR 7, ideale PCR 0,1,2,3,5,7,14)
 
-**Nota**: i UKI non funzionano bene con Fedora Silverblue/Kinoite al momento. È una limitazione nota.
+**Nota**: gli UKI non funzionano bene con Fedora Silverblue/Kinoite al momento. È una limitazione nota.
 
 ### Protezioni post-setup
 
@@ -836,15 +853,21 @@ sudo dnf install usbguard    # Fedora
 sudo apt install usbguard    # Debian/Ubuntu
 
 # Genera una policy basata sui dispositivi attualmente collegati
-sudo usbguard generate-policy > /etc/usbguard/rules.conf
+sudo usbguard generate-policy | sudo tee /etc/usbguard/rules.conf > /dev/null
 sudo systemctl enable --now usbguard
 ```
+
+> **Attenzione!** Generate la policy con tastiera e mouse collegati. Per i dispositivi senza numero di serie la regola vale solo per la porta USB in cui si trovano: se li spostate in un'altra porta verranno bloccati. Su un PC fisso con tastiera USB tenete a portata di mano un'altra via d'accesso (per esempio SSH) finché non avete verificato che tutto funzioni.
 
 ### Disabilitare l'auto-mount dei media
 
 L'auto-mount di chiavette USB e altri media rimovibili è un vettore di attacco classico. Su GNOME:
 
 ```bash
+# Create le cartelle e, se manca (succede su Debian e Ubuntu), il profilo dconf
+sudo mkdir -p /etc/dconf/profile /etc/dconf/db/local.d/locks
+[ -f /etc/dconf/profile/user ] || printf 'user-db:user\nsystem-db:local\n' | sudo tee /etc/dconf/profile/user
+
 echo '[org/gnome/desktop/media-handling]
 automount=false
 automount-open=false' | sudo tee /etc/dconf/db/local.d/automount-disable
@@ -855,15 +878,15 @@ org/gnome/desktop/media-handling/automount-open' | sudo tee /etc/dconf/db/local.
 sudo dconf update
 ```
 
-Su **KDE Plasma** non serve dconf: la stessa impostazione si trova in Impostazioni di sistema, sotto "Dispositivi rimovibili", dove potete disattivare il montaggio automatico all'inserimento.
+Su **KDE Plasma** non serve dconf: in Impostazioni di sistema andate in **Dischi e fotocamere > Montaggio automatico dispositivo** e togliete le spunte "All'accesso" e "Al collegamento".
 
 ## Hardening SSH, autenticazione e accesso {#autenticazione style="color: white;"}
 
 ### SSH hardening
 
-Se avete SSH attivo (magari per accesso remoto al vostro desktop), è fondamentale configurarlo correttamente. Editate `/etc/ssh/sshd_config`:
+Se avete SSH attivo (magari per accesso remoto al vostro desktop), è fondamentale configurarlo correttamente. Per ogni opzione sshd usa il **primo** valore che legge, e su Fedora, Debian e Ubuntu i file in `/etc/ssh/sshd_config.d/` vengono letti prima di `/etc/ssh/sshd_config` (Fedora, per esempio, attiva lì `X11Forwarding yes`). Per questo conviene mettere le vostre regole in un file con un numero basso, come `/etc/ssh/sshd_config.d/10-hardening.conf` (se la cartella non esiste, usate direttamente `/etc/ssh/sshd_config`):
 
-```bash
+```text
 # Disabilita login come root
 PermitRootLogin no
 
@@ -887,16 +910,20 @@ ClientAliveCountMax 2
 AllowUsers il_vostro_username
 ```
 
-Dopo le modifiche:
+> **ATTENZIONE!!** Se vi collegate da remoto, prima di riavviare sshd assicuratevi che la vostra chiave pubblica sia già in `~/.ssh/authorized_keys` sul PC (con `PasswordAuthentication no` le password non funzionano più) e tenete aperta la sessione attuale finché un nuovo login non va a buon fine. Altrimenti rischiate di chiudervi fuori.
+
+Dopo le modifiche, controllate la sintassi e riavviate (su Debian e Ubuntu il servizio si chiama `ssh`):
 
 ```bash
+sudo sshd -t
 sudo systemctl restart sshd
 ```
 
-Consiglio caldamente di usare **solo chiavi SSH** per l'autenticazione (disabilitando completamente le password). Per generare una coppia di chiavi:
+Consiglio caldamente di usare **solo chiavi SSH** per l'autenticazione (disabilitando completamente le password). Per generare una coppia di chiavi (sul computer da cui vi collegate) e copiarla sul PC da raggiungere:
 
 ```bash
 ssh-keygen -t ed25519 -a 100
+ssh-copy-id utente@indirizzo_del_pc
 ```
 
 ### Autenticazione a due fattori con FIDO2
@@ -905,8 +932,8 @@ Per il login locale e sudo, potete aggiungere un secondo fattore usando una chia
 
 ```bash
 # Installazione
-sudo dnf install pam-u2f      # Fedora
-sudo apt install libpam-u2f   # Debian/Ubuntu
+sudo dnf install pam-u2f pamu2fcfg      # Fedora
+sudo apt install libpam-u2f pamu2fcfg   # Debian/Ubuntu
 
 # Registrazione della chiave
 mkdir -p ~/.config/Yubico
@@ -920,7 +947,8 @@ pamu2fcfg > ~/.config/Yubico/u2f_keys
 Su distribuzioni Red Hat, `authselect` semplifica il hardening di PAM:
 
 ```bash
-# Sostituite "nome_profilo" con il profilo authselect attualmente in uso
+# Sostituite "nome_profilo" con il profilo in uso, che vedete con: authselect current
+# (sulle installazioni nuove di Fedora di solito è "local")
 sudo authselect select nome_profilo with-faillock without-nullok with-pamaccess
 ```
 
@@ -997,15 +1025,25 @@ xlsclients 2>/dev/null
 
 Per la maggior parte degli utenti, la situazione attuale è già buona: le app principali (browser, file manager, terminali, editor) supportano tutte Wayland nativo. Le poche app che ancora richiedono XWayland sono generalmente quelle più vecchie o specifiche.
 
-Se volete il massimo della sicurezza e siete sicuri che tutte le vostre app girino su Wayland nativo, potete disabilitare completamente XWayland su GNOME. Create il file `/etc/systemd/user/org.gnome.Shell@wayland.service.d/override.conf`:
+Se volete il massimo della sicurezza e siete sicuri che tutte le vostre app girino su Wayland nativo, potete disabilitare completamente XWayland su GNOME. Prima controllate come si chiama il servizio di GNOME Shell sul vostro sistema:
+
+```bash
+systemctl --user list-units 'org.gnome.Shell@*'
+```
+
+Da GNOME 50 in poi di solito è `org.gnome.Shell@user.service`. Create il file `/etc/systemd/user/org.gnome.Shell@user.service.d/override.conf` (se l'output vi mostra un nome diverso da `user`, usate quello):
 
 ```ini
 [Service]
 ExecStart=
-ExecStart=/usr/bin/gnome-shell --no-x11
+ExecStart=/usr/bin/gnome-shell --mode=%i --no-x11
 ```
 
-Le app Electron (VS Code, Discord, Slack, ecc.) generalmente funzionano con Wayland usando il flag `--ozone-platform=wayland`.
+Su GNOME 49 e precedenti il servizio si chiama `org.gnome.Shell@wayland.service`: il file va in `/etc/systemd/user/org.gnome.Shell@wayland.service.d/override.conf` e l'ultima riga diventa `ExecStart=/usr/bin/gnome-shell --no-x11`.
+
+> **Attenzione!** Se dopo il riavvio GNOME non parte più, aprite una console testuale con Ctrl+Alt+F3, fate login e cancellate il file `override.conf` che avete creato.
+
+Le app Electron (VS Code, Discord, Slack, ecc.) da Electron 38 in poi girano in Wayland nativo da sole; per quelle basate su versioni più vecchie potete forzarlo con il flag `--ozone-platform=wayland`.
 
 ## Logging e auditing: monitorare la sicurezza del sistema {#logging style="color: white;"}
 
@@ -1050,7 +1088,7 @@ sudo auditctl -w /usr/bin/sudo -p x -k privileged
 sudo auditctl -w /usr/bin/su -p x -k privileged
 ```
 
-Per rendere le regole persistenti, aggiungetele a `/etc/audit/rules.d/hardening.rules`.
+Per rendere le regole persistenti, aggiungetele a `/etc/audit/rules.d/hardening.rules` senza la parte `sudo auditctl` (per esempio `-w /etc/passwd -p wa -k identity`) e caricatele con `sudo augenrules --load`.
 
 ## Verifica del setup: test e audit di sicurezza {#verifica style="color: white;"}
 
@@ -1073,7 +1111,7 @@ sudo cryptsetup status /dev/mapper/nome_volume
 sudo firewall-cmd --list-all
 # La zona di default deve essere "drop"
 
-# Ubuntu
+# Debian/Ubuntu
 sudo ufw status verbose
 # Deve mostrare "deny (incoming)"
 ```
@@ -1115,9 +1153,9 @@ flatpak override --show
 sudo sshd -t
 # Non deve dare errori
 
-# Verificate che il login root sia disabilitato
-grep "PermitRootLogin" /etc/ssh/sshd_config
-# Deve mostrare "no"
+# Verificate i valori davvero in uso (non solo quelli scritti nel file)
+sudo sshd -T | grep -iE 'permitrootlogin|passwordauthentication|x11forwarding'
+# Devono risultare tutti "no"
 ```
 
 **7. Servizi in ascolto**
@@ -1138,7 +1176,7 @@ ip link show
 Per una verifica più approfondita, potete usare:
 
 ```bash
-# Lynis — audit di sicurezza completo
+# Lynis: audit di sicurezza completo
 sudo dnf install lynis    # Fedora
 sudo apt install lynis    # Debian/Ubuntu
 
@@ -1171,7 +1209,7 @@ Grazie mille per la lettura! Se questa guida vi è stata utile, condividetela co
 
 ## Guide Correlate
 
-- **[VPN Self-Hosted: Wireguard + Pi-Hole + Unbound](/vpn)** - Costruisci la tua VPN privata per una connessione cifrata e senza ads
-- **[Come Creare un Threat Model](/threat-model)** - Il primo passo per capire cosa proteggere e da chi
-- **[Guida Completa alla Sicurezza su macOS](/macos-security)** - Hardening per chi usa anche macOS
-- **[La Guida Definitiva su GrapheneOS](/graphene)** - Il sistema operativo mobile più sicuro al mondo
+- **[VPN Self-Hosted: Wireguard + Pi-Hole + Unbound](/vpn)**: Costruisci la tua VPN privata per una connessione cifrata e senza ads
+- **[Come Creare un Threat Model](/threat-model)**: Il primo passo per capire cosa proteggere e da chi
+- **[Guida Completa alla Sicurezza su macOS](/macos-security)**: Hardening per chi usa anche macOS
+- **[La Guida Definitiva su GrapheneOS](/graphene)**: Il sistema operativo mobile più sicuro al mondo

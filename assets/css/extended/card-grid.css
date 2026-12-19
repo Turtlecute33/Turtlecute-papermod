@@ -124,6 +124,15 @@
   }
 }
 
+/* The -6rem side margins fit only on wide screens: between 601px and ~910px
+   they pushed the cards off screen and caused a horizontal scroll. */
+@media (max-width: 960px) {
+  .posts-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
 @media (max-width: 600px) {
   .posts-grid {
     grid-template-columns: 1fr;
